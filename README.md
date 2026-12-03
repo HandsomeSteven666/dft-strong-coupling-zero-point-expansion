@@ -1,8 +1,12 @@
 # A Proposed Strong-Coupling Zero-Point Expansion for the Coulomb Levy–Lieb Functional
 
-**Xiuzhi Yang · Preprint v1.0 · 3 December 2026**
+**Xiuzhi Yang · Preprint v1.1 · 3 December 2026**
 
-[Read the PDF](strong-coupling-zero-point-expansion.pdf) · [LaTeX source](strong-coupling-zero-point-expansion.tex) · [Verification notes](VERIFICATION.md)
+- English: [PDF](zero-point-expansion-en.pdf) · [LaTeX](zero-point-expansion-en.tex)
+- 中文：[PDF](zero-point-expansion-zh.pdf) · [LaTeX](zero-point-expansion-zh.tex)
+- [Original English v1.0 PDF](strong-coupling-zero-point-expansion.pdf) · [Verification notes](VERIFICATION.md)
+
+Version 1.1 lightly edits the English and adds a complete Chinese translation; the proof and scope are unchanged.
 
 The manuscript proposes a proof of the first correction to the strictly correlated energy for the three-dimensional Coulomb Levy–Lieb functional. At a fixed density with finite kinetic energy and any fixed finite particle number, the claimed expansion is
 
@@ -19,8 +23,10 @@ This is a proposed proof. ChatGPT assisted with the derivations. The manuscript 
 From this directory, with a standard TeX Live installation:
 
 ```sh
-latexmk -pdf -halt-on-error strong-coupling-zero-point-expansion.tex
+latexmk -pdf -halt-on-error zero-point-expansion-en.tex
 ```
+
+For the Chinese edition, use `latexmk -xelatex -halt-on-error zero-point-expansion-zh.tex` with XeCJK and the Noto Serif CJK SC and Noto Sans CJK SC fonts installed.
 
 ## 中文说明
 
