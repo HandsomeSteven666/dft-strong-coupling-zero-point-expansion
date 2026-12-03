@@ -1,0 +1,2 @@
+439ef53875f7b384d74d20c98b4788aae6801b633e43574264cb0c704ffa3ca6  strong-coupling-zero-point-expansion.tex
+2727b22c424a6d82fbd876cfd22c46883ee24a2a4ba889c02c7a5005152b0965  strong-coupling-zero-point-expansion.pdf

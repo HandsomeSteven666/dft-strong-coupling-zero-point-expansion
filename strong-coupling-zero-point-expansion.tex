@@ -1,0 +1,1656 @@
+% Public preprint v1.0, 3 December 2026. Self-contained source.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={A Proposed Strong-Coupling Zero-Point Expansion for the Coulomb Levy-Lieb Functional},pdfauthor={Xiuzhi Yang}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Coulomb zero-point expansion}
+\fancyhead[R]{\small Preprint v1.0}
+\fancyfoot[L]{\small 3 December 2026}
+\fancyfoot[R]{\thepage}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\I}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\one}{\mathbf 1}
+
+\title{A Proposed Strong-Coupling Zero-Point Expansion\newline
+for the Coulomb Levy--Lieb Functional}
+\author{Xiuzhi Yang}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+This document presents a proof candidate for the square-root expansion
+of the three-dimensional Coulomb Levy--Lieb
+functional at every fixed finite-kinetic-energy density and every finite
+particle number. The claimed coefficient is the infimum, over all classical
+optimal plans, of the integrated harmonic zero-point energy computed from an
+Alexandrov Hessian of a dual slack potential. The argument supplies both a
+constrained lower bound for nonsmooth dual potentials and an exact-marginal
+recovery construction. The latter combines a substochastic coordinate
+Metropolis correction, a heat-entropy selection estimate, and a Bayesian
+reverse kernel with a Fisher-information bound. A separate construction lifts
+the resulting symmetric probability densities to pure antisymmetric states
+with two-valued, unrestricted spin. All bridging estimates are written out;
+no Monge representation, smooth contact manifold, positive density, connected
+support, or finite spatial moment is assumed. ChatGPT assisted with the derivations. This preprint has not undergone
+peer review.
+\end{abstract}
+
+\section*{Scope and relation to earlier work}
+The zero-point term is the first correction to the strictly correlated
+Coulomb energy. Gori-Giorgi, Vignale, and Seidl derived the physical
+zero-point expression~\cite{GGS}. Colombo, Di Marino, and Stra proved a
+general semiclassical lower bound and a matching upper bound for two
+particles in one dimension under their stated density assumptions~\cite{CDS}.
+The claim here is the matching square-root expansion in three dimensions
+for each fixed admissible density and each finite particle number,
+including pure fermionic states with unrestricted physical spin.
+The upper bound is constructed at the exact one-particle density, not
+just at a density converging to it.
+
+The main ingredients are a localization estimate for a merely Alexandrov
+differentiable dual potential, a recovery sequence with exactly preserved
+marginals, and a lift to a single pure antisymmetric spinor.
+The error is $o(\sqrt\lambda)$; no $O(1)$ remainder, uniform rate in
+the density, or theorem in a prescribed spin sector is asserted.
+
+This is a proposed proof, not a certified result. The companion
+verification notes distinguish repairs made during the internal check
+from the analytic steps that merit further scrutiny. ChatGPT assisted
+with the derivations; the manuscript has not been independently verified
+or peer reviewed.
+
+\clearpage
+\tableofcontents
+\newpage
+
+\section{Statement and normalization}
+Fix $N\ge2$, $D=3N$, and a physical density $\rho$ satisfying
+\[
+ \rho\ge0,\qquad \int_{\R^3}\rho=N,\qquad
+ \sqrt\rho\in H^1(\R^3).
+\]
+Put $\mu=\rho/N$. For $X=(x_1,\ldots,x_N)\in\R^D$ let
+\[
+ c(X)=\sum_{i<j}|x_i-x_j|^{-1}.
+\]
+The Coulomb cost is assigned the value $+\infty$ on a collision diagonal.
+The physical pure-state functional in this document is
+\[
+ F^F_\lambda[\rho]
+ =\inf_{\substack{\Psi\mapsto\rho,\ \|\Psi\|_2=1\\
+                   \Psi\ {
+m antisymmetric}}}
+ \left\{\frac12\sum_{\boldsymbol\sigma}\int|\nabla_X\Psi(X,\boldsymbol\sigma)|^2\dd X
+       +\lambda\sum_{\boldsymbol\sigma}\int c(X)|\Psi(X,\boldsymbol\sigma)|^2\dd X\right\},
+\]
+where each spin takes one of two values. Antisymmetry exchanges the spatial
+and spin variables together. No total-spin or polarization constraint is
+imposed. The one-particle density is spin summed. Explicitly, the constraint is
+\[
+ \rho_\Psi(x_1)=N\sum_{\boldsymbol\sigma}
+       \int_{\R^{3(N-1)}}|\Psi(X,\boldsymbol\sigma)|^2
+                  \dd x_2\cdots\dd x_N=\rho(x_1).
+\]
+
+Let $\Pi_N(\mu)$ be the probability couplings with every coordinate marginal
+equal to $\mu$, and write
+\[
+ C_0=C[\rho]=\min_{\gamma\in\Pi_N(\mu)}\int c\dd\gamma,
+ \qquad \Pi_{\rm opt}(\mu)=\operatorname*{argmin}_{\Pi_N(\mu)}\int c\dd\gamma.
+\]
+Choose a bounded Lipschitz semiconcave Kantorovich potential $u$ for this
+problem, and define
+\[
+ V(X)=c(X)-\sum_i u(x_i),\qquad
+ H(X)=D^2c(X)-\diag\bigl(D^2_Au(x_1),\ldots,D^2_Au(x_N)\bigr).
+\]
+Here $D^2_Au$ denotes the genuine second-order Alexandrov Taylor matrix.
+The facts needed to make these definitions are stated in
+Section~\ref{sec:prelim}. In particular, $V\ge0$, $N\int u\dd\mu=C_0$, and
+$H\ge0$ almost everywhere for every optimal plan. Define
+\[
+ Z[\rho]=\inf_{\gamma\in\Pi_{\rm opt}(\mu)}
+                 \frac12\int\tr\sqrt{H(X)}\dd\gamma(X).
+\]
+
+\begin{theorem}[Proposed square-root expansion]
+\label{thm:main}
+For every density and particle number specified above, the coefficient $Z[\rho]$
+is finite and
+\[
+ \boxed{F^F_\lambda[\rho]
+       =\lambda C[\rho]+\sqrt\lambda\,Z[\rho]+o(\sqrt\lambda)
+       \quad(\lambda\to\infty).}
+\]
+The same coefficient is obtained for the symmetric scalar constrained-search
+functional and for the unrestricted-spin ensemble functional. It is independent
+of the chosen bounded Lipschitz semiconcave optimal dual potential.
+\end{theorem}
+
+\begin{remark}[The single-particle case]
+For $N=1$, one has $C[\rho]=Z[\rho]=0$ and
+$F^F_\lambda[\rho]=\frac12\int|\nabla\sqrt\rho|^2$ for every $\lambda$.
+Thus the same two-term expansion holds, with its entire bounded energy
+absorbed in the $o(\sqrt\lambda)$ remainder.
+\end{remark}
+
+The scalar Fisher information of a density, including a subprobability
+density, is
+\[
+ \I(p)=4\int|\nabla\sqrt p|^2,
+\]
+with value $+\infty$ if the square root is not in $H^1$. Set
+\[
+ h=\lambda^{-1/2},\qquad
+ \cE_h(p)=\frac h8 \I(p)+\frac1h\int Vp.
+\]
+For scalar wave functions of exact marginals $\mu$, this is exactly the
+original energy minus $\lambda C_0$, divided by $\sqrt\lambda$. For a spinor,
+the corresponding expression is $hT[\Psi]+h^{-1}\int Vp_\Psi$.
+The elementary vector-valued Cauchy--Schwarz inequality gives
+\[
+ \frac18 \I(p_\Psi)\le T[\Psi],\qquad
+ p_\Psi(X)=\sum_{\boldsymbol\sigma}|\Psi(X,\boldsymbol\sigma)|^2.
+\]
+This establishes the lower comparison with the scalar problem without any
+assumption about spin-state minimizers.
+
+
+\section{The admissible class, dual slack, and uniform Taylor sets}
+\label{sec:prelim}
+
+Throughout the proof $N\ge2$, $D=3N$, and
+\begin{equation}
+ \rho\ge0,\qquad \int_{\R^3}\rho=N,\qquad
+ \sqrt\rho\in H^1(\R^3),\qquad \mu=\rho/N.
+ \label{pr:density}
+\end{equation}
+We use the same symbol $\mu$ for this probability density and its associated
+measure. Sobolev embedding gives $\mu\in L^1\cap L^3$. In particular,
+the product measure $\mu^{\otimes N}$ has finite Coulomb cost. Set
+\begin{align}
+ c(X)&=\sum_{1\le i<j\le N}\frac1{|x_i-x_j|},
+       \qquad X=(x_1,\ldots,x_N)\in\R^D,\label{pr:cost}\\
+ \Pi_N(\mu)&=\{\gamma\in\mathcal P(\R^D):
+                         (\pi_i)_\#\gamma=\mu\text{ for every }i\},\nonumber\\
+ C_0=C[\rho]&=\min_{\gamma\in\Pi_N(\mu)}\int c\dd\gamma,
+       \qquad
+ \Pi_{\rm opt}(\mu)=\{\gamma\in\Pi_N(\mu):\int c\dd\gamma=C_0\}.
+       \label{pr:ot}
+\end{align}
+The minimum exists: the marginal constraints give tightness, are closed under
+weak convergence, and the nonnegative Coulomb cost is lower semicontinuous.
+All measures and wavefunctions used below are on the full configuration space;
+no Monge representation of an optimal plan is assumed.
+
+\begin{lemma}[Regular dual potential and uniform separation]
+\label{pr:dual}
+There exist a bounded globally Lipschitz, globally semiconcave function
+$u:\R^3\to\R$ and a number $a_0>0$ such that
+\begin{equation}
+ \sum_{i=1}^N u(x_i)\le c(X)\quad\text{for every }X,\qquad
+ N\int u\dd\mu=C_0,
+ \label{pr:dualidentity}
+\end{equation}
+and every $\gamma\in\Pi_{\rm opt}(\mu)$ satisfies
+\begin{equation}
+ \supp\gamma\subset
+ \{X:\min_{i<j}|x_i-x_j|\ge a_0\}.
+ \label{pr:separation}
+\end{equation}
+The constants may depend on $N$ and $\mu$; they need not be uniform over the
+admissible density class.
+\end{lemma}
+\begin{proof}
+Absolute continuity of the integral implies
+$\sup_x\mu(B_r(x))\to0$ as $r\downarrow0$. Consequently $\mu$ satisfies the
+small-concentration hypothesis of \cite{BCD}. The diagonal-exclusion theorem
+there gives \eqref{pr:separation}, with the same $a_0$ for all optimal plans.
+The dual-attainment and regular-potential theorems of the same reference give
+\eqref{pr:dualidentity}, boundedness, Lipschitz continuity, and semiconcavity.
+For completeness, the regularity construction uses a sufficiently small
+truncation of the Coulomb cost. Its optimal value is still $C_0$; its
+$c$-transform potentials are bounded and globally feasible for the original
+cost. The truncated radial function $\min\{r^{-1},a^{-1}\}$ is Lipschitz and
+semiconcave, so the transform has these two properties as well. Thus no
+boundedness or strict positivity assumption on $\rho$ is used here.
+\end{proof}
+
+Fix one such potential and define its slack by
+\begin{equation}
+ V(X)=c(X)-\sum_{i=1}^N u(x_i)\ge0.
+ \label{pr:slack}
+\end{equation}
+It is continuous off the collision set and lower semicontinuous with value
+$+\infty$ on that set. For every $p\in\Pi_N(\mu)$ with finite cost,
+\begin{equation}
+ \int V\dd p=\int c\dd p-C_0.
+ \label{pr:slackintegral}
+\end{equation}
+In particular $V=0$ almost everywhere for every optimal plan.
+
+Write $A\subset\R^3$ for a Borel set of full Lebesgue measure on which $u$ is
+twice differentiable in the Alexandrov sense. At each $x\in A$ there are a
+gradient $g(x)=\nabla u(x)$ and a symmetric matrix $B(x)=D^2u(x)$ such that
+\begin{equation}
+ u(x+v)=u(x)+g(x)\cdot v+\tfrac12v^{\mathsf T}B(x)v+o(|v|^2)
+       \qquad(v\to0).
+ \label{pr:alexandrov}
+\end{equation}
+The remainder in this assertion concerns all increments $v$, not merely
+increments in a set of density one. This distinction will be used in the
+localization argument. We choose measurable versions of $g$ and $B$ on $A$.
+Because $\mu$ is absolutely continuous, every plan in $\Pi_N(\mu)$ gives full
+mass to $A^N$.
+
+On $A^N$ off the collision set put
+\begin{equation}
+ H(X)=D^2c(X)-\diag\bigl(B(x_1),\ldots,B(x_N)\bigr).
+ \label{pr:hessian}
+\end{equation}
+
+\begin{lemma}[Contact Hessians and the coefficient]
+\label{pr:contact}
+For every $\gamma\in\Pi_{\rm opt}(\mu)$, at $\gamma$-almost every $X$ one has
+\begin{equation}
+ V(X)=0,\qquad
+ \nabla u(x_i)=\nabla_i c(X)\quad(1\le i\le N),\qquad
+ H(X)\ge0.
+ \label{pr:contactjets}
+\end{equation}
+Consequently the measurable function and variational coefficient
+\begin{equation}
+ z(X)=\tfrac12\tr\sqrt{H(X)},\qquad
+ Z[\rho]=\inf_{\gamma\in\Pi_{\rm opt}(\mu)}\int z\dd\gamma
+ \label{pr:coefficient}
+\end{equation}
+are well defined, initially with values in $[0,+\infty]$.
+\end{lemma}
+\begin{proof}
+An optimal plan is concentrated on separated points in $A^N$ where $V=0$.
+At each such point \eqref{pr:alexandrov} and smoothness of $c$ give a genuine
+second-order expansion of $V$. Since $V$ is globally nonnegative and vanishes
+there, its first-order coefficient is zero and its quadratic coefficient is
+positive semidefinite. This proves \eqref{pr:contactjets} and the asserted
+measurability; define $z$ arbitrarily away from this full-measure set.
+
+\end{proof}
+
+The construction below does not assume that the integral in
+\eqref{pr:coefficient} is finite. Finiteness follows later by combining the
+lower bound with a coarse finite-energy recovery construction. Symmetrizing
+an optimal plan does not change its cost or its integral of $z$, because
+$c$ and $\tr\sqrt H$ are invariant under permutations. Thus the infimum
+defining $Z[\rho]$ is unchanged if plans are required to be symmetric.
+Independence of $Z[\rho]$ from the regular optimal dual potential will follow
+from the two matching variational bounds in Section~\ref{sec:assembly};
+no uniqueness theorem for the dual potential is required.
+
+\begin{lemma}[Compact sets with uniform genuine Taylor remainders]
+\label{pr:goodsets}
+There are nested compact sets $K_m\subset A$, with $\mu(K_m^c)\to0$, such that
+$u$, $g$, and $B$ restrict to continuous functions on each $K_m$ and, for a
+function $\omega_m(r)\downarrow0$ as $r\downarrow0$,
+\begin{equation}
+ \left|u(x+v)-u(x)-g(x)\cdot v
+                  -\tfrac12v^{\mathsf T}B(x)v\right|
+ \le\omega_m(r)|v|^2
+ \quad(x\in K_m,\ |v|\le r).
+ \label{pr:uniformpeano}
+\end{equation}
+For each fixed $m$ and $a>0$, the fields $V$, $\nabla V$, and $H$ are continuous
+and bounded on
+\[
+ G_{m,a}=K_m^N\cap\{X:\min_{i<j}|x_i-x_j|\ge a\}.
+\]
+There is a modulus $\omega_{m,a}(r)\to0$ such that
+\begin{equation}
+ \left|V(X+Z)-V(X)-\nabla V(X)\cdot Z
+                    -\tfrac12Z^{\mathsf T}H(X)Z\right|
+ \le\omega_{m,a}(r)|Z|^2
+ \quad(X\in G_{m,a},\ |Z|\le r<a/4).
+ \label{pr:uniformconfiguration}
+\end{equation}
+There is no requirement that $x+v\in K_m$ or $X+Z\in K_m^N$.
+\end{lemma}
+\begin{proof}
+Define the measurable nonnegative functions on $A$
+\[
+ R_n(x)=\sup_{0<|v|\le1/n}
+ \frac{|u(x+v)-u(x)-g(x)\cdot v
+                   -\tfrac12v^{\mathsf T}B(x)v|}{|v|^2}.
+\]
+Measurability follows by taking the supremum over rational increments;
+continuity in a nonzero increment makes that supremum identical to the one
+displayed. Equation~\eqref{pr:alexandrov} implies $R_n(x)\downarrow0$ at every
+point of $A$. Apply Lusin's theorem to the finite-dimensional measurable jet
+$(u,g,B)$ and Egorov's theorem to $R_n$, with respect to the finite Radon
+measure $\mu$. Inner regularity then gives compact sets $F_m\subset A$ on
+which the jets are continuous, $R_n\to0$ uniformly, and
+$\mu(F_m^c)\le2^{-m}$. Compactness is obtained by first removing a sufficiently
+small tail outside a large ball.
+
+Take $K_m=\bigcup_{j\le m}F_j$. These sets are nested and compact. The jets
+are continuous on each $K_m$ by the finite closed-set pasting lemma, and
+uniform convergence of $R_n$ holds on this finite union. Taking a monotone
+envelope of the uniform remainder gives \eqref{pr:uniformpeano}.
+
+On a separated configuration set the Coulomb cost has uniformly bounded
+derivatives of order at most three, with bounds depending only on $N$ and
+$a$. Its Taylor remainder is at most $C_{N,a}|Z|^3$ when $|Z|<a/4$.
+Sum \eqref{pr:uniformpeano} over the coordinates and use
+$\sum_i|Z_i|^2=|Z|^2$. This yields
+\eqref{pr:uniformconfiguration}, for example with
+$\omega_{m,a}(r)=\omega_m(r)+C_{N,a}r$. Continuity and boundedness of the
+coefficient fields on $G_{m,a}$ follow from the continuity of the jets and
+compactness. The proof constructs uniform Taylor sets directly and does not
+require extending $u$ to a globally $C^2$ function.
+\end{proof}
+
+For a nonnegative density $p$ on Euclidean space, Fisher information has the
+convention
+\begin{equation}
+ \I(p)=4\int|\nabla\sqrt p|^2,
+ \label{pr:fisher}
+\end{equation}
+with value $+\infty$ if $\sqrt p$ is not in $H^1$; the same expression is used
+for subprobability densities. For a probability density with marginal $\mu$,
+the normalized energy is
+\begin{equation}
+ \cE_h(p)=\frac h8\I(p)+\frac1h\int V(X)p(X)\dd X,
+ \qquad h=\lambda^{-1/2}.
+ \label{pr:normalizedenergy}
+\end{equation}
+Thus multiplying by $h$ gives the semiclassical excess
+$h^2\I(p)/8+\int c\dd p-C_0$. The factor $1/2$ in
+\eqref{pr:coefficient} is consistent with the kinetic convention
+$-\tfrac12\Delta$.
+
+
+% Included source: sections/lower
+\section{A lower bound with merely Alexandrov second derivatives}
+\label{sec:lower}
+
+This section gives a new constrained localization argument. The fixed marginal
+condition is used quantitatively; it is not replaced by an unconstrained
+semiclassical convergence theorem.
+
+\begin{lemma}[Convergence of localization centers on measurable product sets]
+\label{lo:centers}
+Suppose $p_j\dd X\rightharpoonup\gamma$ are probability measures on $\R^{D}$,
+all with coordinate marginals $\mu$, where $\mu$ has a Lebesgue density. Let
+$\chi\in C_c^\infty(B_1(0))$ satisfy $\int\chi^2=1$, put
+$\chi_\ell(X)=\ell^{-D/2}\chi(X/\ell)$, and let $\ell_j\downarrow0$. Define
+\[
+ m_j(X)=\int\chi_{\ell_j}(Y-X)^2p_j(Y)\dd Y.
+\]
+For every compact measurable $K\subset\R^3$ and every bounded continuous
+$g:\R^D\to\R$,
+\[
+ \int g\,1_{K^N}m_j\dd X\longrightarrow\int g\,1_{K^N}\dd\gamma.
+\]
+\end{lemma}
+\begin{proof}
+The measures $m_j\dd X$ converge weakly to $\gamma$. Each of their coordinate
+marginals is $\mu*\kappa_{i,\ell_j}$, where $\kappa_{i,\ell}$ is the
+corresponding marginal of the reflected kernel $\chi_\ell^2$. Approximate
+identities converge in $L^1$, so these marginals converge to $\mu$ in total
+variation. Choose a continuous function $0\le f\le1$ with
+$\int|1_K-f|\dd\mu<\varepsilon$. The inequality
+\[
+ \left|1_{K^N}(X)-\prod_i f(x_i)\right|
+ \le\sum_i|1_K(x_i)-f(x_i)|
+\]
+controls the replacement error by
+$N\|g\|_\infty\varepsilon+o(1)$ for $m_j$ and by
+$N\|g\|_\infty\varepsilon$ for $\gamma$. Weak convergence handles the
+continuous product. Let $\varepsilon\downarrow0$.
+\end{proof}
+
+\begin{lemma}[A quadratic bound on a ball]
+\label{lo:quadratic}
+Let $\ell>0$ and $\delta\ge0$. Let
+$q(z)=a+b\cdot z+\tfrac12z^{\mathsf T}Hz$, where $H$ is symmetric and
+$H\ge-\delta I$. Suppose $q\ge-e\ell^2$ on $\overline B_\ell(0)$.
+There exists $z_*\in\overline B_\ell(0)$ such that, on that ball,
+\[
+ q(z)\ge\frac12(z-z_*)^{\mathsf T}(H+\delta I)(z-z_*)
+             -(e+\delta/2)\ell^2.
+\]
+\end{lemma}
+\begin{proof}
+The convex quadratic $\widetilde q=q+\delta|z|^2/2$ has a minimizer $z_*$
+on the closed ball. First-order optimality gives
+$\nabla\widetilde q(z_*)\cdot(z-z_*)\ge0$ for every point in the ball.
+The exact quadratic Taylor formula and
+$\widetilde q(z_*)\ge-e\ell^2$ therefore give the assertion, after subtracting
+$\delta|z|^2/2$. A minimizer on the boundary causes no change to this argument.
+\end{proof}
+
+\begin{lemma}[Harmonic inequality]
+\label{lo:oscillator}
+For $A\ge0$, $z_*\in\R^D$, and $\phi\in H^1(\R^D)$ with finite quadratic
+potential integral,
+\[
+ \frac h2\int|\nabla\phi|^2+
+ \frac1{2h}\int (z-z_*)^{\mathsf T}A(z-z_*)|\phi|^2
+ \ge\frac12\tr\sqrt A\int|\phi|^2.
+\]
+\end{lemma}
+\begin{proof}
+Expand the nonnegative integral
+$\tfrac12\int|\sqrt h\nabla\phi+h^{-1/2}\sqrt A(z-z_*)\phi|^2$.
+Integration by parts gives the result, initially for compactly supported smooth
+functions and then by approximation. The same computation works for complex
+functions by taking the real part of the cross term. Zero eigenvalues are
+allowed.
+\end{proof}
+
+\begin{theorem}[Constrained lower bound]
+\label{lo:main}
+Let $p_h\in\Pi_N(\mu)$ be probability densities with finite Fisher information.
+If $p_h\dd X\rightharpoonup\gamma$ and
+$\liminf_{h\downarrow0}\cE_h(p_h)<\infty$, then $\gamma\in\Pi_{\rm opt}(\mu)$
+and
+\[
+ \liminf_{h\downarrow0}\cE_h(p_h)
+ \ge\frac12\int\tr\sqrt{H(X)}\dd\gamma(X).
+\]
+\end{theorem}
+\begin{proof}
+It suffices to pass to a subsequence of bounded energy realizing the lower
+limit. The fixed marginals imply tightness. Since $V\ge0$ and
+$\int Vp_h=O(h)$, lower semicontinuity gives $\int V\dd\gamma=0$.
+The marginals of $\gamma$ are $\mu$, so it is optimal.
+
+Fix a compact good set $K$ supplied by the good-set lemma of
+Section~\ref{sec:prelim}. Write $b=\gamma((K^N)^c)\le N\mu(K^c)$.
+Let $a>0$ be a common collision separation for all optimal plans. On
+$K^N\cap\{\min_{i<j}|x_i-x_j|\ge a/2\}$ the second-order expansion
+\begin{equation}
+ \begin{split}
+ V(X+z)&=V(X)+\nabla V(X)\cdot z+\tfrac12z^{\mathsf T}H(X)z+R_X(z),\\
+ |R_X(z)|&\le\omega_K(\ell)|z|^2\qquad(|z|\le\ell).
+ \end{split}
+ \label{lo:taylor}
+\end{equation}
+holds uniformly, with $\omega_K(\ell)\to0$. Take $\ell<a/8$.
+This expansion is valid at centers that are not classical minimizers.
+
+Fix $L>1$ and $\delta>0$, and set $\ell=L\sqrt h$. Write
+$\psi_h=\sqrt{p_h}$ and localize by
+$\psi_{h,X}(Y)=\chi_\ell(Y-X)\psi_h(Y)$. The continuous IMS identity is
+\begin{align*}
+ &\int_{\R^D}\left[\frac h2\int|\nabla\psi_{h,X}|^2
+                   +\frac1h\int V|\psi_{h,X}|^2\right]\dd X\\
+ &\hspace{20mm}=\cE_h(p_h)+\frac{\|\nabla\chi\|_2^2}{2L^2}.
+\end{align*}
+Every localized energy on the left is nonnegative.
+
+At a good center with $H(X)\ge-\delta I$, let $q_X$ be the quadratic polynomial
+in \eqref{lo:taylor}. Nonnegativity of $V$ gives
+$q_X\ge-\omega_K(\ell)\ell^2$ on the localization ball. Lemmas
+\ref{lo:quadratic} and \ref{lo:oscillator}, applied to
+$\psi_{h,X}$ extended by zero outside that ball, yield
+\begin{align*}
+ \frac h2\int|\nabla\psi_{h,X}|^2+\frac1h\int V|\psi_{h,X}|^2
+ \ge\left[\frac12\tr\sqrt{H(X)+\delta I}
+       -\bigl(2\omega_K(\ell)+\delta/2\bigr)L^2\right]m_h(X),
+\end{align*}
+where $m_h(X)=\|\psi_{h,X}\|_2^2$.
+
+For a precise passage to the limit, extend the continuous Hessian jets from $K$
+to bounded continuous matrix fields, and truncate the smooth Coulomb Hessian
+inside the collision region. Choose a continuous cutoff in separation, equal
+to one on $\{\min|x_i-x_j|\ge a\}$ and zero below $a/2$. Multiply it by a
+continuous spectral cutoff that is zero when the least eigenvalue of the
+extended $H$ is at most $-\delta$, and one when it is at least $-\delta/2$.
+On its support the preceding local bound applies. On the limiting optimal
+plan restricted to $K^N$, the cutoff equals one, because $H\ge0$ there.
+Denote the extended Hessian by $\widetilde H$ and the combined cutoff by
+$\theta_\delta\in[0,1]$. The function
+\[
+ z_\delta(X)=\tfrac12\tr\sqrt{(\widetilde H(X)+\delta I)_+}
+\]
+is bounded and continuous. More explicitly, the preceding inequalities give
+\begin{align*}
+ \cE_h(p_h)+\frac{\|\nabla\chi\|_2^2}{2L^2}
+ \ge \int 1_{K^N}\theta_\delta
+ \left[z_\delta-\bigl(2\omega_K(\ell)+\delta/2\bigr)L^2\right]m_h\dd X.
+\end{align*}
+This remains valid when the bracket is negative: the localized energy is
+nonnegative, and the cutoff lies between zero and one.
+Lemma~\ref{lo:centers} therefore permits passage to the limit even if $K$
+has empty interior.
+
+Integrating the localized inequality, discarding the remaining nonnegative
+localized energies, and then letting $h\downarrow0$ with $K,L,\delta$ fixed gives
+\[
+ \liminf_{h\downarrow0}\cE_h(p_h)
+ \ge\frac12\int_{K^N}\tr\sqrt{H+\delta I}\dd\gamma
+       -\frac{\delta L^2}{2}-\frac{\|\nabla\chi\|_2^2}{2L^2}.
+\]
+First let $\delta\downarrow0$, then $L\to\infty$, and finally choose good sets
+with $\mu(K^c)\to0$. For the last step, apply the estimate first to
+$\min\{\tfrac12\tr\sqrt H,M\}$ and let $M\to\infty$. This proves the claimed
+bound, including the extended-value case.
+\end{proof}
+
+\begin{remark}[Why the marginal constraint matters]
+An arbitrary weakly convergent sequence can concentrate in shrinking regions
+where a nonsmooth potential has smaller transverse curvature. Here the
+localization centers have marginals converging in total variation to the fixed
+absolutely continuous density. This is the exact fact that allows the
+measurable good sets to retain their prescribed mass. No lower bound is asserted
+for arbitrary unconstrained sequences under only Alexandrov regularity.
+\end{remark}
+
+
+\section{Sharp recovery with exact marginals}\label{up:section}\label{sec:upper}
+
+The new construction in this section combines a measurable correlated
+Gaussian proposal, coordinate Metropolis acceptance, binary-entropy time
+selection, and an exact Bayesian marginal restoration. The individual
+operations use standard probability kernels; their combination and its
+sharp error estimates are the proposed new argument.
+
+Throughout this section $D=3N$, $G_t$ is the heat kernel on $\R^3$ with covariance $2t\Id$, and $G_t^{(D)}=G_t^{\otimes N}$.  For a nonnegative density of arbitrary mass we use the homogeneous Fisher information
+\[
+ \I(v)=\int_{\R^D}\frac{|\nabla v|^2}{v}=4\int_{\R^D}|\nabla\sqrt v|^2.
+\]
+The same notation is used in one-particle space.  A quotient with zero numerator and denominator is interpreted as zero.  Let $\mu$ be a probability density with $\I(\mu)<\infty$, let
+\[
+ c(X)=\sum_{i<j}\frac1{|x_i-x_j|},\qquad
+ V(X)=c(X)-\sum_{i=1}^N u(x_i)\geq0,
+\]
+and let $\gamma$ be an optimal coupling of $\mu$ with itself.  Thus $V=0$ $\gamma$-almost everywhere.  We use a bounded Lipschitz semiconcave optimal potential $u$ and the collision exclusion
+\begin{equation}\label{up:separation}
+ |x_i-x_j|\geq a>0\quad(i\ne j),\qquad\gamma\text{-almost everywhere}.
+\end{equation}
+The regularity and separation inputs are established elsewhere in the paper.  Write $H(X)=D_A^2V(X)$ for the Alexandrov Hessian at the contact configurations where it exists.  In particular $H(X)\geq0$ for $\gamma$-almost every $X$.  The scaled scalar energy is
+\[
+ \mathcal E_h(v)=\frac h8 \I(v)+\frac1h\int Vv,\qquad h>0.
+\]
+
+\begin{theorem}[Exact-marginal recovery]\label{up:recovery}\label{up:main}
+Under these hypotheses there are symmetric probability densities $v_h$, whenever $\gamma$ is symmetric, with every marginal equal to $\mu$, such that
+\[
+ v_h\rightharpoonup\gamma,
+ \qquad
+ \limsup_{h\downarrow0}\mathcal E_h(v_h)
+ \leq \frac12\int\tr\sqrt{H(X)}\,\dd\gamma(X).
+\]
+No Monge representation or smoothness of the support of $\gamma$ is assumed.
+\end{theorem}
+
+\subsection{A measurable proposal and coordinatewise detailed balance}
+
+Fix a compact set $K\subset\R^3$ on which the genuine second-order Peano expansions of $u$ are uniform, the corresponding jets are bounded, and the exceptional set for these jets has been removed.  Such sets can exhaust $\mu$-mass by the Lusin and Egorov selections described in the regularity section.  Put
+\[
+ \Gamma_K=K^N,\qquad \gamma_g=\gamma|_{\Gamma_K},\qquad
+ m=\gamma_g(\R^D),\qquad b=1-m.
+\]
+We take $m>0$.  On the support of $\gamma_g$ the matrix $H$ is bounded, measurable, and positive semidefinite.  For $\varepsilon>0$ set
+\begin{equation}\label{up:covariance}
+ A_\varepsilon(X)=\bigl(2\sqrt{H(X)}+\varepsilon\Id\bigr)^{-1}.
+\end{equation}
+For the fixed pair $(K,\varepsilon)$ its eigenvalues are bounded above and away from zero.  In addition $A_\varepsilon\leq\varepsilon^{-1}\Id$, independently of $K$.
+
+Sample $X$ with law $\gamma$.  On $\Gamma_K$ propose
+\[
+ Y=X+\sqrt h\,Z,\qquad Z\mid X\sim\mathcal N(0,A_\varepsilon(X)).
+\]
+On $\Gamma_K^c$ keep all coordinates unchanged.  The moving proposal has the subprobability density
+\begin{equation}\label{up:qgood}
+ q_h(Y)=\int_{\Gamma_K} g_{hA_\varepsilon(X)}(Y-X)\,\dd\gamma(X),
+ \qquad\int q_h=m,
+\end{equation}
+where $g_B$ denotes the centered Gaussian density with covariance $B$.  Convexity of homogeneous Fisher information gives
+\begin{equation}\label{up:raw-fisher}
+ h\I(q_h)\leq\int_{\Gamma_K}\tr A_\varepsilon(X)^{-1}\,\dd\gamma(X).
+\end{equation}
+
+For coordinate $i$, let $s_{i,h}(x,y)\,\dd x\dd y$ be the joint law of the moving pair $(X_i,Y_i)$, including its mass $m$.  Disintegration gives
+\[
+ s_{i,h}(x,y)=\mu(x)k_{i,h}(x,y),
+\]
+where $k_{i,h}$ is a substochastic kernel.  Define, on pairs having $s_{i,h}(x,y)>0$,
+\begin{equation}\label{up:mh-accept}
+ \alpha_{i,h}(x,y)=\min\left\{1,\frac{s_{i,h}(y,x)}{s_{i,h}(x,y)}\right\}.
+\end{equation}
+An arbitrary value can be assigned on the remaining null set.  Conditional on $(X,Y)$, accept the individual coordinates using independent uniforms.  Set $W_i=Y_i$ when coordinate $i$ is accepted and $W_i=X_i$ otherwise.  On $\Gamma_K^c$ set $W=X$.
+
+\begin{lemma}[Exactness and vanishing rejection]\label{up:mh}
+The law $p_h$ of $W$ has all marginals exactly equal to $\mu$.  If $r_h$ is the probability of at least one rejection on $\Gamma_K$, then $r_h\to0$ as $h\downarrow0$, for fixed $(K,\varepsilon)$.  There is a decomposition
+\begin{equation}\label{up:decomposition}
+ p_h=f_h+\sigma_h,\qquad 0\leq f_h\leq q_h,\qquad
+ \int f_h=m-r_h,\qquad \sigma_h(\R^D)=b+r_h.
+\end{equation}
+Here $f_h$ is a density, whereas $\sigma_h$ may be singular.
+\end{lemma}
+
+\begin{proof}
+The accepted moving flux for coordinate $i$ is
+\[
+ \min\{s_{i,h}(x,y),s_{i,h}(y,x)\}\,\dd x\dd y.
+\]
+It is symmetric.  The remaining mass stays at its initial coordinate.  Incoming and outgoing moving masses therefore agree at each coordinate, proving invariance of $\mu$.
+
+For completeness, the rejection limit requires no continuity of the conditional covariance.  If $\varphi_B$ denotes the centered Gaussian density of covariance $B$, define
+\[
+ F_i(x,z)=\mu(x)\mathbb E_\gamma\left[
+  \mathbf1_{\Gamma_K}(X)\varphi_{(A_\varepsilon(X))_{ii}}(z)
+  \mid X_i=x\right].
+\]
+This is a nonnegative $L^1(\R^3\times\R^3)$ function, is even in $z$, and has integral $m$.  The rejection probability of coordinate $i$ is
+\begin{align*}
+ r_{i,h}
+ &=\frac12\iint|s_{i,h}(x,y)-s_{i,h}(y,x)|\,\dd x\dd y\\
+ &=\frac12\iint|F_i(x,z)-F_i(x+\sqrt h\,z,z)|\,\dd x\dd z.
+\end{align*}
+For almost every fixed $z$, translation continuity in $L^1(\R^3)$ makes the inner integral tend to zero.  It is bounded by $2\int F_i(x,z)\,\dd x$, which is integrable in $z$.  Dominated convergence and $r_h\leq\sum_i r_{i,h}$ prove the assertion.  Notice that this argument remains valid for compact sets $K$ with empty interior.
+
+The contribution of the event that $X\in\Gamma_K$ and all coordinates are accepted is a measure dominated by the law of the moving proposal $Y$.  Its density is $f_h\leq q_h$.  All remaining outcomes define $\sigma_h$ and give the masses in \eqref{up:decomposition}.  Also, because $s_{i,h}(y,x)=0$ for almost every $y\notin K$, a moving coordinate outside $K$ is automatically rejected.
+\end{proof}
+
+\begin{lemma}[Potential energy before smoothing]\label{up:mh-potential}
+For fixed $(K,\varepsilon)$,
+\begin{equation}\label{up:potential-before}
+ \limsup_{h\downarrow0}\frac1h\int V\,\dd p_h
+ \leq\frac12\int_{\Gamma_K}\tr\bigl(H(X)A_\varepsilon(X)\bigr)\,\dd\gamma(X).
+\end{equation}
+Moreover one can couple $W\sim p_h$ to $X\sim\gamma$ so that, for every fixed $d_0>0$,
+\begin{equation}\label{up:coupling-tail}
+ \mathbb P(|W-X|>d_0)\leq C\exp(-c_{\varepsilon,d_0}/h).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At the selected contact centers the uniform Peano expansion is
+\[
+ V(X+z)=\frac12z^TH(X)z+e_K(X,z)|z|^2,
+ \qquad
+ \sup_{\substack{X\in\Gamma_K\cap\supp\gamma\\0<|z|\leq s}}
+             |e_K(X,z)|\longrightarrow0.
+\]
+It holds for all nearby endpoints, not merely for endpoints in $K^N$.  Coulomb smoothness in a fixed neighborhood of the separated centers is used here.  On a moving outcome, $W-X$ is obtained from $Y-X$ by setting some coordinate blocks to zero.  Consequently $|W-X|\leq|Y-X|$, and the two increments agree unless a rejection occurs.  Boundedness of $H$ on the selected centers and the Gaussian fourth-moment bound imply
+\[
+ \frac1h\mathbb E\left[
+ \left|(W-X)^TH(X)(W-X)-(Y-X)^TH(X)(Y-X)\right|
+ \mathbf1_{\Gamma_K}\right]\leq C_{K,\varepsilon}\sqrt{r_h}=o(1).
+\]
+The expected quadratic form of $Y-X$ is $h\tr(HA_\varepsilon)$.  The uniform Peano remainder has expectation $o(h)$ by splitting the Gaussian noise into a bounded set and its tail.
+
+The singularity of $c$ causes no unaccounted tail term in this splitting.
+It is important to work with deterministic masks before conditioning on
+acceptance. Let $P_\omega$ retain the coordinate blocks selected by
+$\omega\in\{0,1\}^N$, and let $\theta_\omega(X,\xi)\in[0,1]$ be the
+conditional probability of this acceptance mask given the center and the
+proposal increment. Then
+\begin{align*}
+ \E[c(W)^2\mathbf1_{\Gamma_K}(X)]
+ &=\int_{\Gamma_K}\int g_{hA_\varepsilon(X)}(\xi)
+       \sum_\omega\theta_\omega(X,\xi)c(X+P_\omega\xi)^2
+                                      \dd\xi\dd\gamma(X)\\
+ &\leq\sum_\omega\int_{\Gamma_K}\int
+       g_{hA_\varepsilon(X)}(\xi)c(X+P_\omega\xi)^2
+                                      \dd\xi\dd\gamma(X).
+\end{align*}
+Each term on the last line is evaluated under the original Gaussian law.
+For any $U\sim\mathcal N(\zeta,\Sigma)$ in $\R^3$ with $\Sigma>0$,
+Gaussian integration and Tonelli's theorem give, uniformly in $\zeta$,
+\[
+ \E|U|^{-2}
+ =\int_0^\infty\E e^{-s|U|^2}\dd s
+ \leq\int_0^\infty\det(I_3+2s\Sigma)^{-1/2}\dd s
+ \leq\lambda_{\min}(\Sigma)^{-1}.
+\]
+For each fixed mask, either a pair remains fixed at separation at least $a$,
+or its relative coordinate is such a Gaussian with covariance bounded below
+by $h\alpha_{K,\varepsilon}I_3$, where $\alpha_{K,\varepsilon}>0$.
+The finite sum over masks and pairs, together with the unchanged bad
+component, proves $\E[c(W)^2]\leq C_{K,\varepsilon}/h$ for small $h$.
+No Gaussian law is asserted after conditioning on the realized mask.
+Cauchy--Schwarz and Gaussian large-deviation bounds make the Coulomb
+contribution outside any fixed small neighborhood of $X$ exponentially small
+times a power of $h^{-1}$. Boundedness of $u$ handles its contribution there.
+Outcomes with $X\notin\Gamma_K$ satisfy $W=X$ and $V(W)=0$.
+These facts prove \eqref{up:potential-before} and \eqref{up:coupling-tail}.
+\end{proof}
+
+\subsection{Entropy-controlled smoothing of a rejected submeasure}
+
+For a finite measure $v$, write $v_t=v*G_t^{(D)}$.  Define the binary entropy
+\[
+ \mathsf H(\theta)=-\theta\log\theta-(1-\theta)\log(1-\theta),
+ \qquad 0\leq\theta\leq1.
+\]
+
+\begin{lemma}[An entropy averaging estimate]\label{up:entropy}
+Let $q=f+a$ be nonnegative densities of masses $m,m-r,r$, with $\I(q)<\infty$, and let $\sigma$ be a finite nonnegative measure of mass $s$.  Set $p=f+\sigma$.  For every $h,\eta>0$ there exists $t\in[\eta h,2\eta h]$ such that
+\begin{equation}\label{up:selected-fisher}
+ \I(p_t)\leq \I(q)+\frac{m\mathsf H(r/m)}{\eta h}+\frac{Ds}{2\eta h}.
+\end{equation}
+The assertion does not require finite differential entropy or a moment bound.
+\end{lemma}
+
+\begin{proof}
+For $t>0$ introduce the pointwise defect
+\[
+ j_t=\frac{|\nabla f_t|^2}{f_t}+\frac{|\nabla a_t|^2}{a_t}
+       -\frac{|\nabla q_t|^2}{q_t}\geq0,
+ \qquad J(t)=\int j_t.
+\]
+The sign follows from convexity of homogeneous Fisher information, and pointwise one also has
+\begin{equation}\label{up:pointwise-defect}
+ j_t=\frac{f_ta_t}{q_t}
+ \left|\nabla\log f_t-\nabla\log a_t\right|^2.
+\end{equation}
+Cases of zero mass follow by a limit.  Define the finite quantity
+\[
+ D(t)=\int q_t\left[
+  \frac{f_t}{q_t}\log\frac{f_t}{q_t}
+  +\frac{a_t}{q_t}\log\frac{a_t}{q_t}\right].
+\]
+Jensen's inequality gives $-m\mathsf H(r/m)\leq D(t)\leq0$.  Locally, the heat equation gives
+\[
+ \partial_t\bigl(f_t\log f_t+a_t\log a_t-q_t\log q_t\bigr)
+ =\Delta\bigl(f_t\log f_t+a_t\log a_t-q_t\log q_t\bigr)-j_t.
+\]
+This identity can be integrated without separating three possibly infinite entropies.  Multiply it by compactly supported cutoffs tending to one with Laplacian bounded by $C/R^2$.  The expression in parentheses is bounded in absolute value by $q_t\log2$, so the cutoff error tends to zero.  Nonnegativity of $j_t$ then gives
+\[
+ \int_{t_1}^{t_2}J(t)\,\dd t=D(t_1)-D(t_2)\leq m\mathsf H(r/m),\qquad0<t_1<t_2.
+\]
+There is therefore a time in the claimed interval with $J(t)\leq m\mathsf H(r/m)/(\eta h)$.  At that time, convexity and heat-flow monotonicity give
+\[
+ \I(p_t)\leq \I(f_t)+\I(\sigma_t)
+ \leq \I(q_t)+J(t)+\I(\sigma_t)
+ \leq \I(q)+J(t)+\frac{Ds}{2t}.
+\]
+The last estimate follows by representing $\sigma_t$ as a mixture of Gaussians of covariance $2t\Id$ and applying Fisher convexity.  This proves \eqref{up:selected-fisher}.
+\end{proof}
+
+Apply this lemma to \eqref{up:decomposition}, with $a_h=q_h-f_h$ and $s=b+r_h$.  The resulting $p_{h,t}$ has each marginal
+\[
+ \nu_t=\mu*G_t.
+\]
+The selected time will always satisfy $t\in[\eta h,2\eta h]$.
+
+\subsection{Exact Bayesian restoration and its sharp Fisher bound}
+
+\begin{lemma}[Bayesian restoration]\label{up:bayes}
+Suppose $p$ is a probability density on $\R^D$ whose marginals all equal $\nu=\mu*G_t$, and $\I(p)<\infty$.  Define
+\begin{equation}\label{up:bayes-definition}
+ R_t p(Y)=\int p(Z)\prod_{i=1}^N
+ \frac{\mu(y_i)G_t(z_i-y_i)}{\nu(z_i)}\,\dd Z.
+\end{equation}
+Then $R_t p$ has every marginal equal to $\mu$, and
+\begin{equation}\label{up:bayes-fisher}
+ \I(R_t p)\leq \I(p)+N\bigl(\I(\mu)-\I(\nu)\bigr)
+ \leq \I(p)+N\I(\mu).
+\end{equation}
+No strict positivity or smoothness of $\mu$ is required.
+\end{lemma}
+
+\begin{proof}
+Integrating all coordinates except $y_i$ in \eqref{up:bayes-definition} gives $\mu(y_i)$.  Put $M=\mu^{\otimes N}$, $Q=\nu^{\otimes N}$, and $F=p/Q$.  Thus
+\[
+ R_t p=M\,(G_t^{(D)}*F).
+\]
+For the joint measure
+\[
+ \mathcal J(\dd Y\dd Z)=M(Y)G_t^{(D)}(Z-Y)F(Z)\,\dd Y\dd Z
+\]
+the marginals are $R_tp$ and $p$.  Differentiation of the Gaussian convolution and conditional Jensen give the relative-score identity and bound
+\begin{align*}
+ \nabla\log\frac{R_tp}{M}(Y)
+ &=\mathbb E_{\mathcal J}[\nabla\log F(Z)\mid Y],\\
+ \int R_tp\left|\nabla\log\frac{R_tp}{M}\right|^2
+ &\leq\int p\left|\nabla\log\frac pQ\right|^2.
+\end{align*}
+For an exact-marginal density $w$ with marginal $\zeta$ and finite Fisher information, integration of the score in all but one coordinate yields
+\begin{equation}\label{up:relative-fisher-identity}
+ \int w\left|\nabla\log\frac{w}{\zeta^{\otimes N}}\right|^2
+ =\I(w)-N\I(\zeta).
+\end{equation}
+Indeed the conditional mean of the corresponding component of $\nabla\log w$ is $\nabla\log\zeta$.  Applying \eqref{up:relative-fisher-identity} on both sides proves the first inequality in \eqref{up:bayes-fisher}; $\I(\nu)\leq \I(\mu)$ follows by Gaussian convolution.
+
+Here is a weak-derivative justification at zeros of $\mu$.  Since $\nu$ is smooth and positive and $\I(p)<\infty$, the quotient $F$ belongs to $W^{1,1}_{\mathrm{loc}}$.  Truncate it to $F_n=\min(F,n)$.  Gaussian integration by parts is valid in the weak sense for these bounded truncations.  The finite integral
+\[
+ \int Q\frac{|\nabla F|^2}{F}=\I(p)-N\I(\nu)
+\]
+controls their derivatives.  Moreover
+\[
+ \int Q|\nabla F-\nabla F_n|
+ \leq
+ \left(\int_{\{F>n\}}QF\right)^{1/2}
+ \left(\int Q\frac{|\nabla F|^2}{F}\right)^{1/2}\longrightarrow0.
+\]
+To establish finite output Fisher information before using its score, put
+$h_n=G_t^{(D)}*F_n$ and $v_n=Mh_n$. Then $0\leq v_n\leq R_tp$ and
+$v_n\uparrow R_tp$. The product rule, the square inequality, and Gaussian
+Cauchy--Schwarz give
+\begin{align*}
+ \I(v_n)&\leq
+ 2\int v_n|\nabla\log M|^2
+ +2\int M\frac{|\nabla h_n|^2}{h_n}\\
+ &\leq2N\I(\mu)+2\int Q\frac{|\nabla F_n|^2}{F_n}
+ \leq2N\I(\mu)+2\bigl(\I(p)-N\I(\nu)\bigr).
+\end{align*}
+Here the first term uses $v_n\leq R_tp$ and the exact marginals of $R_tp$;
+it does not assume exact marginals for $v_n$. Since $h_n$ is bounded,
+smooth, and positive, the product rule follows by localization from
+$\sqrt M\in H^1$. The displayed bound and lower semicontinuity show that
+$R_tp$ has finite Fisher information.
+
+The product rule for $Mh_n$ now passes to the limit in distributions.
+For the convolution derivative, the preceding $Q$-weighted $L^1$ bound
+and Tonelli's theorem give convergence after multiplication by $M$.
+The term $h_n\nabla M$ converges by dominated convergence, since
+$\int (G_t^{(D)}*F)|\nabla M|\leq\sqrt{N\I(\mu)}$.
+This proves the conditional-score identity in the weak sense.
+Formula \eqref{up:relative-fisher-identity} is consequently legitimate for
+the output and yields the sharp bound \eqref{up:bayes-fisher}.
+Thus the calculation does not assume that $\mu$ is bounded away from zero.
+\end{proof}
+
+In the construction below we use
+\begin{equation}\label{up:final-density}
+ v_{h,K,\varepsilon,\eta}=R_t(p_h*G_t^{(D)}),
+\end{equation}
+at the selected time.  Combining the preceding lemmas gives
+\begin{equation}\label{up:combined-fisher}
+ \begin{split}
+ h\I(v_{h,K,\varepsilon,\eta})
+ \leq{}&\int_{\Gamma_K}\tr A_\varepsilon^{-1}\,\dd\gamma
+ +\frac{m\mathsf H(r_h/m)}{\eta}
+ +\frac{D(b+r_h)}{2\eta}+hN\I(\mu).
+ \end{split}
+\end{equation}
+
+\subsection{Coulomb energy through the final smoothing step}
+
+The estimate in this subsection uses only finite Fisher information of $\mu$.  In particular, it does not differentiate a Kantorovich potential.
+
+Couple $W\sim p_h$ to
+\[
+ Z=W+\sqrt{2t}\,G,
+\]
+and, conditional on $Z$, sample $Y$ independently of $W$ using the
+product posterior in \eqref{up:bayes-definition}. Explicitly, the joint law is
+\[
+ \dd\mathbb P(w,z,y)
+ =p_h(\dd w)G_t^{(D)}(z-w)\dd z
+   \prod_{i=1}^N\frac{\mu(y_i)G_t(z_i-y_i)}{\nu_t(z_i)}\dd y.
+\]
+Thus $Y\perp W\mid Z$. The law of $Y$ is \eqref{up:final-density}, and each
+pair $(Y_i,Z_i)$ has density $\mu(y_i)G_t(z_i-y_i)$, regardless of the
+correlations in $p_h$. Consequently
+\begin{equation}\label{up:displacement}
+ \mathbb E|Y-W|^2\leq8Dt,
+ \qquad
+ \mathbb E[Y_i-Z_i\mid W,Z]=2t\nabla\log\nu_t(Z_i).
+\end{equation}
+The second identity follows by differentiating $\nu_t=\mu*G_t$.
+
+Choose a smooth nonnegative truncation $c_a\leq c$, equal to $c$ whenever
+every pair distance is at least $a/4$, with bounded first and second
+derivatives. The linear Taylor terms satisfy
+\begin{align*}
+ \E[\nabla c_a(W)\cdot(Z-W)]&=0,\\
+ \E[\nabla c_a(W)\cdot(Y-Z)]
+ &=2t\E[\nabla c_a(W)\cdot\nabla\log\nu_t^{\otimes N}(Z)].
+\end{align*}
+The second equality uses the explicit conditional independence above.
+The quadratic Taylor remainder is at most
+$4D\|D^2c_a\|_\infty t$ by \eqref{up:displacement}.
+Thus
+\begin{align}\label{up:truncated-cost}
+ \mathbb E[c_a(Y)-c_a(W)]
+ &\leq C_a t\left(1+\sum_i\mathbb E|\nabla\log\nu_t(Z_i)|\right)\nonumber\\
+ &\leq C_{a,N}t\bigl(1+\sqrt{\I(\mu)}\bigr).
+\end{align}
+The constants here are independent of $K$, $\varepsilon$, and $\eta$.
+
+The tails omitted by $c_a$ are negligible.  Indeed \eqref{up:separation}, \eqref{up:coupling-tail}, the ordinary Gaussian increment $Z-W$, and the exact Gaussian marginal distribution of $Y_i-Z_i$ give
+\begin{equation}\label{up:final-collision-prob}
+ \mathbb P\left(\min_{i<j}|Y_i-Y_j|<a/4\right)
+ \leq C\bigl(e^{-c_\varepsilon/h}+e^{-c/t}\bigr).
+\end{equation}
+For a finite-Fisher density $v$ on $\R^{3N}$, the three-dimensional Hardy inequality in each relative coordinate gives
+\begin{equation}\label{up:hardy-coulomb}
+ \int c(Y)^2v(Y)\,\dd Y\leq C_N \I(v).
+\end{equation}
+For example, for a single pair it follows by writing $r=y_i-y_j$ that
+\[
+ \int\frac{|\sqrt v|^2}{|r|^2}
+ \leq4\int|\nabla_r\sqrt v|^2
+ \leq2\int\bigl(|\nabla_{y_i}\sqrt v|^2+|\nabla_{y_j}\sqrt v|^2\bigr).
+\]
+Using \eqref{up:combined-fisher}, \eqref{up:final-collision-prob}, and Cauchy--Schwarz in \eqref{up:hardy-coulomb}, for fixed construction parameters and $t\in[\eta h,2\eta h]$ we obtain
+\[
+ \int(c-c_a)v_{h,K,\varepsilon,\eta}=o(h).
+\]
+Since $c_a\leq c$ and both $p_h$ and the final density have exact marginals $\mu$, their integrals of $\sum_i u(x_i)$ agree.  Therefore \eqref{up:truncated-cost} implies
+\begin{equation}\label{up:final-potential}
+ \int Vv_{h,K,\varepsilon,\eta}
+ \leq\int V\,\dd p_h
+ +C_{a,N}t\bigl(1+\sqrt{\I(\mu)}\bigr)+o(h).
+\end{equation}
+
+\begin{lemma}[A coarse recovery bound]\label{up:coarse}
+For every optimal coupling $\gamma$ there is an exact-marginal family $w_h\rightharpoonup\gamma$ such that
+\[
+ \limsup_{h\downarrow0}\mathcal E_h(w_h)\leq C_{N,\mu}<\infty.
+\]
+The constant can be chosen independently of the particular optimal coupling.
+\end{lemma}
+
+\begin{proof}
+Use $w_h=R_h(\gamma*G_h^{(D)})$, with the posterior kernel of Lemma~\ref{up:bayes}.  No rejection or good-set restriction is used.  Fisher convexity and \eqref{up:bayes-fisher} give
+\[
+ \I(w_h)\leq\frac{D}{2h}+N\I(\mu).
+\]
+In the coupling \eqref{up:displacement}, now with $W\sim\gamma$ and $t=h$, the smooth truncated Coulomb cost changes by at most $C_{a,N}h(1+\sqrt{\I(\mu)})$.  Separation of $\gamma$ makes the final collision probability exponentially small in $1/h$.  Hardy's inequality and the displayed Fisher bound therefore make the omitted Coulomb tail $o(h)$.  The exact marginals cancel the integrals of $\sum_i u(x_i)$, proving the claimed energy bound.  The displacement bound gives weak convergence to $\gamma$.  Uniform collision exclusion for all optimal couplings makes the constant independent of $\gamma$.
+\end{proof}
+
+\subsection{Completion of the scalar upper bound}
+
+For an eigenvalue $\kappa\geq0$ of $H$, the choice \eqref{up:covariance} has eigenvalue $(2\sqrt\kappa+\varepsilon)^{-1}$.  The elementary estimate
+\begin{equation}\label{up:eigenvalue-energy}
+ \frac18(2\sqrt\kappa+\varepsilon)
+ +\frac{\kappa}{2(2\sqrt\kappa+\varepsilon)}
+ \leq\frac12\sqrt\kappa+\frac\varepsilon8
+\end{equation}
+also holds when $\kappa=0$.  Combining \eqref{up:potential-before}, \eqref{up:combined-fisher}, and \eqref{up:final-potential}, first letting $h\downarrow0$ with the other parameters fixed, gives
+\begin{equation}\label{up:fixed-parameter-bound}
+ \limsup_{h\downarrow0}\mathcal E_h(v_{h,K,\varepsilon,\eta})
+ \leq\frac12\int_{\Gamma_K}\tr\sqrt H\,\dd\gamma
+ +\frac{D\varepsilon}{8}
+ +\frac{Db}{16\eta}
+ +C_{a,N,\mu}\eta.
+\end{equation}
+The entropy term disappears because $r_h\to0$ at fixed $(K,\varepsilon,\eta)$.
+
+Choose compact good sets $K_j$ with $b_j=1-\gamma(K_j^N)\to0$, and choose $\eta_j\downarrow0$ such that $b_j/\eta_j\to0$, for example $\eta_j=\sqrt{b_j}+j^{-1}$.  Then let $j\to\infty$ in \eqref{up:fixed-parameter-bound}, and finally let $\varepsilon\downarrow0$.  The integrand is nonnegative, so the good-set integral never exceeds the desired full integral.  A diagonal choice of the parameters produces a family indexed by all sufficiently small $h$ with the claimed upper bound.
+
+For fixed parameters, $W-X\to0$ in probability by \eqref{up:coupling-tail}, and the final displacement tends to zero in $L^2$ by \eqref{up:displacement}.  Thus the final densities converge weakly to $\gamma$.  The diagonal sequence can retain this convergence by using a countable determining family of bounded continuous functions.  If $\gamma$ is symmetric, the covariance construction and the set $K^N$
+are permutation equivariant. The moving fluxes $s_{i,h}$ are then identical
+almost everywhere, so a common representative of the acceptance rule can
+be used in all coordinates. Independent identical uniforms, heat
+convolution, and Bayesian restoration all preserve this symmetry.
+The final densities are therefore symmetric. This proves
+Theorem~\ref{up:recovery}.
+
+\subsection{Local collision Fisher information for the statistics step}
+
+The scalar recovery can also be chosen with a quantitative local kinetic estimate.  This is needed because a finite global Fisher bound by itself does not control an inverse-square weighted kinetic density.
+
+For a Borel set $B\subset\R^D$ write
+\[
+ \I_B(v)=\int_B\frac{|\nabla v|^2}{v},
+ \qquad B_0=\left\{\min_{i<j}|x_i-x_j|<a/4\right\},
+ \qquad B_1=\left\{\min_{i<j}|x_i-x_j|<a/2\right\}.
+\]
+\begin{lemma}[Local collision kinetic bound]\label{up:local-fisher}\label{up:collision}
+For the selected-time recovery above, at fixed $(K,\varepsilon,\eta)$,
+\begin{equation}\label{up:local-fisher-final}
+ \limsup_{h\downarrow0}hI_{B_0}(v_{h,K,\varepsilon,\eta})
+ \leq C_N\frac b\eta.
+\end{equation}
+The harmless constants multiplying exponentially small terms may depend on $(K,\varepsilon,\eta)$.  The constant on the right can be chosen independently of $K$ and $\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+For $q_t=f_t+a_t$, the pointwise identity \eqref{up:pointwise-defect} implies
+\begin{equation}\label{up:local-defect-bound}
+ \frac{|\nabla f_t|^2}{f_t}
+ \leq2\frac{|\nabla q_t|^2}{q_t}+2j_t.
+\end{equation}
+One way to see this is to write the score of $f_t$ as the score of $q_t$ plus $(a_t/q_t)(\nabla\log f_t-\nabla\log a_t)$ and apply the square inequality.
+
+The reference $q_{h,t}$ is a mixture of Gaussians centered at separated configurations, with covariance $hA_\varepsilon(X)+2t\Id$.  Conditional Jensen applied to its score gives
+\[
+ I_{B_1}(q_{h,t})\leq\frac{C_{K,\varepsilon,\eta}}h e^{-c_{\varepsilon,\eta}/h}.
+\]
+This follows directly by integrating the squared Gaussian score on $B_1$: any such point is a fixed positive distance from its center, and the covariance eigenvalues are bounded above and below by fixed positive multiples of $h$.  Convexity, \eqref{up:local-defect-bound}, and the selected-time estimate yield
+\begin{equation}\label{up:local-heat-fisher}
+ I_{B_1}(p_{h,t})
+ \leq\frac{C_{K,\varepsilon,\eta}}h e^{-c/h}
+ +\frac{2m\mathsf H(r_h/m)}{\eta h}
+ +\frac{D(b+r_h)}{2\eta h}.
+\end{equation}
+
+Let $s_t=\nabla\log p_{h,t}$ and $b_t=\nabla\log\nu_t^{\otimes N}$.  The posterior score identity from Lemma~\ref{up:bayes} is
+\[
+ \nabla\log v(Y)=\nabla\log\mu^{\otimes N}(Y)
+       +\mathbb E[s_t(Z)-b_t(Z)\mid Y].
+\]
+Conditional Jensen and the square inequality show
+\begin{equation}\label{up:local-output-score}
+ I_{B_0}(v)\leq C_N \I(\mu)
+       +C\mathbb E[\mathbf1_{\{Y\in B_0\}}|s_t(Z)|^2].
+\end{equation}
+Here the terms containing $b_t$ were bounded by $N\I(\nu_t)\leq N\I(\mu)$ using its exact marginal, not by a pointwise bound.
+
+If $Y\in B_0$ but $Z\notin B_1$, at least one posterior coordinate displacement has size at least $a/8$.  Its probability is bounded by $Ce^{-c/t}$.  Furthermore every Gaussian smoothing of a probability measure satisfies
+\begin{equation}\label{up:fourth-score}
+ \int p_{h,t}|s_t|^4\leq\frac{D(D+2)}{4t^2}.
+\end{equation}
+Indeed its score is the conditional mean of $-G/\sqrt{2t}$ in the representation $Z=W+\sqrt{2t}G$, and Jensen proves \eqref{up:fourth-score}.  Cauchy--Schwarz consequently gives
+\[
+ \mathbb E[\mathbf1_{\{Y\in B_0\}}|s_t(Z)|^2]
+ \leq I_{B_1}(p_{h,t})+\frac Ct e^{-c/t}.
+\]
+Insert \eqref{up:local-heat-fisher} into \eqref{up:local-output-score}, multiply by $h$, and take $h\downarrow0$.  The entropy term tends to zero, $h\I(\mu)\to0$, and the remaining term is bounded by $C_Nb/\eta$, as asserted.
+\end{proof}
+
+Together, \eqref{up:final-collision-prob} and \eqref{up:local-fisher-final} permit the statistics conversion to use exponentially small collision mass and vanishing scaled collision kinetic energy.  No assertion that $\int |\nabla\sqrt v|^2|x_i-x_j|^{-2}$ is finite is needed.
+
+
+\section{Recovery by pure fermionic states with physical spin}
+\label{fe:section}
+
+This section treats the unconstrained physical-spin Levy--Lieb search: the
+one-particle spin space is $\mathbb C^2$, and only the spin-summed spatial
+density is prescribed.  No value of the spin projection is imposed.  The
+state constructed below is a single pure antisymmetric spinor.  The argument
+does not assert the corresponding result in a prescribed fully polarized
+spin sector.
+
+Write $X=(x_1,\ldots,x_N)\in\R^{3N}$ and
+\[
+ c(X)=\sum_{1\leq i<j\leq N}\frac1{|x_i-x_j|},
+ \qquad
+ T(\psi)=\frac12\int_{\R^{3N}}|\nabla\psi|^2\,\dd X.
+\]
+For a nonnegative, possibly unnormalized, density $p$, use the homogeneous
+Fisher information
+\[
+ \I(p)=4\int|\nabla\sqrt p|^2\,\dd X,
+ \qquad
+ \I(p;B)=4\int_B|\nabla\sqrt p|^2\,\dd X.
+\]
+For spinors, both kinetic energy and probability density are summed over
+the spin variables.  Let $\rho\geq0$ satisfy
+\[
+ \int_{\R^3}\rho=N,
+ \qquad \sqrt\rho\in H^1(\R^3).
+\]
+In particular, $\rho\in L^3(\R^3)$ by the Sobolev inequality.
+
+If $u$ is a fixed one-body dual potential and
+$V(X)=c(X)-\sum_i u(x_i)$, the renormalized energies used here are
+\begin{align}
+ \cE_h^{\mathrm B}[p]
+   &=\frac h8\I(p)+\frac1h\int Vp\,\dd X,
+   \label{fe:bosonic-energy}\\
+ \cE_h^{\mathrm F}[\Psi]
+   &=hT(\Psi)+\frac1h
+      \sum_s\int V(X)|\Psi(X,s)|^2\,\dd X.
+   \label{fe:fermionic-energy}
+\end{align}
+Here $h=\lambda^{-1/2}$.  The conversion proof compares $hT+c/h$;
+the dual-potential terms then cancel exactly because the spatial density
+is unchanged.
+
+\begin{lemma}[A determinant with prescribed density]
+\label{fe:harriman}
+Let $n\geq0$, $\int n=N$, and $\sqrt n\in H^1(\R^3)$.  There is a
+normalized antisymmetric spatial wavefunction $\Phi_n$ of density $n$
+such that
+\begin{equation}
+ T(\Phi_n)\leq\frac{K_N}{2}
+              \int_{\R^3}|\nabla\sqrt n|^2\,\dd x,
+ \qquad
+ \langle\Phi_n,c\Phi_n\rangle\leq D[n],
+ \label{fe:determinant-bounds}
+\end{equation}
+where
+\[
+ K_N=1+\frac{16\pi^2}{N}\sum_{k=0}^{N-1}k^2,
+ \qquad
+ D[n]=\frac12\iint_{\R^3\times\R^3}
+             \frac{n(x)n(y)}{|x-y|}\,\dd x\,\dd y.
+\]
+\end{lemma}
+
+\begin{proof}
+Use Harriman's orbital construction~\cite{Harriman}. Define the normalized
+one-dimensional marginal and its cumulative distribution by
+\[
+ f(t)=\frac1N\int_{\R^2}n(t,x_2,x_3)\,\dd x_2\,\dd x_3,
+ \qquad F(t)=\int_{-\infty}^t f(s)\,\dd s.
+\]
+Marginal Cauchy--Schwarz gives
+\begin{equation}
+ \int_\R |(\sqrt f)'|^2\,\dd t
+ \leq\frac1N\int_{\R^3}|\nabla\sqrt n|^2\,\dd x.
+ \label{fe:marginal-fisher}
+\end{equation}
+For $w=\sqrt f$, the one-dimensional Sobolev estimate
+$\|w\|_\infty^2\leq2\|w\|_2\|w'\|_2$, together with
+$\|w\|_2=1$, implies
+\begin{equation}
+ \int_\R f^3\,\dd t
+ \leq4\int_\R |(\sqrt f)'|^2\,\dd t.
+ \label{fe:one-dimensional-gn}
+\end{equation}
+The orbitals
+\[
+ \varphi_k(x)=\sqrt{\frac{n(x)}N}
+                \exp\bigl(2\pi\mathrm i kF(x_1)\bigr),
+ \qquad k=0,\ldots,N-1,
+\]
+are orthonormal: integration against $f(t)\,\dd t$ followed by the
+cumulative-distribution substitution reduces their scalar products to
+$\int_0^1\exp(2\pi\mathrm i(k-j)s)\,\dd s$.
+The usual normalized Slater determinant of these orbitals has density $n$.
+Its kinetic energy is
+\begin{align*}
+ T(\Phi_n)
+ &=\frac12\int|\nabla\sqrt n|^2
+    +2\pi^2\left(\sum_{k=0}^{N-1}k^2\right)\int_\R f^3\\
+ &\leq
+   \left(\frac12+\frac{8\pi^2}{N}
+                     \sum_{k=0}^{N-1}k^2\right)
+       \int|\nabla\sqrt n|^2.
+\end{align*}
+The same estimates show directly that all orbitals belong to $H^1$.
+The determinant's Coulomb energy is its direct term $D[n]$ minus a
+nonnegative exchange term, proving the second inequality.
+\end{proof}
+
+\begin{lemma}[Filling a small density deficit]
+\label{fe:deficit}
+Suppose $0\leq r\leq\rho$, $\int r=Nm$ with $0<m\leq1$, and
+$\sqrt r\in H^1(\R^3)$.  The unnormalized determinant
+$\sqrt m\,\Phi_{r/m}$ has density $r$, squared norm $m$, and satisfies
+\begin{align}
+ mT(\Phi_{r/m})
+   &\leq\frac{K_N}{2}\int|\nabla\sqrt r|^2,
+   \label{fe:deficit-kinetic}\\
+ m\langle\Phi_{r/m},c\Phi_{r/m}\rangle
+   &\leq C_N\|\rho\|_3^{1/2}\sqrt m.
+   \label{fe:deficit-coulomb}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The kinetic assertion follows from Lemma~\ref{fe:harriman} and
+$\sqrt{r/m}=m^{-1/2}\sqrt r$.
+For the interaction bound, split the Coulomb convolution at a radius
+$R>0$.  H\"older's inequality on the inner ball gives
+\[
+ \sup_x\int\frac{r(y)}{|x-y|}\,\dd y
+ \leq C\|\rho\|_3 R+\frac{Nm}{R}.
+\]
+Choosing $R$ proportional to $(Nm/\|\rho\|_3)^{1/2}$ yields
+\[
+ D[r]\leq C(Nm)^{3/2}\|\rho\|_3^{1/2}.
+\]
+Finally,
+$m\langle\Phi_{r/m},c\Phi_{r/m}\rangle
+ \leq mD[r/m]=D[r]/m$.
+\end{proof}
+
+\begin{lemma}[An antisymmetric phase with a small amplitude defect]
+\label{fe:phase}
+For $N\geq2$, $0<\delta<1$, and $R\in SO(3)$, define
+\[
+ z_i=(Rx_i)_1+\mathrm i(Rx_i)_2,
+ \qquad
+ A_{R,\delta}(X)=
+ \prod_{i<j}\frac{z_i-z_j}
+                    {\sqrt{|z_i-z_j|^2+\delta^2}},
+ \qquad
+ b_{R,\delta}(X)=\sqrt{1-|A_{R,\delta}(X)|^2}.
+\]
+Then $A_{R,\delta}$ is antisymmetric, $b_{R,\delta}$ is symmetric,
+and $|A_{R,\delta}|^2+b_{R,\delta}^2=1$.
+Let
+\[
+ B_a=\{X:\min_{i<j}|x_i-x_j|<a\},
+ \qquad L_\delta=1+|\log\delta|.
+\]
+Normalized Haar averaging over $R\in SO(3)$ gives, for $X\notin B_a$,
+\begin{align}
+ \E_R b_{R,\delta}(X)^2&\leq C_{N,a}\delta^2L_\delta,
+ \label{fe:phase-mass}\\
+ \E_R|\nabla A_{R,\delta}(X)|^2&\leq C_{N,a}L_\delta,
+ \label{fe:phase-gradient}\\
+ \E_R|\nabla b_{R,\delta}(X)|^2&\leq C_{N,a}.
+ \label{fe:complement-gradient}
+\end{align}
+Everywhere in configuration space one also has
+\begin{equation}
+ b_{R,\delta}^2\leq1,
+ \qquad
+ |\nabla A_{R,\delta}|^2+|\nabla b_{R,\delta}|^2
+      \leq C_N\delta^{-2}.
+ \label{fe:phase-global}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The numerator of $A_{R,\delta}$ is a complex Vandermonde product and
+changes by the sign of a permutation.  Its denominator is symmetric.
+Index the $M=N(N-1)/2$ pairs by $j$, and write
+\[
+ a_j=\frac{z_i-z_k}{\sqrt{s_j^2+\delta^2}},
+ \qquad b_j=\frac\delta{\sqrt{s_j^2+\delta^2}},
+ \qquad s_j=|z_i-z_k|.
+\]
+Thus $|a_j|^2+b_j^2=1$ and
+$b^2=1-\prod_j(1-b_j^2)\leq\sum_j b_j^2$.
+The map
+\[
+ B(v_1,\ldots,v_M)=\sqrt{1-\prod_j(1-v_j^2)}
+\]
+is one-Lipschitz in each coordinate on $[0,1]^M$.  Indeed, wherever
+its derivative is defined,
+\[
+ \left|\frac{\partial B}{\partial v_j}\right|
+ =\frac{v_j\prod_{k\ne j}(1-v_k^2)}{B(v)}\leq1,
+\]
+because $B(v)\geq v_j$; the assertion at the remaining boundary points
+follows by continuity.  The chain rule and Cauchy--Schwarz therefore give
+\[
+ |\nabla b|^2\leq M\sum_j|\nabla b_j|^2
+       \leq C_N\sum_j\frac{\delta^2}{(s_j^2+\delta^2)^2}.
+\]
+Direct differentiation of $a_j$ similarly gives
+\[
+ |\nabla A|^2\leq M\sum_j|\nabla a_j|^2
+       \leq C_N\sum_j\frac1{s_j^2+\delta^2}.
+\]
+These estimates prove \eqref{fe:phase-global}.
+
+For a fixed separation vector of length $d$, its projection onto a
+uniformly oriented plane has squared length $d^2(1-u^2)$, where $u$
+is uniform on $[-1,1]$.  Consequently,
+\begin{align*}
+ \E_R\frac1{s^2+\delta^2}
+ &\leq\int_0^1\frac{\dd u}{d^2(1-u)+\delta^2}
+   =\frac1{d^2}\log\left(1+\frac{d^2}{\delta^2}\right),\\
+ \E_R\frac{\delta^2}{(s^2+\delta^2)^2}
+ &\leq\int_0^1\frac{\delta^2\,\dd u}
+                         {(d^2(1-u)+\delta^2)^2}
+   \leq\frac1{d^2}.
+\end{align*}
+The function $v\mapsto\log(1+v)/v$ decreases for $v>0$.
+For $d\geq a$, the first bound is therefore at most
+$a^{-2}\log(1+a^2/\delta^2)\leq C_aL_\delta$.
+Summing over the pairs proves all three averaged estimates.
+\end{proof}
+
+\begin{theorem}[Conversion to pure physical-spin recovery states]
+\label{fe:conversion}
+Let $p_h$ be symmetric probability densities on $\R^{3N}$, with
+spin-summed one-body density exactly $\rho$, and suppose
+\begin{equation}
+ \I(p_h)\leq C_{\mathrm{kin}}h^{-1}.
+ \label{fe:input-fisher}
+\end{equation}
+Fix $a>0$.  Assume that, for some $C,\kappa>0$ and all sufficiently
+small $h$,
+\begin{equation}
+ \int_{B_a}p_h\,\dd X\leq C\exp(-\kappa/h).
+ \label{fe:input-collision-mass}
+\end{equation}
+Then there are normalized pure antisymmetric spinors $\Psi_h$ with
+one-particle spin space $\mathbb C^2$ and density exactly $\rho$ such that
+\begin{equation}
+ \cE_h^{\mathrm F}[\Psi_h]
+ \leq\cE_h^{\mathrm B}[p_h]
+       +C_N h\I(p_h;B_a)+o(1).
+ \label{fe:conversion-estimate}
+\end{equation}
+The $o(1)$ may depend on the fixed input constants, $a$, and $\rho$.
+In particular, if $h\I(p_h;B_a)\to0$, conversion changes the limiting
+renormalized energy by at most $o(1)$.
+\end{theorem}
+
+\begin{proof}
+Set $\psi_h=\sqrt{p_h}$, $\delta=h^2$, and
+$\varepsilon_h=\int_{B_a}p_h$.  For a rotation $R$ let
+\begin{align*}
+ m_R&=\int b_{R,\delta}^2p_h,\\
+ J_R&=4\int b_{R,\delta}^2|\nabla\psi_h|^2,\\
+ G_R&=\int p_h|\nabla A_{R,\delta}|^2,
+ \qquad
+ H_R=\int p_h|\nabla b_{R,\delta}|^2.
+\end{align*}
+By Lemma~\ref{fe:phase} and Tonelli's theorem,
+\begin{align}
+ \E_Rm_R&\leq C_{N,a}\delta^2L_\delta+\varepsilon_h,
+ \label{fe:averaged-mass}\\
+ \E_RJ_R&\leq C_{N,a}\delta^2L_\delta\I(p_h)
+                         +\I(p_h;B_a),
+ \label{fe:averaged-defect-fisher}\\
+ \E_RG_R&\leq C_{N,a}L_\delta+C_N\delta^{-2}\varepsilon_h,
+ \label{fe:averaged-phase-cost}\\
+ \E_RH_R&\leq C_{N,a}+C_N\delta^{-2}\varepsilon_h.
+ \label{fe:averaged-complement-cost}
+\end{align}
+Markov's inequality and a union bound select a single rotation for which
+all four quantities are at most eight times their respective displayed
+upper bounds.  A zero upper bound causes no difficulty, since the
+corresponding nonnegative quantity then vanishes for almost every
+rotation.  Fix such a rotation and suppress $R,\delta$ from the notation.
+
+The symmetric function $b\psi_h$ has squared norm $m=m_R$.  Define its
+one-body density
+\[
+ r_h(x_1)=N\int_{\R^{3(N-1)}}
+             b(X)^2p_h(X)\,\dd x_2\cdots\dd x_N.
+\]
+Then $0\leq r_h\leq\rho$ and $\int r_h=Nm$.
+Marginal Cauchy--Schwarz, together with symmetry, proves
+\begin{equation}
+ \int|\nabla\sqrt{r_h}|^2
+ \leq N\int|\nabla_{x_1}(b\psi_h)|^2
+ =\int|\nabla(b\psi_h)|^2.
+ \label{fe:defect-ho}
+\end{equation}
+In particular $\sqrt{r_h}\in H^1$.  Moreover,
+\begin{equation}
+ T(b\psi_h)
+ \leq\int b^2|\nabla\psi_h|^2+\int p_h|\nabla b|^2
+ =\frac14J_R+H_R.
+ \label{fe:complement-kinetic}
+\end{equation}
+
+Let $\chi_+$ and $\chi_-$ be the normalized all-up and all-down spin
+vectors, respectively.  They are orthogonal and each is symmetric under
+particle permutations.  With the determinant from
+Lemma~\ref{fe:harriman}, define
+\begin{equation}
+ \Psi_h(X,s)=A(X)\psi_h(X)\chi_+(s)
+          +\sqrt m\,\Phi_{r_h/m}(X)\chi_-(s).
+ \label{fe:pure-spinor}
+\end{equation}
+For $N\geq2$ and $\delta>0$, one has $0<m<1$: $b^2>0$ at every finite
+configuration, while $b^2<1$ away from the finite union of projected
+coincidence sets. Each such set is Lebesgue null, and $p_h$ is a
+density.
+Both spatial terms in \eqref{fe:pure-spinor} are antisymmetric.
+Consequently $\Psi_h$ is a pure antisymmetric spinor.  Orthogonality of
+the spin channels gives
+\[
+ \|\Psi_h\|_2^2=(1-m)+m=1,
+ \qquad
+ \rho_{\Psi_h}=(\rho-r_h)+r_h=\rho.
+\]
+There are no kinetic or interaction cross terms between the spin
+channels.
+
+The exact identity $|A|^2+b^2=1$, and the fact that $\psi_h$ is real,
+give the pointwise partition identity
+\begin{equation}
+ T(A\psi_h)+T(b\psi_h)
+ =T(\psi_h)+\frac12\int p_h
+                         (|\nabla A|^2+|\nabla b|^2).
+ \label{fe:exact-partition}
+\end{equation}
+Indeed, the cross terms cancel because
+$\operatorname{Re}(\overline A\nabla A)+b\nabla b=0$.
+Equations \eqref{fe:deficit-kinetic} and \eqref{fe:defect-ho} imply
+$mT(\Phi_{r_h/m})\leq K_NT(b\psi_h)$.
+Thus
+\begin{equation}
+ T(\Psi_h)-T(\psi_h)
+ \leq(K_N-1)T(b\psi_h)+\frac12(G_R+H_R).
+ \label{fe:total-kinetic-comparison}
+\end{equation}
+Using \eqref{fe:averaged-defect-fisher}--\eqref{fe:complement-kinetic},
+the selected rotation, $\delta=h^2$, and
+\eqref{fe:input-fisher}--\eqref{fe:input-collision-mass}, we obtain
+\begin{align}
+ h\bigl(T(\Psi_h)-T(\psi_h)\bigr)
+ &\leq C_N h\I(p_h;B_a)
+     +C_{N,a}h\delta^2L_\delta\I(p_h)
+     +C_{N,a}hL_\delta
+     +C_Nh\delta^{-2}\varepsilon_h\notag\\
+ &= C_N h\I(p_h;B_a)+o(1).
+ \label{fe:kinetic-final}
+\end{align}
+
+Since $c\geq0$, deleting the probability $b^2p_h$ cannot increase the
+main term's Coulomb energy.  Lemma~\ref{fe:deficit} therefore gives
+\[
+ \langle\Psi_h,c\Psi_h\rangle-\int cp_h
+ \leq C_N\|\rho\|_3^{1/2}\sqrt m.
+\]
+The selected version of \eqref{fe:averaged-mass} gives
+\[
+ \frac{\sqrt m}{h}
+ \leq C_{N,a}\frac{\delta\sqrt{L_\delta}}h
+       +C_N\frac{\sqrt{\varepsilon_h}}h
+ =O\bigl(h\sqrt{1+|\log h|}\bigr)+o(1)
+ \longrightarrow0.
+\]
+Combining this with \eqref{fe:kinetic-final}, and canceling the
+one-body dual-potential terms by equality of the densities, proves
+\eqref{fe:conversion-estimate}.
+\end{proof}
+
+\begin{corollary}[Iterated good-set recovery]
+\label{fe:iterated}
+Suppose the scalar recovery construction has an auxiliary parameter
+$\eta>0$.  For each fixed $\eta$, assume the hypotheses of
+Theorem~\ref{fe:conversion}, with constants allowed to depend on
+$\eta$, and suppose
+\[
+ \limsup_{h\downarrow0}h\I(p_{h,\eta};B_a)
+       \leq r(\eta),
+ \qquad r(\eta)\longrightarrow0.
+\]
+Then
+\[
+ \limsup_{\eta\downarrow0}\limsup_{h\downarrow0}
+ \bigl(\cE_h^{\mathrm F}[\Psi_{h,\eta}]
+       -\cE_h^{\mathrm B}[p_{h,\eta}]\bigr)\leq0.
+\]
+A diagonal selection therefore lifts this scalar recovery to pure
+fermionic states with physical spin and the same limiting energy.
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{fe:conversion-estimate} for fixed $\eta$ and then let
+$\eta\downarrow0$.  All errors depending on fixed good-set parameters
+are sent to zero in the inner $h$-limit before the diagonal is selected.
+\end{proof}
+
+The scalar construction supplies the two collision estimates required here:
+Lemma~\ref{up:collision} controls the collision-localized Fisher information,
+and \eqref{up:final-collision-prob} supplies the exponentially small collision
+probability.  In particular, no inverse-square-weighted Fisher estimate is
+assumed in the conversion argument.
+
+
+\section{Assembly of the theorem and the order of limits}
+\label{sec:assembly}
+The scalar lower bound is Theorem~\ref{lo:main}. The coarse recovery kernel
+from Section~\ref{sec:upper} gives, for any classical optimal plan, exact
+marginals, weak convergence back to that plan, and a uniformly bounded
+$\cE_h$. Applying the lower bound shows in particular that $Z[\rho]<\infty$.
+
+Fix $\varepsilon_0>0$ and choose an optimal plan $\gamma$ with
+$\tfrac12\int\tr\sqrt H\dd\gamma\le Z[\rho]+\varepsilon_0$. Average over
+particle permutations if necessary. Both the cost and the Hessian trace
+integrand are permutation invariant, so this does not change the value.
+The recovery construction in Section~\ref{sec:upper} produces symmetric
+densities, because all of its operations commute with particle permutations.
+
+For clarity, its parameter order can be taken as follows. First fix the
+covariance regularizer $\varepsilon>0$ and a compact good set $K$. Put
+$b=\gamma((K^N)^c)$ and choose $0<\eta<1$. Then let $h\downarrow0$. The
+rejection mass from the good component tends to zero in this first limit.
+The normalized recovery bound has the form
+\[
+ \limsup_{h\downarrow0}\cE_h(p_h)
+ \le \frac12\int\tr\sqrt H\dd\gamma
+       +\frac{D\varepsilon}{8}
+       +C\left(\eta+\frac b\eta\right),
+\]
+where the displayed error constant does not depend on the chosen good set.
+At the same stage, the normalized Fisher information in a fixed small
+collision region is bounded by $Cb/\eta+o(1)$.
+
+Apply Theorem~\ref{fe:conversion} with its collision radius
+$a_F=a/4$, where $a$ is the classical separation in
+\eqref{up:separation}. Its collision set is then exactly the set $B_0$ in
+Lemma~\ref{up:collision}. For each fixed $(K,\varepsilon,\eta)$,
+\eqref{up:combined-fisher} supplies $\I(p_h)=O(h^{-1})$ and
+\eqref{up:final-collision-prob} supplies exponentially small collision mass.
+The pure-spin construction therefore adds at most another $C_Nb/\eta+o(1)$ to the
+normalized energy. Choose good sets with $b\to0$, take for example
+$\eta=\sqrt b$ when $b>0$ (or take $\eta\downarrow0$ separately when $b=0$),
+and then let $\varepsilon\downarrow0$ and $\varepsilon_0\downarrow0$.
+All other constants may depend on the parameters that were fixed before the
+$h$ limit; all such terms are already $o(1)$ in that inner limit. The usual
+diagonal choice gives one recovery family for all sufficiently small $h$.
+Consequently
+\[
+ \limsup_{\lambda\to\infty}
+ \frac{F^F_\lambda[\rho]-\lambda C_0}{\sqrt\lambda}\le Z[\rho].
+\]
+
+For the reverse inequality take any sequence of almost-minimizing spinors
+along which the lower limit is finite. Their spatial densities have exact
+marginals. Tightness, the vector-valued Fisher inequality, and
+Theorem~\ref{lo:main} yield the bound $\liminf\ge Z[\rho]$.
+This proves the displayed expansion for the pure-spin problem and the scalar
+problem. The ensemble value lies between the two and has the same limit.
+
+The argument can be repeated with any bounded Lipschitz semiconcave optimal
+dual potential. Its left-hand side is unchanged. Therefore the resulting
+infimum defining $Z[\rho]$ is independent of that choice. This proves the
+last assertion of Theorem~\ref{thm:main} without an additional uniqueness
+assumption on the dual potential.
+
+\section{Interaction and kinetic coefficients}
+\begin{lemma}[A concavity consequence]
+If a finite concave function obeys
+$F(\lambda)=a\lambda+b\sqrt\lambda+o(\sqrt\lambda)$, then every
+supergradient $v_\lambda\in\partial^+F(\lambda)$ satisfies
+\[
+ v_\lambda=a+\frac b{2\sqrt\lambda}+o(\lambda^{-1/2}).
+\]
+\end{lemma}
+\begin{proof}
+For fixed $s>1$, concavity gives
+\[
+ \frac{F(s\lambda)-F(\lambda)}{(s-1)\lambda}
+ \le v_\lambda\le
+ \frac{F(\lambda)-F(\lambda/s)}{(1-1/s)\lambda}.
+\]
+Subtract $a$, multiply by $\sqrt\lambda$, and let $\lambda\to\infty$.
+The lower and upper bounds become $b/(\sqrt s+1)$ and
+$b\sqrt s/(\sqrt s+1)$. Let $s\downarrow1$.
+\end{proof}
+
+The constrained-search value is concave in the coupling parameter. The
+interaction expectation of any exact minimizing state is a supergradient,
+because that state is an admissible trial state at every other coupling.
+Accordingly, wherever exact minimizers are used, Theorem~\ref{thm:main} gives
+\[
+ \langle c\rangle_\lambda
+ =C_0+\frac{Z[\rho]}{2\sqrt\lambda}+o(\lambda^{-1/2}),
+ \qquad
+ \langle\widehat T\rangle_\lambda
+ =\frac12Z[\rho]\sqrt\lambda+o(\sqrt\lambda).
+\]
+Subtracting the fixed Hartree energy from the interaction expectation shows
+that the conventional adiabatic-connection coefficient is $Z[\rho]/2$.
+No differentiation of an uncontrolled remainder is used.
+
+\section{Verification boundaries}
+The statement proved by the proposed argument is the two-term expansion at
+each fixed density. The proof uses nonquantitative good-set selection and a
+selected heat time. It supplies no uniform rate over a class of densities.
+It also supplies no constant term in the expansion.
+
+The pure-state construction uses two orthogonal symmetric spin strings. It
+therefore concerns the usual spin-summed constrained search with unrestricted
+two-valued spin. It does not prove the same theorem in a prescribed spin
+sector. All density constraints in the construction hold exactly at finite
+$h$; weak marginal convergence is used only in the lower-bound localization
+lemma. No AI-generated external theorem is taken as an axiom or assumed true.
+
+Three parts of the argument deserve particular scrutiny:
+\begin{enumerate}
+\item the use of total-variation convergence of the localization-center
+      marginals to retain measurable good sets in the lower bound;
+\item the use of the binary entropy dissipation to smooth the small rejected
+      mass without changing the Fisher coefficient;
+\item the exact-density pure-spin lift, including control of Fisher
+      information in the collision region before the phase is introduced.
+\end{enumerate}
+Their proofs and scale estimates are given above. No claim of priority is
+made.
+
+\begin{thebibliography}{9}
+\bibitem{BCD}
+G. Buttazzo, T. Champion, and L. De Pascale,
+\emph{Continuity and estimates for multimarginal optimal transportation
+problems with singular costs}, arXiv:1608.08780.
+The inputs used here are Theorem 2.4, Proposition 2.5,
+Theorems 2.6, 3.4, 3.6 and Remark 3.7.
+\url{https://arxiv.org/abs/1608.08780}.
+
+\bibitem{CDS}
+M. Colombo, S. Di Marino, and F. Stra,
+\emph{First Order Expansion in the Semiclassical Limit of the Levy--Lieb
+Functional}, Archive for Rational Mechanics and Analysis 249, 69 (2025).
+\url{https://doi.org/10.1007/s00205-025-02143-7}.
+This reference gives the variational zero-point coefficient and the
+normalization. No general recovery result from this reference is assumed.
+
+\bibitem{GGS}
+P. Gori-Giorgi, G. Vignale, and M. Seidl,
+\emph{Electronic zero-point oscillations in the strong-interaction limit of
+density functional theory}, Journal of Chemical Theory and Computation 5,
+743--753 (2009).
+\url{https://arxiv.org/abs/0812.0742}.
+\bibitem{Harriman}
+J. E. Harriman, \emph{Orthonormal orbitals for the representation of an
+arbitrary density}, Physical Review A 24, 680--682 (1981).
+\url{https://doi.org/10.1103/PhysRevA.24.680}.
+\end{thebibliography}
+\end{document}
