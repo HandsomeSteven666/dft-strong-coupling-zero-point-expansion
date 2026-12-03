@@ -1,0 +1,1289 @@
+% Chinese edition of public preprint v1.0, 3 December 2026.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont={Noto Serif CJK SC Bold},AutoFakeSlant=0.15]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={库仑 Levy-Lieb 泛函强耦合零点能展开的一份候选证明},unicode=true,pdfauthor={Xiuzhi Yang}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 库仑零点能展开}
+\fancyhead[R]{\small 中文预印本}
+\fancyfoot[L]{\small 2026年12月3日}
+\fancyfoot[R]{\thepage}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks[2]
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{备注}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\I}{\mathcal I}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\one}{\mathbf 1}
+
+\title{库仑 Levy--Lieb 泛函强耦合零点能展开的一份候选证明}
+\author{杨修智（Xiuzhi Yang）}
+\date{2026年12月3日}
+
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+本文给出三维库仑 Levy--Lieb 泛函平方根阶展开的一份候选证明，适用于每个固定的有限动能密度和任意有限粒子数。所提出的系数是：用对偶松弛势的 Alexandrov Hessian 矩阵计算谐振零点能，在每个经典最优输运方案上积分，再对所有这类方案取下确界。论证包括适用于非光滑对偶势的约束下界，以及严格保持边缘分布的恢复构造。后者结合次随机的逐坐标 Metropolis 校正、基于热流熵的时刻选取估计，以及带 Fisher 信息界的贝叶斯反向核。另有一项构造将所得对称概率密度提升为具有两值物理自旋、且不施加自旋限制的纯反对称态。文中给出了各步骤之间所需的估计；不假设 Monge 表示、光滑接触流形、密度严格为正、支集连通或有限空间矩。推导过程中使用了 ChatGPT 辅助。本预印本尚未经过同行评议。
+\end{abstract}
+
+\section*{结论范围与已有工作}
+零点能项是严格关联库仑能的首个修正。Gori-Giorgi、Vignale 和 Seidl 推导了相应的物理零点能表达式~\cite{GGS}。Colombo、Di Marino 和 Stra 在其密度假设下证明了普适的半经典下界，并在一维双粒子情形给出了匹配上界~\cite{CDS}。本文主张，对于每个固定的容许密度和每个有限粒子数，三维情形也有匹配的平方根阶展开，且涵盖自旋不受限制的纯费米态。用于上界的试探态精确实现指定的单粒子密度，而不是仅在极限中趋向该密度。
+
+论证的主要步骤是：针对仅在 Alexandrov 意义下具有二阶导数的对偶势建立局域化估计，构造严格保持边缘分布的恢复序列，再将其提升为单个纯反对称旋量。余项是 $o(\sqrt\lambda)$；本文不主张余项为 $O(1)$、误差估计对密度一致，也不主张结论适用于预先指定的自旋扇区。
+
+本文是一份候选证明，结论尚未得到独立核验。随附的核查说明区分了内部核查已修正之处与仍值得复核的分析步骤。推导过程中使用了 ChatGPT 辅助；手稿尚未经过同行评议。
+
+\clearpage
+\tableofcontents
+\newpage
+
+\section{命题与归一化}
+固定 $N\ge2$、$D=3N$，令物理密度 $\rho$ 满足
+\[
+ \rho\ge0,\qquad \int_{\R^3}\rho=N,\qquad
+ \sqrt\rho\in H^1(\R^3).
+\]
+记 $\mu=\rho/N$。对 $X=(x_1,\ldots,x_N)\in\R^D$，定义
+\[
+ c(X)=\sum_{i<j}|x_i-x_j|^{-1}.
+\]
+碰撞对角集上的库仑代价规定为 $+\infty$。本文所用的物理纯态泛函为
+\[
+ F^F_\lambda[\rho]
+ =\inf_{\substack{\Psi\mapsto\rho,\ \|\Psi\|_2=1\\
+                   \Psi\ {
+m antisymmetric}}}
+ \left\{\frac12\sum_{\boldsymbol\sigma}\int|\nabla_X\Psi(X,\boldsymbol\sigma)|^2\dd X
+       +\lambda\sum_{\boldsymbol\sigma}\int c(X)|\Psi(X,\boldsymbol\sigma)|^2\dd X\right\},
+\]
+其中每个自旋变量有两个可能取值。反对称性是指同时交换空间与自旋变量时波函数变号。这里不对总自旋或极化作限制。单粒子密度对所有自旋分量求和；具体约束为
+\[
+ \rho_\Psi(x_1)=N\sum_{\boldsymbol\sigma}
+       \int_{\R^{3(N-1)}}|\Psi(X,\boldsymbol\sigma)|^2
+                  \dd x_2\cdots\dd x_N=\rho(x_1).
+\]
+
+令 $\Pi_N(\mu)$ 为各坐标边缘分布均等于 $\mu$ 的概率耦合，记
+\[
+ C_0=C[\rho]=\min_{\gamma\in\Pi_N(\mu)}\int c\dd\gamma,
+ \qquad \Pi_{\rm opt}(\mu)=\operatorname*{argmin}_{\Pi_N(\mu)}\int c\dd\gamma.
+\]
+为此问题选取一个有界、Lipschitz 连续且半凹的 Kantorovich 势 $u$，并定义
+\[
+ V(X)=c(X)-\sum_i u(x_i),\qquad
+ H(X)=D^2c(X)-\diag\bigl(D^2_Au(x_1),\ldots,D^2_Au(x_N)\bigr).
+\]
+其中 $D^2_Au$ 表示二阶 Alexandrov 展开中的 Hessian 矩阵。定义所需的事实见第~\ref{sec:prelim} 节。特别地，$V\ge0$、$N\int u\dd\mu=C_0$，且对每个最优方案都有 $H\ge0$ 几乎处处成立。定义
+\[
+ Z[\rho]=\inf_{\gamma\in\Pi_{\rm opt}(\mu)}
+                 \frac12\int\tr\sqrt{H(X)}\dd\gamma(X).
+\]
+
+\begin{theorem}[所提出的平方根阶展开]
+\label{thm:main}
+对上述每个密度和粒子数，系数 $Z[\rho]$ 有限，且
+\[
+ \boxed{F^F_\lambda[\rho]
+       =\lambda C[\rho]+\sqrt\lambda\,Z[\rho]+o(\sqrt\lambda)
+       \quad(\lambda\to\infty).}
+\]
+对称标量约束搜索泛函与自旋不受限制的系综泛函也得到相同系数。该系数与所选的有界、Lipschitz 连续且半凹的最优对偶势无关。
+\end{theorem}
+
+\begin{remark}[单粒子情形]
+当 $N=1$ 时，$C[\rho]=Z[\rho]=0$，且对所有 $\lambda$ 均有 $F^F_\lambda[\rho]=\frac12\int|\nabla\sqrt\rho|^2$。因此同样的两项展开成立，此时全部有界能量都包含在 $o(\sqrt\lambda)$ 余项中。
+\end{remark}
+
+对密度（包括次概率密度），标量 Fisher 信息定义为
+\[
+ \I(p)=4\int|\nabla\sqrt p|^2,
+\]
+若平方根不属于 $H^1$，其值规定为 $+\infty$。记
+\[
+ h=\lambda^{-1/2},\qquad
+ \cE_h(p)=\frac h8 \I(p)+\frac1h\int Vp.
+\]
+对边缘分布精确为 $\mu$ 的标量波函数，此式恰为原能量减去 $\lambda C_0$ 后再除以 $\sqrt\lambda$。对旋量，相应的表达式为 $hT[\Psi]+h^{-1}\int Vp_\Psi$。由向量值 Cauchy--Schwarz 不等式可得
+\[
+ \frac18 \I(p_\Psi)\le T[\Psi],\qquad
+ p_\Psi(X)=\sum_{\boldsymbol\sigma}|\Psi(X,\boldsymbol\sigma)|^2.
+\]
+无须对自旋态极小化子作任何假设，这就给出了与标量问题的下界比较。
+
+
+\section{容许类、对偶松弛势与一致泰勒展开集}
+\label{sec:prelim}
+
+在整个证明中，$N\ge2$、$D=3N$，且
+\begin{equation}
+ \rho\ge0,\qquad \int_{\R^3}\rho=N,\qquad
+ \sqrt\rho\in H^1(\R^3),\qquad \mu=\rho/N.
+ \label{pr:density}
+\end{equation}
+我们以同一符号 $\mu$ 表示概率密度及其对应的概率测度。Sobolev 嵌入给出 $\mu\in L^1\cap L^3$，从而乘积测度 $\mu^{\otimes N}$ 的库仑代价有限。记
+\begin{align}
+ c(X)&=\sum_{1\le i<j\le N}\frac1{|x_i-x_j|},
+       \qquad X=(x_1,\ldots,x_N)\in\R^D,\label{pr:cost}\\
+ \Pi_N(\mu)&=\{\gamma\in\mathcal P(\R^D):
+                         (\pi_i)_\#\gamma=\mu\text{ for every }i\},\nonumber\\
+ C_0=C[\rho]&=\min_{\gamma\in\Pi_N(\mu)}\int c\dd\gamma,
+       \qquad
+ \Pi_{\rm opt}(\mu)=\{\gamma\in\Pi_N(\mu):\int c\dd\gamma=C_0\}.
+       \label{pr:ot}
+\end{align}
+最小值确实存在：边缘约束保证紧性，且在弱收敛下封闭；非负的库仑代价是下半连续的。以下测度与波函数均定义在完整配置空间上；不假设最优方案具有 Monge 表示。
+
+\begin{lemma}[正则对偶势与一致分离]
+\label{pr:dual}
+存在一个有界、全局 Lipschitz 连续且全局半凹的函数 $u:\R^3\to\R$ 及常数 $a_0>0$，使得
+\begin{equation}
+ \sum_{i=1}^N u(x_i)\le c(X)\quad\text{for every }X,\qquad
+ N\int u\dd\mu=C_0,
+ \label{pr:dualidentity}
+\end{equation}
+且每个 $\gamma\in\Pi_{\rm opt}(\mu)$ 都满足
+\begin{equation}
+ \supp\gamma\subset
+ \{X:\min_{i<j}|x_i-x_j|\ge a_0\}.
+ \label{pr:separation}
+\end{equation}
+这些常数可以依赖于 $N$ 和 $\mu$，无须对整个容许密度类一致。
+\end{lemma}
+\begin{proof}
+由积分的绝对连续性，当 $r\downarrow0$ 时有 $\sup_x\mu(B_r(x))\to0$。因此 $\mu$ 满足文献~\cite{BCD} 的低集中度假设。该文的对角集排除定理给出 \eqref{pr:separation}，其中 $a_0$ 可对所有最优方案统一选取。同一文献中关于对偶最优值取到和正则势的定理给出 \eqref{pr:dualidentity}，以及有界性、Lipschitz 连续性和半凹性。具体而言，正则性构造对库仑代价以充分小的距离作截断；截断后的最优值仍为 $C_0$，相应的 $c$-变换势有界，并且对原代价在全空间上可行。截断后的径向函数 $\min\{r^{-1},a^{-1}\}$ 为 Lipschitz 连续且半凹，故其变换也具有这两种性质。因此这里不要求 $\rho$ 有界或严格为正。
+\end{proof}
+
+固定一个这样的势，定义其松弛量为
+\begin{equation}
+ V(X)=c(X)-\sum_{i=1}^N u(x_i)\ge0.
+ \label{pr:slack}
+\end{equation}
+该松弛势在碰撞集之外连续，并且取碰撞集上的值为 $+\infty$ 时是下半连续的。对每个代价有限的 $p\in\Pi_N(\mu)$，有
+\begin{equation}
+ \int V\dd p=\int c\dd p-C_0.
+ \label{pr:slackintegral}
+\end{equation}
+特别地，对每个最优方案，$V=0$ 几乎处处成立。
+
+令 $A\subset\R^3$ 为一个具有全 Lebesgue 测度的 Borel 集，使 $u$ 在其上具有 Alexandrov 意义下的二阶可微性。对每个 $x\in A$，存在梯度 $g(x)=\nabla u(x)$ 及对称矩阵 $B(x)=D^2u(x)$，使得
+\begin{equation}
+ u(x+v)=u(x)+g(x)\cdot v+\tfrac12v^{\mathsf T}B(x)v+o(|v|^2)
+       \qquad(v\to0).
+ \label{pr:alexandrov}
+\end{equation}
+这里的余项估计对所有增量 $v$ 成立，而不只是对落在某个密度为一的集合中的增量成立。下面的局域化步骤将用到这一区别。选取 $g$、$B$ 在 $A$ 上的可测版本。由于 $\mu$ 绝对连续，$\Pi_N(\mu)$ 中的每个方案在 $A^N$ 上都具有全质量。
+
+在 $A^N$ 的非碰撞部分，记
+\begin{equation}
+ H(X)=D^2c(X)-\diag\bigl(B(x_1),\ldots,B(x_N)\bigr).
+ \label{pr:hessian}
+\end{equation}
+
+\begin{lemma}[接触点 Hessian 矩阵与展开系数]
+\label{pr:contact}
+对每个 $\gamma\in\Pi_{\rm opt}(\mu)$，在 $\gamma$-几乎处处的 $X$ 上有
+\begin{equation}
+ V(X)=0,\qquad
+ \nabla u(x_i)=\nabla_i c(X)\quad(1\le i\le N),\qquad
+ H(X)\ge0.
+ \label{pr:contactjets}
+\end{equation}
+因而以下可测函数和变分系数
+\begin{equation}
+ z(X)=\tfrac12\tr\sqrt{H(X)},\qquad
+ Z[\rho]=\inf_{\gamma\in\Pi_{\rm opt}(\mu)}\int z\dd\gamma
+ \label{pr:coefficient}
+\end{equation}
+定义良好，初始容许值域为 $[0,+\infty]$。
+\end{lemma}
+\begin{proof}
+每个最优方案均集中于 $A^N$ 中满足 $V=0$ 的分离配置。在每个这样的点上，由 \eqref{pr:alexandrov} 和 $c$ 的光滑性可得 $V$ 真正的二阶展开。因为 $V$ 全局非负并在该点为零，展开的一阶系数为零，二次项矩阵为半正定。这证明了 \eqref{pr:contactjets} 和上述可测性；在该全测度集外可任意定义 $z$。
+
+\end{proof}
+
+以下构造不假设 \eqref{pr:coefficient} 中的积分有限。稍后结合下界与一个有限能量的粗恢复构造来推出其有限性。由于 $c$ 与 $\tr\sqrt H$ 在粒子置换下不变，对最优方案作对称化不改变其代价及 $z$ 的积分。因此在定义 $Z[\rho]$ 的下确界中，可以只取对称方案。第~\ref{sec:assembly} 节的两侧匹配变分界将推出 $Z[\rho]$ 与所选的正则最优对偶势无关；不需要对偶势的唯一性定理。
+
+\begin{lemma}[具有一致真实泰勒余项的紧集]
+\label{pr:goodsets}
+存在嵌套的紧集 $K_m\subset A$，使得 $\mu(K_m^c)\to0$，$u$、$g$、$B$ 在每个 $K_m$ 上的限制均连续，并且存在当 $r\downarrow0$ 时满足 $\omega_m(r)\downarrow0$ 的函数，使
+\begin{equation}
+ \left|u(x+v)-u(x)-g(x)\cdot v
+                  -\tfrac12v^{\mathsf T}B(x)v\right|
+ \le\omega_m(r)|v|^2
+ \quad(x\in K_m,\ |v|\le r).
+ \label{pr:uniformpeano}
+\end{equation}
+对每个固定的 $m$ 与 $a>0$，$V$、$\nabla V$、$H$ 在下列集合上连续且有界：
+\[
+ G_{m,a}=K_m^N\cap\{X:\min_{i<j}|x_i-x_j|\ge a\}.
+\]
+存在模函数 $\omega_{m,a}(r)\to0$，使得
+\begin{equation}
+ \left|V(X+Z)-V(X)-\nabla V(X)\cdot Z
+                    -\tfrac12Z^{\mathsf T}H(X)Z\right|
+ \le\omega_{m,a}(r)|Z|^2
+ \quad(X\in G_{m,a},\ |Z|\le r<a/4).
+ \label{pr:uniformconfiguration}
+\end{equation}
+这里不要求 $x+v\in K_m$ 或 $X+Z\in K_m^N$。
+\end{lemma}
+\begin{proof}
+在 $A$ 上定义下列可测的非负函数：
+\[
+ R_n(x)=\sup_{0<|v|\le1/n}
+ \frac{|u(x+v)-u(x)-g(x)\cdot v
+                   -\tfrac12v^{\mathsf T}B(x)v|}{|v|^2}.
+\]
+可测性可通过在有理增量上取上确界得到；由于对非零增量连续，在有理增量上所得的上确界与上式相同。由 \eqref{pr:alexandrov}，在 $A$ 的每个点上均有 $R_n(x)\downarrow0$。相对于有限 Radon 测度 $\mu$，对有限维可测数据 $(u,g,B)$ 使用 Lusin 定理，对 $R_n$ 使用 Egorov 定理。再用内正则性取得紧集 $F_m\subset A$，使得这些数据在其上连续，$R_n\to0$ 在其上一致，且 $\mu(F_m^c)\le2^{-m}$。为得到紧集，可先选取一个足够大的球，将球外任意小的尾质量去掉。
+
+令 $K_m=\bigcup_{j\le m}F_j$。这些集合嵌套且紧。由有限闭集的拼接引理，泰勒数据在每个 $K_m$ 上连续，且 $R_n$ 在这一有限并集上一致收敛。取一致余项的单调包络，即得 \eqref{pr:uniformpeano}。
+
+在粒子彼此分离的配置集上，库仑代价三阶及以下的导数一致有界，其界只依赖于 $N$ 和 $a$。当 $|Z|<a/4$ 时，泰勒余项至多为 $C_{N,a}|Z|^3$。将 \eqref{pr:uniformpeano} 对各坐标求和，并利用 $\sum_i|Z_i|^2=|Z|^2$，得到 \eqref{pr:uniformconfiguration}；例如可取 $\omega_{m,a}(r)=\omega_m(r)+C_{N,a}r$。系数场在 $G_{m,a}$ 上的连续性及有界性来自泰勒数据的连续性和紧性。该论证直接构造了一致泰勒展开集，不需要将 $u$ 延拓为全局 $C^2$ 函数。
+\end{proof}
+
+对欧氏空间中的非负密度 $p$，采用以下 Fisher 信息约定：
+\begin{equation}
+ \I(p)=4\int|\nabla\sqrt p|^2,
+ \label{pr:fisher}
+\end{equation}
+若 $\sqrt p$ 不属于 $H^1$，则定义其值为 $+\infty$；同一表达式也用于次概率密度。对边缘分布为 $\mu$ 的概率密度，归一化能量为
+\begin{equation}
+ \cE_h(p)=\frac h8\I(p)+\frac1h\int V(X)p(X)\dd X,
+ \qquad h=\lambda^{-1/2}.
+ \label{pr:normalizedenergy}
+\end{equation}
+因此再乘以 $h$ 得到半经典超额能量 $h^2\I(p)/8+\int c\dd p-C_0$。\eqref{pr:coefficient} 中的系数 $1/2$ 与动能算子取 $-\tfrac12\Delta$ 的约定一致。
+
+
+% Included source: sections/lower
+\section{仅具有 Alexandrov 二阶导数时的下界}
+\label{sec:lower}
+
+本节给出一种约束下的局域化论证。这里定量使用固定边缘条件，不以无约束的半经典收敛定理替代该条件。
+
+\begin{lemma}[可测乘积集上的局域化中心收敛]
+\label{lo:centers}
+设 $p_j\dd X\rightharpoonup\gamma$ 为 $\R^{D}$ 上的概率测度序列，所有坐标边缘分布均为 $\mu$，且 $\mu$ 对 Lebesgue 测度有密度。取 $\chi\in C_c^\infty(B_1(0))$ 满足 $\int\chi^2=1$，令 $\chi_\ell(X)=\ell^{-D/2}\chi(X/\ell)$，并取 $\ell_j\downarrow0$。定义
+\[
+ m_j(X)=\int\chi_{\ell_j}(Y-X)^2p_j(Y)\dd Y.
+\]
+对每个可测紧集 $K\subset\R^3$ 和每个有界连续函数 $g:\R^D\to\R$，有
+\[
+ \int g\,1_{K^N}m_j\dd X\longrightarrow\int g\,1_{K^N}\dd\gamma.
+\]
+\end{lemma}
+\begin{proof}
+测度 $m_j\dd X$ 弱收敛到 $\gamma$。其各坐标边缘分布为 $\mu*\kappa_{i,\ell_j}$，其中 $\kappa_{i,\ell}$ 是反射核 $\chi_\ell^2$ 在相应坐标上的边缘核。近似恒等核在 $L^1$ 中收敛，故这些边缘分布在全变差意义下收敛到 $\mu$。选取连续函数 $0\le f\le1$，使 $\int|1_K-f|\dd\mu<\varepsilon$。利用不等式
+\[
+ \left|1_{K^N}(X)-\prod_i f(x_i)\right|
+ \le\sum_i|1_K(x_i)-f(x_i)|
+\]
+可知替换对 $m_j$ 造成的误差至多为 $N\|g\|_\infty\varepsilon+o(1)$，对 $\gamma$ 造成的误差至多为 $N\|g\|_\infty\varepsilon$。连续乘积的收敛由弱收敛得到。令 $\varepsilon\downarrow0$ 即可。
+\end{proof}
+
+\begin{lemma}[球上的二次型下界]
+\label{lo:quadratic}
+设 $\ell>0$、$\delta\ge0$。令 $q(z)=a+b\cdot z+\tfrac12z^{\mathsf T}Hz$，其中 $H$ 对称且 $H\ge-\delta I$。假设 $q\ge-e\ell^2$ 在 $\overline B_\ell(0)$ 上成立。则存在 $z_*\in\overline B_\ell(0)$，使球上有
+\[
+ q(z)\ge\frac12(z-z_*)^{\mathsf T}(H+\delta I)(z-z_*)
+             -(e+\delta/2)\ell^2.
+\]
+\end{lemma}
+\begin{proof}
+凸二次函数 $\widetilde q=q+\delta|z|^2/2$ 在闭球上有极小点 $z_*$。由一阶最优性，对球上的每个点均有 $\nabla\widetilde q(z_*)\cdot(z-z_*)\ge0$。结合精确的二次泰勒公式与 $\widetilde q(z_*)\ge-e\ell^2$，再减去 $\delta|z|^2/2$，即得所需结论。极小点位于边界并不影响这一论证。
+\end{proof}
+
+\begin{lemma}[谐振子不等式]
+\label{lo:oscillator}
+若 $A\ge0$、$z_*\in\R^D$、$\phi\in H^1(\R^D)$，且二次势的积分有限，则
+\[
+ \frac h2\int|\nabla\phi|^2+
+ \frac1{2h}\int (z-z_*)^{\mathsf T}A(z-z_*)|\phi|^2
+ \ge\frac12\tr\sqrt A\int|\phi|^2.
+\]
+\end{lemma}
+\begin{proof}
+展开非负积分 $\tfrac12\int|\sqrt h\nabla\phi+h^{-1/2}\sqrt A(z-z_*)\phi|^2$。对交叉项分部积分即得结论，先对紧支集光滑函数成立，再由逼近推广。对于复值函数，取交叉项的实部即可沿用同一计算。允许 $A$ 有零特征值。
+\end{proof}
+
+\begin{theorem}[约束下界]
+\label{lo:main}
+设 $p_h\in\Pi_N(\mu)$ 为 Fisher 信息有限的概率密度。若 $p_h\dd X\rightharpoonup\gamma$ 且 $\liminf_{h\downarrow0}\cE_h(p_h)<\infty$，则 $\gamma\in\Pi_{\rm opt}(\mu)$，且
+\[
+ \liminf_{h\downarrow0}\cE_h(p_h)
+ \ge\frac12\int\tr\sqrt{H(X)}\dd\gamma(X).
+\]
+\end{theorem}
+\begin{proof}
+只需沿实现下极限的有界能量子序列证明。固定边缘分布保证紧性。由于 $V\ge0$ 且 $\int Vp_h=O(h)$，由下半连续性可得 $\int V\dd\gamma=0$。又因 $\gamma$ 的边缘分布均为 $\mu$，故它是最优方案。
+
+固定第~\ref{sec:prelim} 节的好集引理给出的一个紧集 $K$。记 $b=\gamma((K^N)^c)\le N\mu(K^c)$。令 $a>0$ 为所有最优方案共有的最小碰撞分离距离。在 $K^N\cap\{\min_{i<j}|x_i-x_j|\ge a/2\}$ 上，二阶展开
+\begin{equation}
+ \begin{split}
+ V(X+z)&=V(X)+\nabla V(X)\cdot z+\tfrac12z^{\mathsf T}H(X)z+R_X(z),\\
+ |R_X(z)|&\le\omega_K(\ell)|z|^2\qquad(|z|\le\ell).
+ \end{split}
+ \label{lo:taylor}
+\end{equation}
+一致成立，且 $\omega_K(\ell)\to0$。取 $\ell<a/8$。即使展开中心不是经典极小点，该展开也成立。
+
+固定 $L>1$、$\delta>0$，令 $\ell=L\sqrt h$。记 $\psi_h=\sqrt{p_h}$，并以 $\psi_{h,X}(Y)=\chi_\ell(Y-X)\psi_h(Y)$ 作局域化。连续 IMS 恒等式为
+\begin{align*}
+ &\int_{\R^D}\left[\frac h2\int|\nabla\psi_{h,X}|^2
+                   +\frac1h\int V|\psi_{h,X}|^2\right]\dd X\\
+ &\hspace{20mm}=\cE_h(p_h)+\frac{\|\nabla\chi\|_2^2}{2L^2}.
+\end{align*}
+左侧的每个局域化能量均非负。
+
+在满足 $H(X)\ge-\delta I$ 的好中心，令 $q_X$ 为 \eqref{lo:taylor} 中的二次多项式。由 $V$ 非负，局域化球上有 $q_X\ge-\omega_K(\ell)\ell^2$。对在该球外延拓为零的 $\psi_{h,X}$ 应用引理~\ref{lo:quadratic} 与引理~\ref{lo:oscillator}，得到
+\begin{align*}
+ \frac h2\int|\nabla\psi_{h,X}|^2+\frac1h\int V|\psi_{h,X}|^2
+ \ge\left[\frac12\tr\sqrt{H(X)+\delta I}
+       -\bigl(2\omega_K(\ell)+\delta/2\bigr)L^2\right]m_h(X),
+\end{align*}
+其中 $m_h(X)=\|\psi_{h,X}\|_2^2$。
+
+为严格取极限，先将 $K$ 上连续的 Hessian 数据延拓为有界连续的矩阵场，并在碰撞区域内截断库仑代价的光滑 Hessian。再取一个依赖粒子间距的连续截断函数，在 $\{\min|x_i-x_j|\ge a\}$ 上等于一，在间距小于 $a/2$ 时为零。将其乘以连续谱截断函数，后者在延拓的 $H$ 的最小特征值不超过 $-\delta$ 时为零，不小于 $-\delta/2$ 时为一。乘积的支集上可用上述局部下界。极限最优方案限制于 $K^N$ 后，该截断函数等于一，因为此处 $H\ge0$。记延拓后的 Hessian 为 $\widetilde H$，合并后的截断为 $\theta_\delta\in[0,1]$。函数
+\[
+ z_\delta(X)=\tfrac12\tr\sqrt{(\widetilde H(X)+\delta I)_+}
+\]
+有界且连续。具体地，由上述不等式可得
+\begin{align*}
+ \cE_h(p_h)+\frac{\|\nabla\chi\|_2^2}{2L^2}
+ \ge \int 1_{K^N}\theta_\delta
+ \left[z_\delta-\bigl(2\omega_K(\ell)+\delta/2\bigr)L^2\right]m_h\dd X.
+\end{align*}
+即使方括号内的量为负，以上不等式仍成立，因为局域化能量非负，且截断函数的取值介于零与一之间。因此即使 $K$ 的内部为空，仍可使用引理~\ref{lo:centers} 取极限。
+
+将局域不等式积分，舍去其余非负的局域能量，再固定 $K,L,\delta$ 令 $h\downarrow0$，得到
+\[
+ \liminf_{h\downarrow0}\cE_h(p_h)
+ \ge\frac12\int_{K^N}\tr\sqrt{H+\delta I}\dd\gamma
+       -\frac{\delta L^2}{2}-\frac{\|\nabla\chi\|_2^2}{2L^2}.
+\]
+先令 $\delta\downarrow0$，再令 $L\to\infty$，最后选取使 $\mu(K^c)\to0$ 的好集。最后一步中，先将估计用于 $\min\{\tfrac12\tr\sqrt H,M\}$，再令 $M\to\infty$。这就证明了所需的下界，包括允许下界取无穷值的情形。
+\end{proof}
+
+\begin{remark}[为何需要边缘约束]
+任意弱收敛序列都可能集中到不断缩小、且非光滑势的横向曲率较小的区域。本论证中，局域化中心的坐标边缘分布在全变差意义下收敛到固定的绝对连续密度。正是这一事实使可测好集可以保有其规定质量。仅有 Alexandrov 正则性时，本文不对任意无约束序列主张同一条下界。
+\end{remark}
+
+
+\section{保持精确边缘分布的尖锐恢复构造}\label{up:section}\label{sec:upper}
+
+本节将可测的相关高斯提议、逐坐标 Metropolis 接受、基于二元熵的时刻选取，以及精确的贝叶斯边缘恢复组合起来。各项操作所用的概率核均为标准工具；本文提出的是它们的这种组合及相应的尖锐误差估计。
+
+本节始终取 $D=3N$。记 $G_t$ 为 $\R^3$ 上协方差为 $2t\Id$ 的热核，且 $G_t^{(D)}=G_t^{\otimes N}$。对任意质量的非负密度，使用齐次 Fisher 信息
+\[
+ \I(v)=\int_{\R^D}\frac{|\nabla v|^2}{v}=4\int_{\R^D}|\nabla\sqrt v|^2.
+\]
+单粒子空间沿用同一记号。分子和分母均为零的商按零计。设 $\mu$ 为满足 $\I(\mu)<\infty$ 的概率密度，令
+\[
+ c(X)=\sum_{i<j}\frac1{|x_i-x_j|},\qquad
+ V(X)=c(X)-\sum_{i=1}^N u(x_i)\geq0,
+\]
+并取 $\gamma$ 为边缘均为 $\mu$ 的最优耦合。于是 $V=0$ 在 $\gamma$ 意义下几乎处处成立。使用有界、Lipschitz 连续且半凹的最优势 $u$，以及下列碰撞排除条件：
+\begin{equation}\label{up:separation}
+ |x_i-x_j|\geq a>0\quad(i\ne j),\qquad\gamma\text{-almost everywhere}.
+\end{equation}
+所用的正则性与分离条件已在前文建立。对接触配置上存在 Alexandrov Hessian 的点，记 $H(X)=D_A^2V(X)$。特别地，对 $\gamma$ 几乎处处的 $X$ 有 $H(X)\geq0$。缩放后的标量能量为
+\[
+ \mathcal E_h(v)=\frac h8 \I(v)+\frac1h\int Vv,\qquad h>0.
+\]
+
+\begin{theorem}[精确边缘分布的恢复]\label{up:recovery}\label{up:main}
+在这些假设下，存在各边缘分布均为 $\mu$ 的概率密度 $v_h$，使下式成立；当 $\gamma$ 对称时，$v_h$ 也可取为对称的：
+\[
+ v_h\rightharpoonup\gamma,
+ \qquad
+ \limsup_{h\downarrow0}\mathcal E_h(v_h)
+ \leq \frac12\int\tr\sqrt{H(X)}\,\dd\gamma(X).
+\]
+这里不假设 $\gamma$ 具有 Monge 表示，也不假设其支集光滑。
+\end{theorem}
+
+\subsection{可测提议与逐坐标细致平衡}
+
+固定紧集 $K\subset\R^3$，使 $u$ 的真正二阶 Peano 展开在其上一致成立、相应的泰勒数据有界，且其上不含这些数据的例外点。由正则性一节所述的 Lusin 和 Egorov 选取，可以让这样的集合覆盖几乎全部 $\mu$ 质量。记
+\[
+ \Gamma_K=K^N,\qquad \gamma_g=\gamma|_{\Gamma_K},\qquad
+ m=\gamma_g(\R^D),\qquad b=1-m.
+\]
+取 $m>0$。在 $\gamma_g$ 的支集上，矩阵 $H$ 有界、可测且半正定。对 $\varepsilon>0$，记
+\begin{equation}\label{up:covariance}
+ A_\varepsilon(X)=\bigl(2\sqrt{H(X)}+\varepsilon\Id\bigr)^{-1}.
+\end{equation}
+固定 $(K,\varepsilon)$ 后，其特征值一致有上界，且与零保持正距离。此外 $A_\varepsilon\leq\varepsilon^{-1}\Id$，该估计与 $K$ 无关。
+
+按分布 $\gamma$ 抽取 $X$。在 $\Gamma_K$ 上提出
+\[
+ Y=X+\sqrt h\,Z,\qquad Z\mid X\sim\mathcal N(0,A_\varepsilon(X)).
+\]
+在 $\Gamma_K^c$ 上保持所有坐标不变。发生移动的提议部分有以下次概率密度：
+\begin{equation}\label{up:qgood}
+ q_h(Y)=\int_{\Gamma_K} g_{hA_\varepsilon(X)}(Y-X)\,\dd\gamma(X),
+ \qquad\int q_h=m,
+\end{equation}
+其中 $g_B$ 表示协方差为 $B$ 的中心高斯密度。由齐次 Fisher 信息的凸性，
+\begin{equation}\label{up:raw-fisher}
+ h\I(q_h)\leq\int_{\Gamma_K}\tr A_\varepsilon(X)^{-1}\,\dd\gamma(X).
+\end{equation}
+
+对坐标 $i$，令 $s_{i,h}(x,y)\,\dd x\dd y$ 为移动部分中 $(X_i,Y_i)$ 的联合分布，计入其质量 $m$。由测度分解，
+\[
+ s_{i,h}(x,y)=\mu(x)k_{i,h}(x,y),
+\]
+其中 $k_{i,h}$ 是次随机核。对于满足 $s_{i,h}(x,y)>0$ 的点对，定义
+\begin{equation}\label{up:mh-accept}
+ \alpha_{i,h}(x,y)=\min\left\{1,\frac{s_{i,h}(y,x)}{s_{i,h}(x,y)}\right\}.
+\end{equation}
+剩余零测集上的值可以任意指定。给定 $(X,Y)$，对各坐标使用独立的均匀随机变量决定是否接受。接受坐标 $i$ 时令 $W_i=Y_i$，否则令 $W_i=X_i$。在 $\Gamma_K^c$ 上令 $W=X$。
+
+\begin{lemma}[边缘精确性与拒绝概率消失]\label{up:mh}
+$W$ 的分布 $p_h$ 的各边缘恰为 $\mu$。设 $r_h$ 为在 $\Gamma_K$ 上至少有一个坐标被拒绝的概率。则固定 $(K,\varepsilon)$ 后，当 $h\downarrow0$ 时 $r_h\to0$。存在分解
+\begin{equation}\label{up:decomposition}
+ p_h=f_h+\sigma_h,\qquad 0\leq f_h\leq q_h,\qquad
+ \int f_h=m-r_h,\qquad \sigma_h(\R^D)=b+r_h.
+\end{equation}
+其中 $f_h$ 是密度，而 $\sigma_h$ 可以是奇异测度。
+\end{lemma}
+
+\begin{proof}
+坐标 $i$ 上被接受的移动通量为
+\[
+ \min\{s_{i,h}(x,y),s_{i,h}(y,x)\}\,\dd x\dd y.
+\]
+此式对称，剩余质量留在原坐标。因此各坐标处迁入与迁出质量相等，证明 $\mu$ 不变。
+
+为完整起见，证明拒绝概率消失时无须假设条件协方差连续。令 $\varphi_B$ 表示协方差为 $B$ 的中心高斯密度，定义
+\[
+ F_i(x,z)=\mu(x)\mathbb E_\gamma\left[
+  \mathbf1_{\Gamma_K}(X)\varphi_{(A_\varepsilon(X))_{ii}}(z)
+  \mid X_i=x\right].
+\]
+这是非负的 $L^1(\R^3\times\R^3)$ 函数，关于 $z$ 为偶函数，积分为 $m$。坐标 $i$ 的拒绝概率为
+\begin{align*}
+ r_{i,h}
+ &=\frac12\iint|s_{i,h}(x,y)-s_{i,h}(y,x)|\,\dd x\dd y\\
+ &=\frac12\iint|F_i(x,z)-F_i(x+\sqrt h\,z,z)|\,\dd x\dd z.
+\end{align*}
+对几乎每个固定的 $z$，由 $L^1(\R^3)$ 中的平移连续性，内层积分趋于零。它被 $2\int F_i(x,z)\,\dd x$ 控制，后者对 $z$ 可积。再由控制收敛和 $r_h\leq\sum_i r_{i,h}$ 得到结论。即使紧集 $K$ 的内部为空，这一论证也成立。
+
+$X\in\Gamma_K$ 且所有坐标均被接受这一事件的贡献，是一个被移动提议 $Y$ 的分布支配的测度，故有密度 $f_h\leq q_h$。其余结果确定 $\sigma_h$，并给出 \eqref{up:decomposition} 所列的质量。此外，由于对几乎所有 $y\notin K$ 都有 $s_{i,h}(y,x)=0$，移动后落在 $K$ 外的坐标自动被拒绝。
+\end{proof}
+
+\begin{lemma}[平滑前的势能]\label{up:mh-potential}
+对固定的 $(K,\varepsilon)$，有
+\begin{equation}\label{up:potential-before}
+ \limsup_{h\downarrow0}\frac1h\int V\,\dd p_h
+ \leq\frac12\int_{\Gamma_K}\tr\bigl(H(X)A_\varepsilon(X)\bigr)\,\dd\gamma(X).
+\end{equation}
+此外，可将 $W\sim p_h$ 与 $X\sim\gamma$ 耦合，使每个固定 $d_0>0$ 均满足
+\begin{equation}\label{up:coupling-tail}
+ \mathbb P(|W-X|>d_0)\leq C\exp(-c_{\varepsilon,d_0}/h).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+在选定的接触中心，一致 Peano 展开为
+\[
+ V(X+z)=\frac12z^TH(X)z+e_K(X,z)|z|^2,
+ \qquad
+ \sup_{\substack{X\in\Gamma_K\cap\supp\gamma\\0<|z|\leq s}}
+             |e_K(X,z)|\longrightarrow0.
+\]
+该展开对所有邻近端点成立，而不仅是对位于 $K^N$ 内的端点成立。此处使用库仑代价在分离中心的固定邻域内光滑这一性质。在发生移动的结果中，$W-X$ 由 $Y-X$ 将若干坐标块置零而得，故 $|W-X|\leq|Y-X|$；只有发生拒绝时，这两个增量才可能不同。由选定中心上的 $H$ 有界和高斯四阶矩界，
+\[
+ \frac1h\mathbb E\left[
+ \left|(W-X)^TH(X)(W-X)-(Y-X)^TH(X)(Y-X)\right|
+ \mathbf1_{\Gamma_K}\right]\leq C_{K,\varepsilon}\sqrt{r_h}=o(1).
+\]
+$Y-X$ 的二次型期望为 $h\tr(HA_\varepsilon)$。将高斯噪声分成有界部分与尾部，可见一致 Peano 余项的期望为 $o(h)$。
+
+这样分解时，没有遗漏由 $c$ 的奇性产生的尾项。关键是在对接受事件取条件之前先固定掩码。令 $P_\omega$ 保留由 $\omega\in\{0,1\}^N$ 选中的坐标块，并令 $\theta_\omega(X,\xi)\in[0,1]$ 为给定中心与提议增量时出现该接受掩码的条件概率。于是
+\begin{align*}
+ \E[c(W)^2\mathbf1_{\Gamma_K}(X)]
+ &=\int_{\Gamma_K}\int g_{hA_\varepsilon(X)}(\xi)
+       \sum_\omega\theta_\omega(X,\xi)c(X+P_\omega\xi)^2
+                                      \dd\xi\dd\gamma(X)\\
+ &\leq\sum_\omega\int_{\Gamma_K}\int
+       g_{hA_\varepsilon(X)}(\xi)c(X+P_\omega\xi)^2
+                                      \dd\xi\dd\gamma(X).
+\end{align*}
+末行的每一项均在原始高斯分布下计算。对 $\R^3$ 上任意的 $U\sim\mathcal N(\zeta,\Sigma)$，若 $\Sigma>0$，由高斯积分和 Tonelli 定理可得下列对 $\zeta$ 一致的估计：
+\[
+ \E|U|^{-2}
+ =\int_0^\infty\E e^{-s|U|^2}\dd s
+ \leq\int_0^\infty\det(I_3+2s\Sigma)^{-1/2}\dd s
+ \leq\lambda_{\min}(\Sigma)^{-1}.
+\]
+对每个固定掩码，任意一对粒子或者原位不动、其间距至少为 $a$，或者相对坐标为上述类型的高斯变量，其协方差下界为 $h\alpha_{K,\varepsilon}I_3$，其中 $\alpha_{K,\varepsilon}>0$。对有限个掩码及粒子对求和，再加上不变的坏集部分，得到小 $h$ 时 $\E[c(W)^2]\leq C_{K,\varepsilon}/h$。这里没有断言给定实际掩码后的分布仍是高斯分布。由 Cauchy--Schwarz 不等式和高斯大偏差界，$X$ 的任意固定小邻域之外，库仑项至多为指数小量乘以 $h^{-1}$ 的某个幂。由 $u$ 有界可处理其在该区域内的贡献。当 $X\notin\Gamma_K$ 时，$W=X$、$V(W)=0$。以上证明了 \eqref{up:potential-before} 和 \eqref{up:coupling-tail}。
+\end{proof}
+
+\subsection{用熵估计控制被拒绝子测度的平滑}
+
+对有限测度 $v$，记 $v_t=v*G_t^{(D)}$。定义二元熵
+\[
+ \mathsf H(\theta)=-\theta\log\theta-(1-\theta)\log(1-\theta),
+ \qquad 0\leq\theta\leq1.
+\]
+
+\begin{lemma}[熵平均估计]\label{up:entropy}
+设 $q=f+a$，其中 $q,f,a$ 是质量分别为 $m,m-r,r$ 的非负密度，且 $\I(q)<\infty$；设 $\sigma$ 为质量为 $s$ 的有限非负测度。置 $p=f+\sigma$。任给 $h,\eta>0$，存在 $t\in[\eta h,2\eta h]$，使
+\begin{equation}\label{up:selected-fisher}
+ \I(p_t)\leq \I(q)+\frac{m\mathsf H(r/m)}{\eta h}+\frac{Ds}{2\eta h}.
+\end{equation}
+此结论无须假设微分熵有限或空间矩有界。
+\end{lemma}
+
+\begin{proof}
+对 $t>0$，引入逐点缺陷量
+\[
+ j_t=\frac{|\nabla f_t|^2}{f_t}+\frac{|\nabla a_t|^2}{a_t}
+       -\frac{|\nabla q_t|^2}{q_t}\geq0,
+ \qquad J(t)=\int j_t.
+\]
+由齐次 Fisher 信息的凸性可得其非负性，且逐点有
+\begin{equation}\label{up:pointwise-defect}
+ j_t=\frac{f_ta_t}{q_t}
+ \left|\nabla\log f_t-\nabla\log a_t\right|^2.
+\end{equation}
+零质量的情形可取极限得到。定义以下有限的量：
+\[
+ D(t)=\int q_t\left[
+  \frac{f_t}{q_t}\log\frac{f_t}{q_t}
+  +\frac{a_t}{q_t}\log\frac{a_t}{q_t}\right].
+\]
+由 Jensen 不等式，$-m\mathsf H(r/m)\leq D(t)\leq0$。局部地，热方程给出
+\[
+ \partial_t\bigl(f_t\log f_t+a_t\log a_t-q_t\log q_t\bigr)
+ =\Delta\bigl(f_t\log f_t+a_t\log a_t-q_t\log q_t\bigr)-j_t.
+\]
+积分这一恒等式时，无须将其拆成三个可能发散的熵。将其乘以趋于一的紧支集截断函数，且其 Laplacian 的绝对值不超过 $C/R^2$；由于括号中的表达式绝对值不超过 $q_t\log2$，截断误差趋于零。再由 $j_t$ 非负可得
+\[
+ \int_{t_1}^{t_2}J(t)\,\dd t=D(t_1)-D(t_2)\leq m\mathsf H(r/m),\qquad0<t_1<t_2.
+\]
+因此指定区间内存在一个时刻，使 $J(t)\leq m\mathsf H(r/m)/(\eta h)$。在该时刻，凸性和热流下的单调性给出
+\[
+ \I(p_t)\leq \I(f_t)+\I(\sigma_t)
+ \leq \I(q_t)+J(t)+\I(\sigma_t)
+ \leq \I(q)+J(t)+\frac{Ds}{2t}.
+\]
+最后一条估计来自将 $\sigma_t$ 表示为协方差为 $2t\Id$ 的高斯混合，再应用 Fisher 信息的凸性。这就证明了 \eqref{up:selected-fisher}。
+\end{proof}
+
+将此引理应用于 \eqref{up:decomposition}，取 $a_h=q_h-f_h$ 与 $s=b+r_h$。所得 $p_{h,t}$ 的每个边缘分布为
+\[
+ \nu_t=\mu*G_t.
+\]
+选定的时刻总满足 $t\in[\eta h,2\eta h]$。
+
+\subsection{精确的贝叶斯恢复及其尖锐 Fisher 信息界}
+
+\begin{lemma}[贝叶斯恢复]\label{up:bayes}
+设 $p$ 为 $\R^D$ 上的概率密度，其边缘均等于 $\nu=\mu*G_t$，且 $\I(p)<\infty$。定义
+\begin{equation}\label{up:bayes-definition}
+ R_t p(Y)=\int p(Z)\prod_{i=1}^N
+ \frac{\mu(y_i)G_t(z_i-y_i)}{\nu(z_i)}\,\dd Z.
+\end{equation}
+则 $R_t p$ 的所有边缘均等于 $\mu$，且
+\begin{equation}\label{up:bayes-fisher}
+ \I(R_t p)\leq \I(p)+N\bigl(\I(\mu)-\I(\nu)\bigr)
+ \leq \I(p)+N\I(\mu).
+\end{equation}
+无须假设 $\mu$ 严格为正或光滑。
+\end{lemma}
+
+\begin{proof}
+在 \eqref{up:bayes-definition} 中对 $y_i$ 以外的所有坐标积分，即得 $\mu(y_i)$。置 $M=\mu^{\otimes N}$、$Q=\nu^{\otimes N}$、$F=p/Q$。于是
+\[
+ R_t p=M\,(G_t^{(D)}*F).
+\]
+对于联合测度
+\[
+ \mathcal J(\dd Y\dd Z)=M(Y)G_t^{(D)}(Z-Y)F(Z)\,\dd Y\dd Z
+\]
+其两个边缘为 $R_tp$ 和 $p$。对高斯卷积求导并使用条件 Jensen 不等式，得到相对得分恒等式及估计
+\begin{align*}
+ \nabla\log\frac{R_tp}{M}(Y)
+ &=\mathbb E_{\mathcal J}[\nabla\log F(Z)\mid Y],\\
+ \int R_tp\left|\nabla\log\frac{R_tp}{M}\right|^2
+ &\leq\int p\left|\nabla\log\frac pQ\right|^2.
+\end{align*}
+对于具有精确边缘 $\zeta$ 且 Fisher 信息有限的密度 $w$，将得分对一个坐标以外的变量积分，有
+\begin{equation}\label{up:relative-fisher-identity}
+ \int w\left|\nabla\log\frac{w}{\zeta^{\otimes N}}\right|^2
+ =\I(w)-N\I(\zeta).
+\end{equation}
+这是因为 $\nabla\log w$ 的相应分量的条件期望为 $\nabla\log\zeta$。在两端应用 \eqref{up:relative-fisher-identity}，即得 \eqref{up:bayes-fisher} 中的第一个不等式；$\I(\nu)\leq \I(\mu)$ 来自高斯卷积。
+
+下面给出在 $\mu$ 的零点处适用的弱导数论证。$\nu$ 光滑且严格为正，又有 $\I(p)<\infty$，所以 $F\in W^{1,1}_{\mathrm{loc}}$。作截断 $F_n=\min(F,n)$。可对这些有界截断函数在弱意义下进行高斯分部积分。以下有限积分
+\[
+ \int Q\frac{|\nabla F|^2}{F}=\I(p)-N\I(\nu)
+\]
+给出其导数界。此外，
+\[
+ \int Q|\nabla F-\nabla F_n|
+ \leq
+ \left(\int_{\{F>n\}}QF\right)^{1/2}
+ \left(\int Q\frac{|\nabla F|^2}{F}\right)^{1/2}\longrightarrow0.
+\]
+为在使用输出得分之前先证明输出的 Fisher 信息有限，令 $h_n=G_t^{(D)}*F_n$、$v_n=Mh_n$。于是 $0\leq v_n\leq R_tp$，且 $v_n\uparrow R_tp$。由乘积法则、平方和不等式以及高斯测度下的 Cauchy--Schwarz 不等式，
+\begin{align*}
+ \I(v_n)&\leq
+ 2\int v_n|\nabla\log M|^2
+ +2\int M\frac{|\nabla h_n|^2}{h_n}\\
+ &\leq2N\I(\mu)+2\int Q\frac{|\nabla F_n|^2}{F_n}
+ \leq2N\I(\mu)+2\bigl(\I(p)-N\I(\nu)\bigr).
+\end{align*}
+其中第一项只使用 $v_n\leq R_tp$ 与 $R_tp$ 的精确边缘分布，并不假设 $v_n$ 也有这些边缘。因 $h_n$ 有界、光滑且严格为正，并有 $\sqrt M\in H^1$，乘积法则可由局域化得到。结合上式与下半连续性，知 $R_tp$ 的 Fisher 信息有限。
+
+现在可以在分布意义下对 $Mh_n$ 的乘积法则取极限。对卷积的导数项，前述以 $Q$ 为权的 $L^1$ 界和 Tonelli 定理保证乘以 $M$ 后收敛。项 $h_n\nabla M$ 由控制收敛定理收敛，因为 $\int (G_t^{(D)}*F)|\nabla M|\leq\sqrt{N\I(\mu)}$。这就在弱意义下证明了条件得分恒等式，因此可以对输出使用 \eqref{up:relative-fisher-identity}，并得到尖锐估计 \eqref{up:bayes-fisher}。上述计算不要求 $\mu$ 有正下界。
+\end{proof}
+
+在下面的构造中，取
+\begin{equation}\label{up:final-density}
+ v_{h,K,\varepsilon,\eta}=R_t(p_h*G_t^{(D)}),
+\end{equation}
+其中时刻为上述选定时刻。合并前面的引理，得到
+\begin{equation}\label{up:combined-fisher}
+ \begin{split}
+ h\I(v_{h,K,\varepsilon,\eta})
+ \leq{}&\int_{\Gamma_K}\tr A_\varepsilon^{-1}\,\dd\gamma
+ +\frac{m\mathsf H(r_h/m)}{\eta}
+ +\frac{D(b+r_h)}{2\eta}+hN\I(\mu).
+ \end{split}
+\end{equation}
+
+\subsection{最终平滑步骤中的库仑能}
+
+本节的估计只要求 $\mu$ 的 Fisher 信息有限；特别地，不对 Kantorovich 势求导。
+
+将 $W\sim p_h$ 与下式耦合：
+\[
+ Z=W+\sqrt{2t}\,G,
+\]
+然后给定 $Z$，使用 \eqref{up:bayes-definition} 中的乘积后验核抽取 $Y$，使其与 $W$ 条件独立。联合分布具体为
+\[
+ \dd\mathbb P(w,z,y)
+ =p_h(\dd w)G_t^{(D)}(z-w)\dd z
+   \prod_{i=1}^N\frac{\mu(y_i)G_t(z_i-y_i)}{\nu_t(z_i)}\dd y.
+\]
+因此 $Y\perp W\mid Z$。$Y$ 的分布是 \eqref{up:final-density}；无论 $p_h$ 中的相关结构如何，每对 $(Y_i,Z_i)$ 都具有密度 $\mu(y_i)G_t(z_i-y_i)$。所以
+\begin{equation}\label{up:displacement}
+ \mathbb E|Y-W|^2\leq8Dt,
+ \qquad
+ \mathbb E[Y_i-Z_i\mid W,Z]=2t\nabla\log\nu_t(Z_i).
+\end{equation}
+第二个恒等式由对 $\nu_t=\mu*G_t$ 求导得到。
+
+选取光滑非负截断 $c_a\leq c$，它在所有粒子对距离均不小于 $a/4$ 时等于 $c$，且一阶、二阶导数有界。泰勒展开的线性项满足
+\begin{align*}
+ \E[\nabla c_a(W)\cdot(Z-W)]&=0,\\
+ \E[\nabla c_a(W)\cdot(Y-Z)]
+ &=2t\E[\nabla c_a(W)\cdot\nabla\log\nu_t^{\otimes N}(Z)].
+\end{align*}
+第二个等号利用了上述显式的条件独立性。由 \eqref{up:displacement}，二次泰勒余项至多为 $4D\|D^2c_a\|_\infty t$。因此
+\begin{align}\label{up:truncated-cost}
+ \mathbb E[c_a(Y)-c_a(W)]
+ &\leq C_a t\left(1+\sum_i\mathbb E|\nabla\log\nu_t(Z_i)|\right)\nonumber\\
+ &\leq C_{a,N}t\bigl(1+\sqrt{\I(\mu)}\bigr).
+\end{align}
+此处的常数与 $K$、$\varepsilon$、$\eta$ 无关。
+
+由 $c_a$ 略去的尾部可忽略。事实上，结合 \eqref{up:separation}、\eqref{up:coupling-tail}、通常的高斯增量 $Z-W$ 以及 $Y_i-Z_i$ 的精确高斯边缘分布，得到
+\begin{equation}\label{up:final-collision-prob}
+ \mathbb P\left(\min_{i<j}|Y_i-Y_j|<a/4\right)
+ \leq C\bigl(e^{-c_\varepsilon/h}+e^{-c/t}\bigr).
+\end{equation}
+若 $\R^{3N}$ 上的密度 $v$ 具有有限 Fisher 信息，在各对粒子的相对坐标上应用三维 Hardy 不等式，可得
+\begin{equation}\label{up:hardy-coulomb}
+ \int c(Y)^2v(Y)\,\dd Y\leq C_N \I(v).
+\end{equation}
+例如对于单个粒子对，取 $r=y_i-y_j$，得到
+\[
+ \int\frac{|\sqrt v|^2}{|r|^2}
+ \leq4\int|\nabla_r\sqrt v|^2
+ \leq2\int\bigl(|\nabla_{y_i}\sqrt v|^2+|\nabla_{y_j}\sqrt v|^2\bigr).
+\]
+将 \eqref{up:combined-fisher}、\eqref{up:final-collision-prob} 与 \eqref{up:hardy-coulomb} 中的 Cauchy--Schwarz 不等式结合起来，在固定构造参数且 $t\in[\eta h,2\eta h]$ 时，有
+\[
+ \int(c-c_a)v_{h,K,\varepsilon,\eta}=o(h).
+\]
+因 $c_a\leq c$，且 $p_h$ 与最终密度的各边缘都精确等于 $\mu$，两者对 $\sum_i u(x_i)$ 的积分相同。因此由 \eqref{up:truncated-cost} 得到
+\begin{equation}\label{up:final-potential}
+ \int Vv_{h,K,\varepsilon,\eta}
+ \leq\int V\,\dd p_h
+ +C_{a,N}t\bigl(1+\sqrt{\I(\mu)}\bigr)+o(h).
+\end{equation}
+
+\begin{lemma}[粗恢复界]\label{up:coarse}
+对每个最优耦合 $\gamma$，存在精确保持边缘分布的族 $w_h\rightharpoonup\gamma$，使得
+\[
+ \limsup_{h\downarrow0}\mathcal E_h(w_h)\leq C_{N,\mu}<\infty.
+\]
+其中常数可不依赖于所选的最优耦合。
+\end{lemma}
+
+\begin{proof}
+取 $w_h=R_h(\gamma*G_h^{(D)})$，其中后验核来自引理~\ref{up:bayes}。这里不使用拒绝步骤，也不限制在好集上。由 Fisher 信息的凸性和 \eqref{up:bayes-fisher}，
+\[
+ \I(w_h)\leq\frac{D}{2h}+N\I(\mu).
+\]
+在 \eqref{up:displacement} 的耦合中，现取 $W\sim\gamma$、$t=h$，则光滑截断库仑代价的变化至多为 $C_{a,N}h(1+\sqrt{\I(\mu)})$。由 $\gamma$ 的分离性，最终碰撞概率随 $1/h$ 指数衰减。再由 Hardy 不等式及上述 Fisher 信息界，被略去的库仑尾部为 $o(h)$。边缘分布的精确性使 $\sum_i u(x_i)$ 的积分相消，证明了所需能量界。位移界给出到 $\gamma$ 的弱收敛。对所有最优耦合的一致碰撞排除保证常数与 $\gamma$ 无关。
+\end{proof}
+
+\subsection{标量上界的完成}
+
+对 $H$ 的特征值 $\kappa\geq0$，选取 \eqref{up:covariance} 后对应的特征值为 $(2\sqrt\kappa+\varepsilon)^{-1}$。初等估计
+\begin{equation}\label{up:eigenvalue-energy}
+ \frac18(2\sqrt\kappa+\varepsilon)
+ +\frac{\kappa}{2(2\sqrt\kappa+\varepsilon)}
+ \leq\frac12\sqrt\kappa+\frac\varepsilon8
+\end{equation}
+在 $\kappa=0$ 时也成立。合并 \eqref{up:potential-before}、\eqref{up:combined-fisher} 和 \eqref{up:final-potential}，先固定其余参数并令 $h\downarrow0$，得到
+\begin{equation}\label{up:fixed-parameter-bound}
+ \limsup_{h\downarrow0}\mathcal E_h(v_{h,K,\varepsilon,\eta})
+ \leq\frac12\int_{\Gamma_K}\tr\sqrt H\,\dd\gamma
+ +\frac{D\varepsilon}{8}
+ +\frac{Db}{16\eta}
+ +C_{a,N,\mu}\eta.
+\end{equation}
+当 $(K,\varepsilon,\eta)$ 固定时有 $r_h\to0$，因此熵项消失。
+
+选取满足 $b_j=1-\gamma(K_j^N)\to0$ 的紧好集 $K_j$，再选取 $\eta_j\downarrow0$ 使 $b_j/\eta_j\to0$，例如 $\eta_j=\sqrt{b_j}+j^{-1}$。在 \eqref{up:fixed-parameter-bound} 中令 $j\to\infty$，最后令 $\varepsilon\downarrow0$。由于被积函数非负，好集上的积分不超过所需的全积分。再通过参数的对角选取，对每个充分小的 $h$ 得到满足上述上界的族。
+
+固定参数时，由 \eqref{up:coupling-tail} 可知 $W-X\to0$ 依概率成立；由 \eqref{up:displacement}，最后一步的位移在 $L^2$ 中趋于零。因此最终密度弱收敛到 $\gamma$。使用一个可数的决定性有界连续函数族，可以让对角序列保留此收敛。若 $\gamma$ 对称，则协方差构造与集合 $K^N$ 均在置换下等变。此时各移动通量 $s_{i,h}$ 几乎处处相同，所以所有坐标可用同一个接受规则的代表元。独立同分布的均匀随机变量、热卷积和贝叶斯恢复均保持此对称性，故最终密度是对称的。这就证明了定理~\ref{up:recovery}。
+
+\subsection{实现费米统计所用的碰撞区域 Fisher 信息}
+
+标量恢复还可满足一个定量的局部动能估计。这一步有必要，因为全局 Fisher 信息的有限上界本身不能控制带反平方权的动能密度。
+
+对 Borel 集 $B\subset\R^D$，记
+\[
+ \I_B(v)=\int_B\frac{|\nabla v|^2}{v},
+ \qquad B_0=\left\{\min_{i<j}|x_i-x_j|<a/4\right\},
+ \qquad B_1=\left\{\min_{i<j}|x_i-x_j|<a/2\right\}.
+\]
+\begin{lemma}[碰撞区域的局部动能界]\label{up:local-fisher}\label{up:collision}
+对以上述方式选取时刻的恢复构造，固定 $(K,\varepsilon,\eta)$ 时有
+\begin{equation}\label{up:local-fisher-final}
+ \limsup_{h\downarrow0}hI_{B_0}(v_{h,K,\varepsilon,\eta})
+ \leq C_N\frac b\eta.
+\end{equation}
+指数小量前的无害常数可以依赖于 $(K,\varepsilon,\eta)$；右端常数可以选为与 $K$ 和 $\varepsilon$ 无关。
+\end{lemma}
+
+\begin{proof}
+对 $q_t=f_t+a_t$，逐点恒等式 \eqref{up:pointwise-defect} 给出
+\begin{equation}\label{up:local-defect-bound}
+ \frac{|\nabla f_t|^2}{f_t}
+ \leq2\frac{|\nabla q_t|^2}{q_t}+2j_t.
+\end{equation}
+一种证明方法是将 $f_t$ 的得分写为 $q_t$ 的得分加上 $(a_t/q_t)(\nabla\log f_t-\nabla\log a_t)$，再应用平方和不等式。
+
+参照密度 $q_{h,t}$ 是以分离配置为中心、协方差为 $hA_\varepsilon(X)+2t\Id$ 的高斯混合。对其得分使用条件 Jensen 不等式可得
+\[
+ I_{B_1}(q_{h,t})\leq\frac{C_{K,\varepsilon,\eta}}h e^{-c_{\varepsilon,\eta}/h}.
+\]
+这可由在 $B_1$ 上积分高斯得分的平方直接得到：其中每个点与相应中心的距离均有固定正下界，且协方差特征值在 $h$ 的两个固定正倍数之间。结合凸性、\eqref{up:local-defect-bound} 和选定时刻的估计，有
+\begin{equation}\label{up:local-heat-fisher}
+ I_{B_1}(p_{h,t})
+ \leq\frac{C_{K,\varepsilon,\eta}}h e^{-c/h}
+ +\frac{2m\mathsf H(r_h/m)}{\eta h}
+ +\frac{D(b+r_h)}{2\eta h}.
+\end{equation}
+
+令 $s_t=\nabla\log p_{h,t}$、$b_t=\nabla\log\nu_t^{\otimes N}$。引理~\ref{up:bayes} 的后验得分恒等式为
+\[
+ \nabla\log v(Y)=\nabla\log\mu^{\otimes N}(Y)
+       +\mathbb E[s_t(Z)-b_t(Z)\mid Y].
+\]
+由条件 Jensen 不等式与平方和不等式可得
+\begin{equation}\label{up:local-output-score}
+ I_{B_0}(v)\leq C_N \I(\mu)
+       +C\mathbb E[\mathbf1_{\{Y\in B_0\}}|s_t(Z)|^2].
+\end{equation}
+此处利用精确的边缘分布，将含 $b_t$ 的项界为 $N\I(\nu_t)\leq N\I(\mu)$，并未使用逐点估计。
+
+若 $Y\in B_0$ 而 $Z\notin B_1$，则至少一个后验坐标的位移长度不小于 $a/8$，其概率至多为 $Ce^{-c/t}$。另外，对概率测度作高斯平滑总有
+\begin{equation}\label{up:fourth-score}
+ \int p_{h,t}|s_t|^4\leq\frac{D(D+2)}{4t^2}.
+\end{equation}
+事实上，按 $Z=W+\sqrt{2t}G$ 表示时，其得分为 $-G/\sqrt{2t}$ 的条件期望，应用 Jensen 不等式即可得 \eqref{up:fourth-score}。随后由 Cauchy--Schwarz 不等式可得
+\[
+ \mathbb E[\mathbf1_{\{Y\in B_0\}}|s_t(Z)|^2]
+ \leq I_{B_1}(p_{h,t})+\frac Ct e^{-c/t}.
+\]
+将 \eqref{up:local-heat-fisher} 代入 \eqref{up:local-output-score}，乘以 $h$，再令 $h\downarrow0$。熵项趋于零，$h\I(\mu)\to0$，其余项至多为 $C_Nb/\eta$，即得所述结果。
+\end{proof}
+
+结合 \eqref{up:final-collision-prob} 与 \eqref{up:local-fisher-final}，可在费米态转换时利用指数小的碰撞质量和消失的缩放碰撞动能。这里不需要断言 $\int |\nabla\sqrt v|^2|x_i-x_j|^{-2}$ 有限。
+
+
+\section{具有物理自旋的纯费米态恢复}
+\label{fe:section}
+
+本节处理不额外限制物理自旋的 Levy--Lieb 约束搜索。单粒子自旋空间为 $\mathbb C^2$，只规定对自旋求和后的空间密度，不指定自旋投影。下面构造的是一个纯反对称旋量；这里并不声称同一结论在指定的全极化自旋扇区中成立。
+
+记 $X=(x_1,\ldots,x_N)\in\R^{3N}$，并设
+\[
+ c(X)=\sum_{1\leq i<j\leq N}\frac1{|x_i-x_j|},
+ \qquad
+ T(\psi)=\frac12\int_{\R^{3N}}|\nabla\psi|^2\,\dd X.
+\]
+对可能未归一化的非负密度 $p$，使用如下齐次 Fisher 信息：
+\[
+ \I(p)=4\int|\nabla\sqrt p|^2\,\dd X,
+ \qquad
+ \I(p;B)=4\int_B|\nabla\sqrt p|^2\,\dd X.
+\]
+对旋量，动能和概率密度都对自旋变量求和。设 $\rho\geq0$ 满足
+\[
+ \int_{\R^3}\rho=N,
+ \qquad \sqrt\rho\in H^1(\R^3).
+\]
+由 Sobolev 不等式，特别有 $\rho\in L^3(\R^3)$。
+
+若 $u$ 是固定的单粒子对偶势，且 $V(X)=c(X)-\sum_i u(x_i)$，则本节使用的重整化能量为
+\begin{align}
+ \cE_h^{\mathrm B}[p]
+   &=\frac h8\I(p)+\frac1h\int Vp\,\dd X,
+   \label{fe:bosonic-energy}\\
+ \cE_h^{\mathrm F}[\Psi]
+   &=hT(\Psi)+\frac1h
+      \sum_s\int V(X)|\Psi(X,s)|^2\,\dd X.
+   \label{fe:fermionic-energy}
+\end{align}
+这里 $h=\lambda^{-1/2}$。转换证明比较 $hT+c/h$；由于空间密度保持不变，两个对偶势项恰好抵消。
+
+\begin{lemma}[具有指定密度的行列式]
+\label{fe:harriman}
+设 $n\geq0$、$\int n=N$，且 $\sqrt n\in H^1(\R^3)$。存在归一化的反对称空间波函数 $\Phi_n$，其密度为 $n$，并满足
+\begin{equation}
+ T(\Phi_n)\leq\frac{K_N}{2}
+              \int_{\R^3}|\nabla\sqrt n|^2\,\dd x,
+ \qquad
+ \langle\Phi_n,c\Phi_n\rangle\leq D[n],
+ \label{fe:determinant-bounds}
+\end{equation}
+其中
+\[
+ K_N=1+\frac{16\pi^2}{N}\sum_{k=0}^{N-1}k^2,
+ \qquad
+ D[n]=\frac12\iint_{\R^3\times\R^3}
+             \frac{n(x)n(y)}{|x-y|}\,\dd x\,\dd y.
+\]
+\end{lemma}
+
+\begin{proof}
+采用 Harriman 的轨道构造~\cite{Harriman}。定义归一化的一维边缘密度及其累积分布函数：
+\[
+ f(t)=\frac1N\int_{\R^2}n(t,x_2,x_3)\,\dd x_2\,\dd x_3,
+ \qquad F(t)=\int_{-\infty}^t f(s)\,\dd s.
+\]
+对边缘密度应用 Cauchy--Schwarz 不等式，得到
+\begin{equation}
+ \int_\R |(\sqrt f)'|^2\,\dd t
+ \leq\frac1N\int_{\R^3}|\nabla\sqrt n|^2\,\dd x.
+ \label{fe:marginal-fisher}
+\end{equation}
+令 $w=\sqrt f$。一维 Sobolev 估计 $\|w\|_\infty^2\leq2\|w\|_2\|w'\|_2$ 与 $\|w\|_2=1$ 一起给出
+\begin{equation}
+ \int_\R f^3\,\dd t
+ \leq4\int_\R |(\sqrt f)'|^2\,\dd t.
+ \label{fe:one-dimensional-gn}
+\end{equation}
+定义轨道
+\[
+ \varphi_k(x)=\sqrt{\frac{n(x)}N}
+                \exp\bigl(2\pi\mathrm i kF(x_1)\bigr),
+ \qquad k=0,\ldots,N-1,
+\]
+这组轨道正交归一。按 $f(t)\,\dd t$ 积分，再用累积分布函数换元，其内积化为 $\int_0^1\exp(2\pi\mathrm i(k-j)s)\,\dd s$。由这些轨道构造的标准归一化 Slater 行列式具有密度 $n$，其动能为
+\begin{align*}
+ T(\Phi_n)
+ &=\frac12\int|\nabla\sqrt n|^2
+    +2\pi^2\left(\sum_{k=0}^{N-1}k^2\right)\int_\R f^3\\
+ &\leq
+   \left(\frac12+\frac{8\pi^2}{N}
+                     \sum_{k=0}^{N-1}k^2\right)
+       \int|\nabla\sqrt n|^2.
+\end{align*}
+这些估计也直接表明所有轨道都属于 $H^1$。该行列式的库仑能等于直接项 $D[n]$ 减去一个非负交换项，由此得到第二个不等式。
+\end{proof}
+
+\begin{lemma}[补足一小部分密度缺额]
+\label{fe:deficit}
+设 $0\leq r\leq\rho$，$\int r=Nm$，其中 $0<m\leq1$，且 $\sqrt r\in H^1(\R^3)$。未归一化的行列式 $\sqrt m\,\Phi_{r/m}$ 具有密度 $r$、范数平方 $m$，并满足
+\begin{align}
+ mT(\Phi_{r/m})
+   &\leq\frac{K_N}{2}\int|\nabla\sqrt r|^2,
+   \label{fe:deficit-kinetic}\\
+ m\langle\Phi_{r/m},c\Phi_{r/m}\rangle
+   &\leq C_N\|\rho\|_3^{1/2}\sqrt m.
+   \label{fe:deficit-coulomb}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+动能估计来自引理~\ref{fe:harriman} 及 $\sqrt{r/m}=m^{-1/2}\sqrt r$。为估计相互作用能，以半径 $R>0$ 将库仑卷积分为内外两部分。在内球上应用 H\"older 不等式，得到
+\[
+ \sup_x\int\frac{r(y)}{|x-y|}\,\dd y
+ \leq C\|\rho\|_3 R+\frac{Nm}{R}.
+\]
+取 $R$ 与 $(Nm/\|\rho\|_3)^{1/2}$ 成正比，得到
+\[
+ D[r]\leq C(Nm)^{3/2}\|\rho\|_3^{1/2}.
+\]
+最后，$m\langle\Phi_{r/m},c\Phi_{r/m}\rangle\leq mD[r/m]=D[r]/m$。
+\end{proof}
+
+\begin{lemma}[振幅缺额很小的反对称相位因子]
+\label{fe:phase}
+对 $N\geq2$、$0<\delta<1$ 及 $R\in SO(3)$，定义
+\[
+ z_i=(Rx_i)_1+\mathrm i(Rx_i)_2,
+ \qquad
+ A_{R,\delta}(X)=
+ \prod_{i<j}\frac{z_i-z_j}
+                    {\sqrt{|z_i-z_j|^2+\delta^2}},
+ \qquad
+ b_{R,\delta}(X)=\sqrt{1-|A_{R,\delta}(X)|^2}.
+\]
+于是 $A_{R,\delta}$ 反对称，$b_{R,\delta}$ 对称，且 $|A_{R,\delta}|^2+b_{R,\delta}^2=1$。记
+\[
+ B_a=\{X:\min_{i<j}|x_i-x_j|<a\},
+ \qquad L_\delta=1+|\log\delta|.
+\]
+对 $R\in SO(3)$ 按归一化 Haar 测度取平均。若 $X\notin B_a$，则
+\begin{align}
+ \E_R b_{R,\delta}(X)^2&\leq C_{N,a}\delta^2L_\delta,
+ \label{fe:phase-mass}\\
+ \E_R|\nabla A_{R,\delta}(X)|^2&\leq C_{N,a}L_\delta,
+ \label{fe:phase-gradient}\\
+ \E_R|\nabla b_{R,\delta}(X)|^2&\leq C_{N,a}.
+ \label{fe:complement-gradient}
+\end{align}
+在整个构型空间内还有
+\begin{equation}
+ b_{R,\delta}^2\leq1,
+ \qquad
+ |\nabla A_{R,\delta}|^2+|\nabla b_{R,\delta}|^2
+      \leq C_N\delta^{-2}.
+ \label{fe:phase-global}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$A_{R,\delta}$ 的分子是复 Vandermonde 乘积，在粒子置换下按置换的符号变号，分母则是对称的。用 $j$ 为 $M=N(N-1)/2$ 个粒子对编号，记
+\[
+ a_j=\frac{z_i-z_k}{\sqrt{s_j^2+\delta^2}},
+ \qquad b_j=\frac\delta{\sqrt{s_j^2+\delta^2}},
+ \qquad s_j=|z_i-z_k|.
+\]
+于是 $|a_j|^2+b_j^2=1$，且 $b^2=1-\prod_j(1-b_j^2)\leq\sum_j b_j^2$。映射
+\[
+ B(v_1,\ldots,v_M)=\sqrt{1-\prod_j(1-v_j^2)}
+\]
+在 $[0,1]^M$ 上对每个坐标分别是 $1$-Lipschitz 的。事实上，在偏导数存在的地方有
+\[
+ \left|\frac{\partial B}{\partial v_j}\right|
+ =\frac{v_j\prod_{k\ne j}(1-v_k^2)}{B(v)}\leq1,
+\]
+这是因为 $B(v)\geq v_j$；其余边界点由连续性处理。由链式法则和 Cauchy--Schwarz 不等式可得
+\[
+ |\nabla b|^2\leq M\sum_j|\nabla b_j|^2
+       \leq C_N\sum_j\frac{\delta^2}{(s_j^2+\delta^2)^2}.
+\]
+类似地，直接微分 $a_j$ 可得
+\[
+ |\nabla A|^2\leq M\sum_j|\nabla a_j|^2
+       \leq C_N\sum_j\frac1{s_j^2+\delta^2}.
+\]
+上述估计证明了 \eqref{fe:phase-global}。
+
+将长度为 $d$ 的固定分离向量投影到取向均匀随机的平面上，所得投影的长度平方为 $d^2(1-u^2)$，其中 $u$ 在 $[-1,1]$ 上均匀分布。因此
+\begin{align*}
+ \E_R\frac1{s^2+\delta^2}
+ &\leq\int_0^1\frac{\dd u}{d^2(1-u)+\delta^2}
+   =\frac1{d^2}\log\left(1+\frac{d^2}{\delta^2}\right),\\
+ \E_R\frac{\delta^2}{(s^2+\delta^2)^2}
+ &\leq\int_0^1\frac{\delta^2\,\dd u}
+                         {(d^2(1-u)+\delta^2)^2}
+   \leq\frac1{d^2}.
+\end{align*}
+函数 $v\mapsto\log(1+v)/v$ 在 $v>0$ 上递减。因此当 $d\geq a$ 时，第一个上界不超过 $a^{-2}\log(1+a^2/\delta^2)\leq C_aL_\delta$。对各粒子对求和，即得三个平均估计。
+\end{proof}
+
+\begin{theorem}[转换为具有物理自旋的纯态恢复序列]
+\label{fe:conversion}
+设 $p_h$ 是 $\R^{3N}$ 上的对称概率密度，对自旋求和后的单粒子密度恰为 $\rho$，且
+\begin{equation}
+ \I(p_h)\leq C_{\mathrm{kin}}h^{-1}.
+ \label{fe:input-fisher}
+\end{equation}
+固定 $a>0$。假设存在 $C,\kappa>0$，使得对所有充分小的 $h$，
+\begin{equation}
+ \int_{B_a}p_h\,\dd X\leq C\exp(-\kappa/h).
+ \label{fe:input-collision-mass}
+\end{equation}
+则存在归一化的纯反对称旋量 $\Psi_h$，其单粒子自旋空间为 $\mathbb C^2$，密度恰为 $\rho$，并且
+\begin{equation}
+ \cE_h^{\mathrm F}[\Psi_h]
+ \leq\cE_h^{\mathrm B}[p_h]
+       +C_N h\I(p_h;B_a)+o(1).
+ \label{fe:conversion-estimate}
+\end{equation}
+这里的 $o(1)$ 可以依赖于固定的输入常数、$a$ 和 $\rho$。特别地，若 $h\I(p_h;B_a)\to0$，转换只会给重整化能量增加至多 $o(1)$。
+\end{theorem}
+
+\begin{proof}
+令 $\psi_h=\sqrt{p_h}$、$\delta=h^2$，以及 $\varepsilon_h=\int_{B_a}p_h$。对旋转 $R$，定义
+\begin{align*}
+ m_R&=\int b_{R,\delta}^2p_h,\\
+ J_R&=4\int b_{R,\delta}^2|\nabla\psi_h|^2,\\
+ G_R&=\int p_h|\nabla A_{R,\delta}|^2,
+ \qquad
+ H_R=\int p_h|\nabla b_{R,\delta}|^2.
+\end{align*}
+由引理~\ref{fe:phase} 和 Tonelli 定理，
+\begin{align}
+ \E_Rm_R&\leq C_{N,a}\delta^2L_\delta+\varepsilon_h,
+ \label{fe:averaged-mass}\\
+ \E_RJ_R&\leq C_{N,a}\delta^2L_\delta\I(p_h)
+                         +\I(p_h;B_a),
+ \label{fe:averaged-defect-fisher}\\
+ \E_RG_R&\leq C_{N,a}L_\delta+C_N\delta^{-2}\varepsilon_h,
+ \label{fe:averaged-phase-cost}\\
+ \E_RH_R&\leq C_{N,a}+C_N\delta^{-2}\varepsilon_h.
+ \label{fe:averaged-complement-cost}
+\end{align}
+用 Markov 不等式与并集界选取同一个旋转，使这四个量各自不超过所列上界的八倍。如果某一上界为零，对应的非负量在几乎所有旋转下都为零，因此不影响选取。固定这样一个旋转，下文省略记号中的 $R,\delta$。
+
+对称函数 $b\psi_h$ 的范数平方为 $m=m_R$。定义其单粒子密度
+\[
+ r_h(x_1)=N\int_{\R^{3(N-1)}}
+             b(X)^2p_h(X)\,\dd x_2\cdots\dd x_N.
+\]
+于是 $0\leq r_h\leq\rho$ 且 $\int r_h=Nm$。对边缘密度应用 Cauchy--Schwarz 不等式，再利用对称性，得到
+\begin{equation}
+ \int|\nabla\sqrt{r_h}|^2
+ \leq N\int|\nabla_{x_1}(b\psi_h)|^2
+ =\int|\nabla(b\psi_h)|^2.
+ \label{fe:defect-ho}
+\end{equation}
+特别地，$\sqrt{r_h}\in H^1$。此外，
+\begin{equation}
+ T(b\psi_h)
+ \leq\int b^2|\nabla\psi_h|^2+\int p_h|\nabla b|^2
+ =\frac14J_R+H_R.
+ \label{fe:complement-kinetic}
+\end{equation}
+
+令 $\chi_+$ 和 $\chi_-$ 分别为归一化的全向上和全向下自旋向量。两者正交，并且各自对粒子置换对称。利用引理~\ref{fe:harriman} 的行列式，定义
+\begin{equation}
+ \Psi_h(X,s)=A(X)\psi_h(X)\chi_+(s)
+          +\sqrt m\,\Phi_{r_h/m}(X)\chi_-(s).
+ \label{fe:pure-spinor}
+\end{equation}
+若 $N\geq2$ 且 $\delta>0$，则 $0<m<1$：在每个有限构型上 $b^2>0$；在有限个投影重合点集的并集之外，$b^2<1$。每个这样的点集都是 Lebesgue 零测集，而 $p_h$ 是概率密度。\eqref{fe:pure-spinor} 中的两个空间函数都反对称，因此 $\Psi_h$ 是纯反对称旋量。两个自旋通道正交，故
+\[
+ \|\Psi_h\|_2^2=(1-m)+m=1,
+ \qquad
+ \rho_{\Psi_h}=(\rho-r_h)+r_h=\rho.
+\]
+不同自旋通道之间没有动能或相互作用交叉项。
+
+由恒等式 $|A|^2+b^2=1$ 及 $\psi_h$ 为实函数，得到如下分解恒等式，其被积函数逐点相等：
+\begin{equation}
+ T(A\psi_h)+T(b\psi_h)
+ =T(\psi_h)+\frac12\int p_h
+                         (|\nabla A|^2+|\nabla b|^2).
+ \label{fe:exact-partition}
+\end{equation}
+实际上，$\operatorname{Re}(\overline A\nabla A)+b\nabla b=0$，所以交叉项抵消。由 \eqref{fe:deficit-kinetic} 和 \eqref{fe:defect-ho} 可知 $mT(\Phi_{r_h/m})\leq K_NT(b\psi_h)$，从而
+\begin{equation}
+ T(\Psi_h)-T(\psi_h)
+ \leq(K_N-1)T(b\psi_h)+\frac12(G_R+H_R).
+ \label{fe:total-kinetic-comparison}
+\end{equation}
+结合 \eqref{fe:averaged-defect-fisher}--\eqref{fe:complement-kinetic}、所选旋转、$\delta=h^2$ 以及 \eqref{fe:input-fisher}--\eqref{fe:input-collision-mass}，可得
+\begin{align}
+ h\bigl(T(\Psi_h)-T(\psi_h)\bigr)
+ &\leq C_N h\I(p_h;B_a)
+     +C_{N,a}h\delta^2L_\delta\I(p_h)
+     +C_{N,a}hL_\delta
+     +C_Nh\delta^{-2}\varepsilon_h\notag\\
+ &= C_N h\I(p_h;B_a)+o(1).
+ \label{fe:kinetic-final}
+\end{align}
+
+由于 $c\geq0$，从主项移去概率密度 $b^2p_h$ 不会增加其库仑能。因此由引理~\ref{fe:deficit}，
+\[
+ \langle\Psi_h,c\Psi_h\rangle-\int cp_h
+ \leq C_N\|\rho\|_3^{1/2}\sqrt m.
+\]
+对所选旋转应用 \eqref{fe:averaged-mass}，得到
+\[
+ \frac{\sqrt m}{h}
+ \leq C_{N,a}\frac{\delta\sqrt{L_\delta}}h
+       +C_N\frac{\sqrt{\varepsilon_h}}h
+ =O\bigl(h\sqrt{1+|\log h|}\bigr)+o(1)
+ \longrightarrow0.
+\]
+将其与 \eqref{fe:kinetic-final} 合并，并利用密度相同抵消单粒子对偶势项，即得 \eqref{fe:conversion-estimate}。
+\end{proof}
+
+\begin{corollary}[逐次取极限的好集恢复]
+\label{fe:iterated}
+设标量恢复构造含有辅助参数 $\eta>0$。对每个固定的 $\eta$，假设定理~\ref{fe:conversion} 的条件成立，允许相应常数依赖于 $\eta$，并且
+\[
+ \limsup_{h\downarrow0}h\I(p_{h,\eta};B_a)
+       \leq r(\eta),
+ \qquad r(\eta)\longrightarrow0.
+\]
+则
+\[
+ \limsup_{\eta\downarrow0}\limsup_{h\downarrow0}
+ \bigl(\cE_h^{\mathrm F}[\Psi_{h,\eta}]
+       -\cE_h^{\mathrm B}[p_{h,\eta}]\bigr)\leq0.
+\]
+因此通过对角选取，可将标量恢复构造提升为具有物理自旋的纯费米态恢复构造，并保留同一极限能量。
+\end{corollary}
+
+\begin{proof}
+先在固定的 $\eta$ 下应用 \eqref{fe:conversion-estimate}，再令 $\eta\downarrow0$。选取对角序列之前，所有依赖于已固定好集参数的误差都在内层 $h$ 极限中趋于零。
+\end{proof}
+
+标量恢复构造给出这里所需的两个碰撞估计：引理~\ref{up:collision} 控制碰撞区域内的 Fisher 信息，\eqref{up:final-collision-prob} 给出指数小的碰撞概率。转换论证不需要假设任何带距离平方倒数权重的 Fisher 信息估计。
+
+
+\section{主定理的合成与取极限次序}
+\label{sec:assembly}
+定理~\ref{lo:main} 给出标量下界。第~\ref{sec:upper} 节的初步恢复核对任意经典最优计划都能保持精确的边缘分布、弱收敛回到该计划，并保证 $\cE_h$ 一致有界。应用下界可知 $Z[\rho]<\infty$。
+
+固定 $\varepsilon_0>0$，选取一个最优计划 $\gamma$，使 $\tfrac12\int\tr\sqrt H\dd\gamma\le Z[\rho]+\varepsilon_0$。必要时对粒子置换取平均。代价与 Hessian 平方根的迹都是置换不变的，因而这一平均不改变积分值。第~\ref{sec:upper} 节恢复构造的每一步都与粒子置换可交换，所以得到的密度是对称的。
+
+参数可以按以下顺序取得极限。先固定协方差正则化参数 $\varepsilon>0$ 与紧致好集 $K$。记 $b=\gamma((K^N)^c)$，并取 $0<\eta<1$。随后令 $h\downarrow0$；好集部分的拒绝质量在这一极限中趋于零。归一化恢复能量满足
+\[
+ \limsup_{h\downarrow0}\cE_h(p_h)
+ \le \frac12\int\tr\sqrt H\dd\gamma
+       +\frac{D\varepsilon}{8}
+       +C\left(\eta+\frac b\eta\right),
+\]
+其中误差常数与所选好集无关。在这一步，固定小碰撞区域中的归一化 Fisher 信息不超过 $Cb/\eta+o(1)$。
+
+在定理~\ref{fe:conversion} 中取碰撞半径 $a_F=a/4$，其中 $a$ 是 \eqref{up:separation} 中的经典分离距离；对应碰撞集恰为引理~\ref{up:collision} 的 $B_0$。对每组固定的 $(K,\varepsilon,\eta)$，\eqref{up:combined-fisher} 给出 $\I(p_h)=O(h^{-1})$，而 \eqref{up:final-collision-prob} 给出指数小的碰撞质量。因此，纯自旋态构造至多增加 $C_Nb/\eta+o(1)$ 的归一化能量。选取使 $b\to0$ 的好集；例如 $b>0$ 时取 $\eta=\sqrt b$，而 $b=0$ 时另令 $\eta\downarrow0$。随后依次令 $\varepsilon\downarrow0$ 和 $\varepsilon_0\downarrow0$。其他常数可以依赖于取 $h$ 极限之前固定的参数，因为相应误差在这一内层极限中已经是 $o(1)$。用通常的对角选取，可为所有充分小的 $h$ 得到同一个恢复族。因此
+\[
+ \limsup_{\lambda\to\infty}
+ \frac{F^F_\lambda[\rho]-\lambda C_0}{\sqrt\lambda}\le Z[\rho].
+\]
+
+为证明反向不等式，取一列近似极小的旋量，使能量沿该列的下极限有限。这些旋量的空间概率密度具有精确的边缘分布。紧性、向量值 Fisher 信息不等式及定理~\ref{lo:main} 给出 $\liminf\ge Z[\rho]$。于是纯态问题与标量问题都满足所述展开。系综能量夹在两者之间，因而具有相同极限。
+
+对任一有界、Lipschitz 且半凹的最优对偶势，都可重复上述论证。展开式的左端不变，故定义 $Z[\rho]$ 的下确界与这一选择无关。这就证明了定理~\ref{thm:main} 的最后一项结论，无须额外假设对偶势唯一。
+
+\section{相互作用能与动能的展开系数}
+\begin{lemma}[凹性的一个推论]
+若取有限值的凹函数满足 $F(\lambda)=a\lambda+b\sqrt\lambda+o(\sqrt\lambda)$，则每个超梯度 $v_\lambda\in\partial^+F(\lambda)$ 都满足
+\[
+ v_\lambda=a+\frac b{2\sqrt\lambda}+o(\lambda^{-1/2}).
+\]
+\end{lemma}
+\begin{proof}
+固定 $s>1$。由凹性可得
+\[
+ \frac{F(s\lambda)-F(\lambda)}{(s-1)\lambda}
+ \le v_\lambda\le
+ \frac{F(\lambda)-F(\lambda/s)}{(1-1/s)\lambda}.
+\]
+两端减去 $a$，乘以 $\sqrt\lambda$，再令 $\lambda\to\infty$。下界和上界分别趋于 $b/(\sqrt s+1)$ 与 $b\sqrt s/(\sqrt s+1)$。最后令 $s\downarrow1$。
+\end{proof}
+
+约束搜索的能量值关于耦合参数是凹函数。任一精确极小态的相互作用能期望都是一个超梯度，因为该状态在所有其他耦合强度下仍是允许的试探态。因此，采用精确极小态时，由定理~\ref{thm:main} 可得
+\[
+ \langle c\rangle_\lambda
+ =C_0+\frac{Z[\rho]}{2\sqrt\lambda}+o(\lambda^{-1/2}),
+ \qquad
+ \langle\widehat T\rangle_\lambda
+ =\frac12Z[\rho]\sqrt\lambda+o(\sqrt\lambda).
+\]
+从相互作用能期望中减去固定的 Hartree 能，可知通常的绝热连接系数为 $Z[\rho]/2$。这里没有对未受控制的余项求导。
+
+\section{结论范围与待复核环节}
+本候选证明处理的是每个固定密度下的两项展开。好集的选取是非定量的，论证还需选取合适的热平滑时刻。因此，本文既未给出跨密度的一致收敛速率，也未给出展开中的常数项。
+
+纯态构造利用两组互相正交、各自对置换对称的自旋串，因而适用于不预设自旋扇区的二值自旋、且密度对自旋求和的通常约束搜索。本文不证明指定自旋扇区下的对应结论。对每个有限的 $h$，构造都严格满足密度约束；边缘分布的弱收敛只用于下界的局域化引理。论证没有把 AI 生成的外部定理当作公理或预先接受其结论。
+
+下列三个环节尤其值得独立复核：
+\begin{enumerate}
+\item 下界中利用局域化中心的边缘分布按全变差收敛，从而保留可测好集上的质量；
+\item 用二元熵耗散平滑少量被拒绝的质量，同时保持 Fisher 信息项的系数；
+\item 在保持精确密度的条件下提升到纯费米态，尤其是引入相位前对碰撞区域 Fisher 信息的控制。
+\end{enumerate}
+相应推导和尺度估计已在上文给出。本文不主张优先权。
+
+\begin{thebibliography}{9}
+\bibitem{BCD}
+G. Buttazzo, T. Champion, and L. De Pascale,
+\emph{Continuity and estimates for multimarginal optimal transportation
+problems with singular costs}, arXiv:1608.08780.
+本文用到其中的定理 2.4、命题 2.5、定理 2.6、3.4、3.6 及注记 3.7。
+\url{https://arxiv.org/abs/1608.08780}.
+
+\bibitem{CDS}
+M. Colombo, S. Di Marino, and F. Stra,
+\emph{First Order Expansion in the Semiclassical Limit of the Levy--Lieb
+Functional}, Archive for Rational Mechanics and Analysis 249, 69 (2025).
+\url{https://doi.org/10.1007/s00205-025-02143-7}.
+该文给出了零点系数的变分表达式及其归一化。本文未将该文的一般恢复结果作为前提。
+
+\bibitem{GGS}
+P. Gori-Giorgi, G. Vignale, and M. Seidl,
+\emph{Electronic zero-point oscillations in the strong-interaction limit of
+density functional theory}, Journal of Chemical Theory and Computation 5,
+743--753 (2009).
+\url{https://arxiv.org/abs/0812.0742}.
+\bibitem{Harriman}
+J. E. Harriman, \emph{Orthonormal orbitals for the representation of an
+arbitrary density}, Physical Review A 24, 680--682 (1981).
+\url{https://doi.org/10.1103/PhysRevA.24.680}.
+\end{thebibliography}
+\end{document}
