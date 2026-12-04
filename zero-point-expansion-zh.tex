@@ -1,4 +1,4 @@
-% Chinese edition of public preprint v1.0, 3 December 2026.
+% Chinese edition, preprint v1.2, 4 December 2026.
 \documentclass[11pt,a4paper]{article}
 \usepackage{fontspec}
 \usepackage{xeCJK}
@@ -17,7 +17,7 @@
 \fancyhf{}
 \fancyhead[L]{\small 库仑零点能展开}
 \fancyhead[R]{\small 中文预印本}
-\fancyfoot[L]{\small 2026年12月3日}
+\fancyfoot[L]{\small v1.2 \enspace|\enspace 2026年12月4日}
 \fancyfoot[R]{\thepage}
 \setlength{\parskip}{4pt}
 \setlength{\parindent}{0pt}
@@ -49,7 +49,7 @@
 
 \title{库仑 Levy--Lieb 泛函强耦合零点能展开的一份候选证明}
 \author{杨修智（Xiuzhi Yang）}
-\date{2026年12月3日}
+\date{预印本 v1.2 \enspace|\enspace 2026年12月4日}
 
 \renewcommand{\abstractname}{摘要}
 \renewcommand{\contentsname}{目录}
@@ -87,8 +87,7 @@
 \[
  F^F_\lambda[\rho]
  =\inf_{\substack{\Psi\mapsto\rho,\ \|\Psi\|_2=1\\
-                   \Psi\ {
-m antisymmetric}}}
+                   \Psi\text{ 反对称}}}
  \left\{\frac12\sum_{\boldsymbol\sigma}\int|\nabla_X\Psi(X,\boldsymbol\sigma)|^2\dd X
        +\lambda\sum_{\boldsymbol\sigma}\int c(X)|\Psi(X,\boldsymbol\sigma)|^2\dd X\right\},
 \]
@@ -616,8 +615,10 @@ $Y-X$ 的二次型期望为 $h\tr(HA_\varepsilon)$。将高斯噪声分成有界
 
 \subsection{精确的贝叶斯恢复及其尖锐 Fisher 信息界}
 
+式 \eqref{up:bayes-definition} 的后验乘积核来自 Bindini 的高斯边缘恢复步骤~\cite[第 5 节、式 (5.1)--(5.2) 及引理 5.2]{Bindini2020}，这里的高斯方差为 $2t$。式 \eqref{up:bayes-fisher} 写成相对 Fisher 信息时，对应反向高斯通道的数据处理不等式，见 Wibisono~\cite[第 3.1 节和附录 G.2]{Wibisono2025}。从相对 Fisher 信息转回普通 Fisher 信息，利用的是输入和输出的精确边缘。这里直接给出适用于本文有限 Fisher 信息设定的证明，允许目标密度有零点。后续用这个加性估计在恢复精确密度时保住动能的主阶系数。
+
 \begin{lemma}[贝叶斯恢复]\label{up:bayes}
-设 $p$ 为 $\R^D$ 上的概率密度，其边缘均等于 $\nu=\mu*G_t$，且 $\I(p)<\infty$。定义
+令 $t>0$，设 $\mu$ 为 $\R^3$ 上满足 $\I(\mu)<\infty$ 的概率密度。设 $p$ 为 $\R^D$ 上的概率密度，其边缘均等于 $\nu=\mu*G_t$，且 $\I(p)<\infty$。定义
 \begin{equation}\label{up:bayes-definition}
  R_t p(Y)=\int p(Z)\prod_{i=1}^N
  \frac{\mu(y_i)G_t(z_i-y_i)}{\nu(z_i)}\,\dd Z.
@@ -1285,5 +1286,15 @@ density functional theory}, Journal of Chemical Theory and Computation 5,
 J. E. Harriman, \emph{Orthonormal orbitals for the representation of an
 arbitrary density}, Physical Review A 24, 680--682 (1981).
 \url{https://doi.org/10.1103/PhysRevA.24.680}.
+\bibitem{Bindini2020}
+U. Bindini, \emph{Smoothing Operators in Multi-Marginal Optimal Transport},
+Mathematical Physics, Analysis and Geometry 23, article 21 (2020).
+\url{https://doi.org/10.1007/s11040-020-09349-z}.
+
+\bibitem{Wibisono2025}
+A. Wibisono, \emph{Mixing Time of the Proximal Sampler in Relative Fisher
+Information via Strong Data Processing Inequality}, arXiv:2502.05623 (2025).
+\url{https://arxiv.org/abs/2502.05623}.
+
 \end{thebibliography}
 \end{document}

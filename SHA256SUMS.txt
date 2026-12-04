@@ -1,2 +1,6 @@
 439ef53875f7b384d74d20c98b4788aae6801b633e43574264cb0c704ffa3ca6  strong-coupling-zero-point-expansion.tex
 2727b22c424a6d82fbd876cfd22c46883ee24a2a4ba889c02c7a5005152b0965  strong-coupling-zero-point-expansion.pdf
+b56e536e39a0c84b5d544f939d19cce2386f4315118c321a4beb4fb9d09c34a1  zero-point-expansion-en.tex
+321c91ee5a4f25b9e0c5b558c74f48caf5ae7e093d923ece78640111568c54d5  zero-point-expansion-en.pdf
+6016755b9069fa665b89eb8fada51977a579a18587910883b3eba181fa88c4a7  zero-point-expansion-zh.tex
+1c6cc73073baa83e4660fd148d0019a8929570dd4b68008d1c052ec42c7fd002  zero-point-expansion-zh.pdf
