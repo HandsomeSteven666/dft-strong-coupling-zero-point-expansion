@@ -1,0 +1,2606 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[margin=25mm]{geometry}
+\usepackage{microtype,xcolor,enumitem,fancyhdr,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Sharp one-third remainder}
+\fancyhead[R]{\small Verification draft}
+\fancyfoot[L]{\small 4 December 2026}\fancyfoot[R]{\thepage}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\tr}{tr}
+
+
+
+\title{A sharp one-third remainder in the Coulomb strong-coupling limit\\[3pt]
+\large Exact interface coefficient and exact-density recovery}
+\author{Research verification draft}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an explicit two-electron density supported on two disjoint radial
+annuli, we give matching lower and upper estimates proving
+$F_\lambda=\lambda C+\sqrt\lambda Z+
+2g(b)\kappa^{1/3}e_*\lambda^{1/3}+o(\lambda^{1/3})$.
+Here $C$ is the classical Coulomb optimum, $Z$ is its actual harmonic
+normal-mode coefficient, and $e_*$ is a uniquely attained one-dimensional
+interface minimum. The coefficient is positive and has explicit analytic
+bounds. The lower estimate recovers the full harmonic bulk and retains
+both coordinate interfaces. The upper construction preserves the density
+exactly, including all support boundaries, and has a quantitative
+bulk error strictly below the interface scale. The fractional power comes
+from a conditional-probability switch at positive marginal density and
+a linear wrong-channel barrier. The result holds for pure singlets,
+unrestricted physical spin, unrestricted ensembles and the scalar search.
+Numerical illustrations are separated from the analytic proof.
+\end{abstract}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+
+\section{The sharp statement and its scope}
+\label{sharp:main}
+
+Fix two electrons in three dimensions with the kinetic convention
+$T=-\tfrac12(\Delta_1+\Delta_2)$ and interaction $|x_1-x_2|^{-1}$.
+The density is spin summed, and each electron has its usual two-valued
+spin.  The unrestricted pure-state constrained search is
+\[
+ F_\lambda[\rho]=
+ \inf_{\substack{\|\Psi\|_2=1,\ \rho_\Psi=\rho\\
+                 \Psi\ {\rm antisymmetric}}}
+ \left\{\frac12\sum_\sigma\int
+        (|\nabla_1\Psi|^2+|\nabla_2\Psi|^2)
+       +\lambda\sum_\sigma\int\frac{|\Psi|^2}{|x_1-x_2|}\right\}.
+\]
+All wave functions in this infimum belong to $H^1$.  The notation
+$F_{\lambda,S=0}$ restricts this search to pure singlets, and
+$F_\lambda^{\rm ens}$ denotes the unrestricted ensemble search with the
+prescribed total density.
+
+Consider the fixed radial law and density
+\begin{equation}
+ g(r)=
+ \begin{cases}
+ \dfrac{15}{2}(r-1)^2(2-r)^2,&1\le r\le2,\\[2pt]
+ \dfrac{45}{64}(r-3)^2(5-r)^2,&3\le r\le5,\\[2pt]
+ 0,&\text{otherwise},
+ \end{cases}
+ \qquad
+ \rho_*(x)=\frac{g(|x|)}{2\pi|x|^2},
+ \label{sharp:density}
+\end{equation}
+with $\rho_*(0)=0$.  Its two radial components have probabilities
+$1/4$ and $3/4$, and $\sqrt{\rho_*}\in H^1(\mathbb R^3)$.
+Write
+\[
+ G(r)=\int_0^r g(s)\,ds,\qquad R=G^{-1},\qquad
+ f(r)=R(1-G(r)),\qquad b=R(3/4),\qquad g_b=g(b).
+\]
+Choices at ambiguous endpoint quantiles have no effect on the formulas.
+In particular $f(b-)=3$ and $f(b+)=2$.  Set
+\begin{equation}
+ \kappa=(b+2)^{-2}-(b+3)^{-2}>0.
+ \label{sharp:kappa}
+\end{equation}
+The classical and harmonic coefficients are fixed independently of the
+remainder:
+\begin{align}
+ C[\rho_*]&=\int\frac{g(r)}{r+f(r)}\,dr,\\
+ Z[\rho_*]&=\int
+ \left\{
+ \frac12\left[
+ \frac{2(a(r)+a(r)^{-1})}{(r+f(r))^3}
+ \right]^{1/2}
+ +\frac{\sqrt{r/f(r)+f(r)/r}}{(r+f(r))^{3/2}}
+ \right\}g(r)\,dr,
+ \qquad a(r)=\frac{g(r)}{g(f(r))}.
+ \label{sharp:coefficients}
+\end{align}
+The integrals are finite.  Below we verify directly that the first is
+the minimum Coulomb transport cost and the second is one half of the
+trace square root of the normal Hessian along its unique optimal plan.
+
+\begin{definition}[Interface cell]
+\label{sharp:cell-definition-main}
+Let $\mathcal A$ consist of locally $H^1$ functions
+$\theta:\mathbb R\to[0,\pi/2]$ with finite action below and limits zero
+and $\pi/2$ at the negative and positive ends.  Define
+\[
+ e_*=\inf_{\theta\in\mathcal A}
+ \int_{\mathbb R}
+ \left\{\frac12|\theta'|^2
+       +(-t)_+\sin^2\theta+t_+\cos^2\theta\right\}\,dt,
+ \qquad
+ \mathfrak c_*=2g_b\kappa^{1/3}e_*.
+\]
+\end{definition}
+This is a variational definition in ordinary real analysis.  The cell
+functional and the exact-marginal estimates used here are derived in this
+manuscript; no new axioms are introduced and no historical-priority claim
+is made.
+
+\begin{theorem}[Exact one-third remainder for the support-gap density]
+\label{sharp:exact-asymptotic}
+For the density \eqref{sharp:density},
+\begin{equation}
+ \boxed{
+ F_\lambda[\rho_*]
+ =\lambda C[\rho_*]+\sqrt\lambda\,Z[\rho_*]
+   +\mathfrak c_*\lambda^{1/3}+o(\lambda^{1/3}),
+ \qquad \mathfrak c_*>0.
+ }
+ \label{sharp:exact-expansion}
+\end{equation}
+The same identity holds with $F_\lambda$ replaced by
+$F_{\lambda,S=0}$ or $F_\lambda^{\rm ens}$.  It also holds for the scalar
+constrained search with both spatial marginals $\rho_*/2$.
+The coefficient has the exact analytic bounds
+\[
+ 2g_b\kappa^{1/3}\frac{3^{4/3}}8
+ \ \le\ \mathfrak c_*
+ \ \le\
+ 2g_b\kappa^{1/3}\frac38\left(\frac{\pi^2}{3}\right)^{1/3}.
+\]
+Every nonempty prescribed physical spin sector satisfies the corresponding
+lower limit with coefficient $\mathfrak c_*$.  Equality in an additional
+spin sector is not inferred merely from a recovery having error
+$o(\sqrt\lambda)$.
+\end{theorem}
+
+In particular, for
+$\mathcal R_\lambda=F_\lambda[\rho_*]-\lambda C[\rho_*]
+ -\sqrt\lambda Z[\rho_*]$ one has
+\[
+ \lim_{\lambda\to\infty}\frac{\mathcal R_\lambda}{\lambda^{1/3}}
+ =\mathfrak c_*,
+ \qquad
+ \mathcal R_\lambda=\Theta(\lambda^{1/3}).
+\]
+Thus the exponent is sharp in the coefficient sense, not only in a
+one-sided estimate.  This theorem concerns the displayed fixed density.
+It supplies a counterexample to a universal bounded remainder on the
+finite-kinetic-energy density class, while being compatible with the
+square-root coefficient expansion.
+
+\paragraph{Proof organization.}
+The first part supplies all lower-bound inputs: the explicit Coulomb
+dual, the actual frequencies, an exact angular inequality, and a weighted
+normal-fibre lower estimate with quantified global localization.
+The interface cell then gives the sharp lower coefficient, including
+both coordinate interfaces.  For the upper bound, explicit quantile
+fillers realize a compact interface profile without changing either
+marginal.  A stationary reversible diffusion on each adaptive bulk cell
+realizes the remaining marginal exactly.  A sharp starting-point Fisher
+bound, a weighted primitive moment estimate, and quadratic freezing of
+the optimal variance make all bulk errors $o(\lambda^{1/3})$.
+An explicit angular coupling lifts this radial density to a pure singlet.
+
+\paragraph{Verification status.}
+ChatGPT was used to assist the mathematical derivations.
+This is a proof candidate with full analytic estimates and internal
+adversarial checks.  It has not been externally refereed or checked in a
+proof assistant.  Numerical cell values are labelled separately and are
+not premises of the theorem.  The coefficient identity follows from the
+analytic lower and upper bounds given here.
+
+\section{A radial support gap creates a rigorous localized interface cost}
+\label{sa:interface}
+
+This section fixes the explicit classical Coulomb problem and verifies
+the channel barriers. Later sections obtain the sharp interface coefficient
+and its matching physical recovery.
+
+\subsection{An explicit admissible density and its classical coupling}
+
+Define the radial probability density
+\[
+ g(r)=
+ \begin{cases}
+ \dfrac{15}{2}(r-1)^2(2-r)^2,&1\le r\le2,\\[2pt]
+ \dfrac{45}{64}(r-3)^2(5-r)^2,&3\le r\le5,\\[2pt]
+ 0,&\text{otherwise},
+ \end{cases}
+ \qquad
+ \mu(x)=\frac{g(|x|)}{4\pi|x|^2},\qquad \rho=2\mu.
+\]
+The two radial components have masses $1/4$ and $3/4$, respectively.
+Indeed their unweighted polynomial integrals are $1/30$ and $16/15$.
+Thus $\int\mu=1$ and $\int\rho=2$. The square root of $g$ is piecewise
+polynomial and vanishes continuously at each support endpoint. Since all
+radii are at least one, $\sqrt\rho\in H^1(\R^3)$.
+
+Let $G(r)=\int_0^r g(t)\dd t$ and let
+\[
+ f(r)=G^{-1}(1-G(r))
+\]
+on the radial support, with arbitrary choices at the finitely many ambiguous
+quantiles. Write
+\[
+ b=G^{-1}(3/4)\in(3,5),\qquad
+ f(b-)=3,\qquad f(b+)=2.
+\]
+The radial cost is $c_0(r,s)=(r+s)^{-1}$. Its mixed derivative is positive:
+\[
+ \partial_r\partial_s c_0(r,s)=\frac{2}{(r+s)^3}>0.
+\]
+Consequently the minimizing radial coupling is countermonotone. One can see
+this directly by the two-point swap inequality obtained by integrating the
+positive mixed derivative over a rectangle. The continuous radial law has
+no atoms, so its countermonotone coupling is the quantile graph $s=f(r)$.
+For the actual Coulomb cost,
+\[
+ \frac1{|x_1-x_2|}\ge\frac1{|x_1|+|x_2|}.
+\]
+Taking a uniform direction $\omega$ and placing the particles at
+$(r\omega,-f(r)\omega)$ attains equality and has both spatial marginals
+$\mu$. Thus this radial construction is an optimal plan for the actual
+three-dimensional Coulomb problem, not merely for an auxiliary cost.
+
+The dual potential can be constructed directly. Extend the nonincreasing
+function $f=G^{-1}(1-G)$ to $[1,5]$, so that $f=b$ on the gap $[2,3]$;
+its value at the single jump point $b$ is irrelevant. Put
+\[
+ r_m=G^{-1}(1/2),\qquad
+ u(r)=\frac1{4r_m}-\int_{r_m}^r\frac{\mathrm dt}{(t+f(t))^2}.
+\]
+On each regular contact branch, differentiation and $f(f(r))=r$ show
+that $V_0(r,f(r))$ is constant. On $[2,3]$ the same derivative vanishes
+because $f=b$. The two contact limits at $r=b$ agree because
+$V_0(r,b)$ is constant for $2\le r\le3$. Thus the contact value is
+constant on all branches, and its value at $r_m$ is zero. For fixed $s$,
+the derivative
+\[
+ \partial_rV_0(r,s)=-\frac1{(r+s)^2}
+                       +\frac1{(r+f(r))^2}
+\]
+changes from nonpositive to nonnegative as the nonincreasing function
+$f$ crosses $s$. Its minimum occurs at a contact point, including the
+limiting gap contacts. This proves directly that
+\[
+ V_0(r,s)=\frac1{r+s}-u(r)-u(s)\ge0,
+ \qquad V_0(r,f(r))=0.
+\]
+Here feasibility is asserted on $[1,5]^2$, and in particular on $S^2$,
+where $S=[1,2]\cup[3,5]$. This is the whole domain sampled by an
+admissible state with the prescribed density: each spatial coordinate
+lies in the two support annuli almost surely. No extension of this
+explicit formula to a globally feasible potential outside the support
+is required. Any comparison with a global Kantorovich potential uses a
+locally Lipschitz, semiconcave representative, as in the coefficient
+calculation below.
+The potential is Lipschitz and satisfies
+\[
+ u'(r)=-\frac1{(r+f(r))^2}
+\]
+almost everywhere, so all integrations of these derivatives below are
+legitimate. By continuity
+at support endpoints,
+\[
+ V_0(2,b)=V_0(3,b)=0.
+\]
+
+Put
+\[
+ \kappa=\frac1{(b+2)^2}-\frac1{(b+3)^2}>0.
+\]
+The one-sided derivatives of $u$ at $b$ differ by a downward jump of size
+$\kappa$. This singular part of the second derivative is not recorded by
+the almost-everywhere Alexandrov Hessian.
+
+\subsection{A wrong-channel potential barrier}
+
+Set $A=[1,2]$ and $B=[3,5]$. For $s<b$ near $b$ and $r\in A$, one has
+$f(r)\ge b>s$. Hence
+\[
+ \partial_r V_0(r,s)
+ =-\frac1{(r+s)^2}+\frac1{(r+f(r))^2}<0.
+\]
+The minimum over $A$ is attained at $r=2$. For $s>b$ and $r\in B$,
+$f(r)\le b<s$, and the derivative has the opposite sign, so the minimum
+over $B$ is attained at $r=3$.
+
+Choose $w_0>0$ small enough that $g\ge g_0>0$ on
+$[b-w_0,b+w_0]$ and
+\[
+ \frac1{(s+2)^2}-\frac1{(s+3)^2}\ge\frac\kappa2
+ \qquad (|s-b|\le w_0).
+\]
+For $s<b$, the partner $f(s)$ belongs to $B$ and is at least three. Therefore
+\[
+ \frac{\dd}{\dd s}V_0(2,s)
+ =-\frac1{(s+2)^2}+\frac1{(s+f(s))^2}
+ \le-\frac\kappa2.
+\]
+For $s>b$, $f(s)\in A$ and is at most two, giving
+\[
+ \frac{\dd}{\dd s}V_0(3,s)
+ =-\frac1{(s+3)^2}+\frac1{(s+f(s))^2}
+ \ge\frac\kappa2.
+\]
+Integration from $b$ proves the actual pointwise barriers
+\begin{align}
+ V_0(r,s)&\ge\frac\kappa2(b-s),
+ &&r\in A,\quad b-w_0\le s<b,\label{sa:barrier-left}\\
+ V_0(r,s)&\ge\frac\kappa2(s-b),
+ &&r\in B,\quad b<s\le b+w_0.\label{sa:barrier-right}
+\end{align}
+The full slack $V(x_1,x_2)=|x_1-x_2|^{-1}-u(|x_1|)-u(|x_2|)$ is at least
+$V_0(|x_1|,|x_2|)$, so these inequalities hold for arbitrary relative angles.
+
+
+\section{The actual classical and harmonic coefficients}
+\label{sa:gap-coefficients}
+
+The unique classical plan samples a radius with law $g(r)\,\mathrm dr$ and a
+uniform direction $n$, and places the electrons at $(rn,-f(r)n)$. Hence
+\begin{equation}
+ C[\rho_*]=\int\frac{g(r)}{r+f(r)}\,\mathrm dr.
+ \label{sa:gap-classical-coefficient}
+\end{equation}
+All radii lie between one and five, so this number is finite. The
+countermonotone map is differentiable away from finitely many critical
+radii, and differentiating $G(f(r))=1-G(r)$ gives
+\[
+ a(r):=-f'(r)=\frac{g(r)}{g(f(r))}>0.
+\]
+At a regular contact pair write $s=f(r)$. Differentiating
+$u'(r)=-(r+f(r))^{-2}$ gives
+$u''(r)=2(1+f'(r))/(r+f(r))^3$. The radial Hessian block of the full
+Coulomb dual slack is therefore
+\[
+ H_{\rm rad}=\frac2{(r+s)^3}
+ \begin{pmatrix}a(r)&1\\1&a(r)^{-1}\end{pmatrix}.
+\]
+In each of the two orthogonal transverse Cartesian directions the block is
+\[
+ H_{\rm ang}=\frac1{(r+s)^3}
+ \begin{pmatrix}s/r&1\\1&r/s\end{pmatrix}.
+\]
+Each block has rank one and is positive semidefinite. Thus the full Hessian
+has three zero eigenvalues, one positive radial eigenvalue, and two equal
+positive angular eigenvalues. Its half trace square root is
+\[
+ z(r)=\frac12
+ \left[\frac{2\bigl(a(r)+a(r)^{-1}\bigr)}{(r+f(r))^3}\right]^{1/2}
+ +\frac{\sqrt{r/f(r)+f(r)/r}}{(r+f(r))^{3/2}},
+\]
+and the coefficient used throughout is exactly
+\begin{equation}
+ Z[\rho_*]=\int z(r)g(r)\,\mathrm dr.
+ \label{sa:gap-harmonic-coefficient}
+\end{equation}
+The integral is not an alternative coefficient fitted to the lower bound.
+It is the usual harmonic normal-mode coefficient of the unique classical
+optimal plan. At points where a regular dual potential is differentiable,
+the unique contact partner fixes its gradient by the Coulomb contact
+condition. Its Hessian therefore agrees almost everywhere on the open
+support with the radial one used here; constants on disconnected support
+components do not affect it.
+
+The only unbounded frequencies occur at the critical radii. At $r=2$ and
+$r=3$, writing $d$ for the distance into the support, one has
+$a(r)\asymp d^2$ and $z(r)\asymp d^{-1}$. Since $g(r)\asymp d^2$,
+the product is integrable. At $r=b$, the inverse relation gives
+$a(r)\asymp|r-b|^{-2/3}$ and $z(r)\asymp|r-b|^{-1/3}$, which is also
+integrable. At the paired outer endpoints $1$ and $5$, both densities
+vanish quadratically, so the derivative ratio tends to a finite positive
+limit and the frequencies remain bounded. This proves finiteness of
+\eqref{sa:gap-harmonic-coefficient}.
+
+\section{Exact angular reduction and a weighted normal-fibre lower bound}
+\label{sa:weighted-fibre}
+
+This section supplies local operator inequalities for the support-gap
+density of Section~\ref{sa:interface}. The next section supplies the global cutoff and exterior argument. All constants
+below are independent of $\lambda$.
+
+\subsection{An exact angular lower bound}
+
+Fix radii $r,s\in[1,5]$, put $S=r+s$, and define
+\[
+ A=r^{-2}+s^{-2},\qquad B_0=\frac{rs}{S^3},\qquad
+ \Omega(r,s)=\sqrt{AB_0}
+ =\frac{\sqrt{r/s+s/r}}{S^{3/2}}.
+\]
+Let $z=n\cdot m$ and $v=1+z$. The angular operator on
+$\mathbb S^2\times\mathbb S^2$, after subtracting $\lambda/S$, is
+\[
+ H_{\rm ang}=-\frac1{2r^2}\Delta_n-\frac1{2s^2}\Delta_m
+ +\lambda\left(\frac1{|rn-sm|}-\frac1S\right).
+\]
+Convexity of the reciprocal square root gives the pointwise bound
+\[
+ \frac1{|rn-sm|}-\frac1S
+ =\frac1{\sqrt{S^2-2rsv}}-\frac1S\ge B_0v.
+\]
+Choose $\kappa=2\sqrt{\lambda B_0/A}$ and the positive smooth function
+$h(n,m)=\exp(-\kappa v/2)$. Since
+$\Delta_n h=\Delta_m h=(1-z^2)h''-2zh'$, direct differentiation gives
+\begin{align*}
+ \frac{H_{\rm ang}h}{h}
+ &\ge \frac{A\kappa}{2}-\frac{A\kappa v}{2}
+            +\frac{A\kappa^2v^2}{8}\\
+ &=\frac{A\kappa}{2}-\frac A2
+       +\frac{A\kappa^2}{8}(v-2/\kappa)^2\\
+ &\ge\sqrt\lambda\,\Omega(r,s)-\frac A2.
+\end{align*}
+The ground-state representation therefore proves the quadratic-form
+inequality
+\begin{equation}
+ H_{\rm ang}\ge\sqrt\lambda\,\Omega(r,s)-C
+ \label{sa:angular-lower}
+\end{equation}
+uniformly in the radii. It applies componentwise to spinors and to complex
+amplitudes. States of infinite Coulomb form energy satisfy the inequality
+trivially; otherwise the identity follows by form approximation.
+
+For a physical state with the support-gap density, conjugate the radial
+Jacobian by setting $U(r,s,n,m,\sigma)=rs\Psi(rn,sm,\sigma)$. The radial
+Dirichlet boundary traces vanish at the endpoints of the allowed annuli.
+Integration by parts consequently gives
+\[
+ T_{\rm rad}(\Psi)
+ =\frac12\int\bigl(|\partial_rU|^2+|\partial_sU|^2\bigr).
+\]
+Set $p(r,s)=\int\sum_\sigma|U|^2\dd n\dd m$. Then both radial marginals
+of $p$ are exactly $g$, and vector-valued Cauchy--Schwarz gives
+\[
+ T_{\rm rad}(\Psi)\ge\frac12\int|\nabla\sqrt p|^2.
+\]
+Thus the full energy above its classical value is bounded below by
+\begin{equation}
+ \mathcal Q_\lambda[p]-C,
+ \qquad
+ \mathcal Q_\lambda[p]
+ =\int\left[\frac12|\nabla\sqrt p|^2
+      +\lambda V_0p+\sqrt\lambda\,\Omega p\right]\dd r\dd s.
+ \label{sa:radial-reduction}
+\end{equation}
+No fraction of the radial kinetic energy has been spent in this angular
+reduction.
+
+\subsection{A one-dimensional factorization with a uniform constant}
+
+Let $J=(-a,a)$ be fixed. Consider a family of real functions $U,B$ such that
+\[
+ U(0)=U'(0)=0,\qquad U(z)\ge c z^2,\qquad
+ \|U\|_{C^5(J)}+\|B\|_{C^2(J)}\le C_0,
+ \qquad B(0)=\frac12\sqrt{U''(0)}.
+\]
+All bounds are uniform over the family. Then, for every $\Lambda\ge0$,
+\begin{equation}
+ -\frac12\frac{\dd^2}{\dd z^2}+\Lambda U(z)-\sqrt\Lambda B(z)
+ \ge-C_1
+ \label{sa:uniform-fibre}
+\end{equation}
+as a Dirichlet quadratic-form inequality on $J$, with $C_1$ uniform.
+
+To prove this directly, define
+\[
+ S'(z)=\operatorname{sgn}(z)\sqrt{2U(z)},\qquad S(0)=0.
+\]
+The identity
+$U(z)/z^2=\int_0^1(1-\theta)U''(\theta z)\dd\theta$
+shows that $S'$ is $C^3$ with uniform bounds and
+$S'(z)/z\ge\sqrt{2c}$. Also $S''(0)=\sqrt{U''(0)}$.
+Define
+\[
+ q(z)=\frac{B(z)-S''(z)/2}{S'(z)},\qquad
+ a_0(z)=\exp\left(\int_0^zq(t)\dd t\right).
+\]
+The apparent singularity at zero is removable. The numerator vanishes
+there, and its $C^2$ bound together with $S'(z)/z\ge\sqrt{2c}$ gives
+uniform $C^1$ bounds for $q$. Hence $a_0''/a_0=q'+q^2$ is uniformly
+bounded. For the positive function
+$h_\Lambda=a_0e^{-\sqrt\Lambda S}$, exact differentiation yields
+\[
+ \frac{[-\tfrac12\partial_z^2+\Lambda U-\sqrt\Lambda B]h_\Lambda}
+      {h_\Lambda}
+ =-\frac{a_0''}{2a_0}.
+\]
+The ground-state representation proves \eqref{sa:uniform-fibre}.
+This argument includes all cubic and quartic normal terms; no parity
+truncation or unquantified harmonic approximation is used.
+
+\subsection{Coefficient conventions on the radial contact graph}
+
+Write $a(r)=-f'(r)>0$ on the regular part of the radial support and set
+\begin{align*}
+ \omega_{\rm rad}(r)
+ &=\left[\frac2{(r+f(r))^3}
+                  \bigl(a(r)+a(r)^{-1}\bigr)\right]^{1/2},\\
+ z_{\rm rad}(r)&=\frac12\omega_{\rm rad}(r),\\
+ z(r)&=z_{\rm rad}(r)+\Omega(r,f(r)),\qquad
+ w(r)=\frac12z(r),\qquad W(r,s)=w(r)+w(s).
+\end{align*}
+The involution $f(f(r))=r$ gives $z(f(r))=z(r)$. Hence
+\[
+ W(r,f(r))=z(r),\qquad
+ W(r,f(r))-\Omega(r,f(r))=z_{\rm rad}(r).
+\]
+For every radial coupling $p$ with marginals $g$,
+\begin{equation}
+ \int W(r,s)p(r,s)\dd r\dd s
+ =2\int w(r)g(r)\dd r=Z.
+ \label{sa:separable-z}
+\end{equation}
+The singularities of $w$ are integrable against $g$, as quantified below.
+
+\subsection{Uniform scaling near a support-gap endpoint}
+
+Consider one of the contact endpoints $(r_0,b)$ with $r_0=2$ or $3$.
+Let $x>0$ denote the distance of the first radius into its allowed support
+component, so that $r=r_0+\epsilon x$ for a sign $\epsilon\in\{-1,1\}$.
+The quadratic endpoint zero of $g$, together with $g(b)>0$, implies
+\begin{equation}
+ f(r_0+\epsilon x)=b-\epsilon x^3c(x),
+ \qquad c\text{ real analytic},\qquad c(0)>0.
+ \label{sa:analytic-branch}
+\end{equation}
+Indeed the cumulative mass on the endpoint side is $x^3$ times a positive
+analytic function, while the inverse cumulative distribution near $b$ is
+analytic with nonzero derivative. This also proves
+$-f'(r)\asymp x^2$ and $z_{\rm rad}(r)\asymp x^{-1}$.
+
+The contact curve is analytic in this endpoint parameter, with bounded
+curvature, and admits ordinary Fermi coordinates $(t,n)$, where $t$ is
+arclength and $n$ is signed normal distance. Write $x=x(t)$.
+For fixed small $a>0$, consider $n=x^3\zeta$, $|\zeta|<a$.
+The first physical radius differs from $r_0+\epsilon x$ by $O(x^5\zeta)$;
+the second satisfies
+\[
+ s-b=\epsilon x^3[-c(x)+\zeta\,d(x)],
+ \qquad d(x)\text{ analytic},\qquad d(0)=1.
+\]
+Take $a<c(0)/4$ and then reduce the endpoint neighborhood if necessary.
+This fixes the sign of $s-b$ throughout the tube and ensures
+$|s-b|\asymp x^3$.
+
+The rescaled functions
+\begin{equation}
+ U_x(\zeta)=x^{-4}V_0(t,x^3\zeta),\qquad
+ B_x(\zeta)=x[W(t,x^3\zeta)-\Omega(t,x^3\zeta)]
+ \label{sa:rescaled-coefficients}
+\end{equation}
+extend smoothly to $x=0$, with uniform $C^5$ and $C^2$ bounds,
+respectively. Here is a verification of this potentially delicate fact.
+Near the endpoint, $u(r)$ is analytic because its derivative is
+$-(r+f(r))^{-2}$ and \eqref{sa:analytic-branch} is analytic.
+On either fixed side of $b$, put $q=|s-b|^{1/3}$. The inverse of
+\eqref{sa:analytic-branch} is $f(s)=r_0+\epsilon q\,d_1(q)$ with a positive
+analytic function $d_1$. It follows by integrating $u'(s)$ that $u(s)$ is
+analytic in $q$, with its first nonconstant terms of orders $q^3,q^4$.
+In the rescaled tube, $q=x[c(x)-\zeta d(x)]^{1/3}$, which is analytic in
+$(x,\zeta)$. Thus the unscaled slack is analytic in these two variables.
+Its coefficients of $x^0,x^1,x^2,x^3$ vanish: the contact value and gradient
+vanish; at the endpoint $f'=f''=0$, so the pure first-coordinate second
+and third derivatives of the slack vanish; and the one-sided
+second-coordinate first derivative vanishes by the contact relation.
+Consequently division by $x^4$ leaves an analytic family.
+
+For $B_x$, the radial frequency at an endpoint is $x^{-1}$ times a positive
+analytic function. At the paired radius near $b$, the same conclusion follows
+from $z_{\rm rad}(f(r))=z_{\rm rad}(r)$. Multiplication by $x$ removes these
+poles. All angular frequencies are smooth functions of the positive radii.
+This proves the stated uniform bounds on $B_x$.
+
+An exact integral representation gives an independent check of the
+division by $x^4$ and of the leading constants. Write
+$h(d)=d^3c(d)$, $c_0=c(0)$, and $S_0=r_0+b$.
+The compatible normal is
+$N=\epsilon(h'(x),1)/\sqrt{1+h'(x)^2}$.
+For a point in the rescaled tube put
+\[
+ r=r_0+\epsilon d,\qquad s=b-\epsilon h(e),\qquad
+ d=xD(x,\zeta),\qquad e=xE(x,\zeta).
+\]
+The functions $D,E$ are positive and analytic, with
+\[
+ D(0,\zeta)=1,\qquad
+ E(0,\zeta)=(1-\zeta/c_0)^{1/3}.
+\]
+For $E$, apply the analytic inverse function theorem to
+$y\mapsto y\,c(y)^{1/3}$. Direct integration of the dual derivative gives
+\[
+ V_0(r_0+\epsilon d,b-\epsilon h(e))
+ =\int_e^d[h(\tau)-h(e)]K(\tau,e)\,\dd\tau,
+\]
+where
+\[
+ K(\tau,e)=
+ \frac{2(S_0+\epsilon\tau)-\epsilon(h(e)+h(\tau))}
+ {(S_0+\epsilon\tau-\epsilon h(e))^2
+  (S_0+\epsilon\tau-\epsilon h(\tau))^2}.
+\]
+This positive analytic kernel satisfies $K(0,0)=2/S_0^3$.
+Substitution $\tau=xq$ therefore gives the exact formula
+\[
+ U_x(\zeta)=
+ \int_{E(x,\zeta)}^{D(x,\zeta)}
+ \bigl[q^3c(xq)-E(x,\zeta)^3c(xE(x,\zeta))\bigr]
+ K(xq,xE(x,\zeta))\,\dd q.
+\]
+In particular, with
+$t=(1-\zeta/c_0)^{1/3}$ and
+$\beta_0=\tfrac12\sqrt{2/(3c_0S_0^3)}$,
+\[
+ U_0(\zeta)=\frac{c_0}{2S_0^3}
+                 (t-1)^2(3t^2+2t+1),\qquad
+ B_0(\zeta)=\frac{\beta_0}{2}(1+t^{-1}),
+\]
+and
+\[
+ U_0''(0)=\frac{2}{3c_0S_0^3},\qquad
+ B_0(0)=\frac12\sqrt{U_0''(0)}.
+\]
+Here $c_0=\alpha/(3g(b))$, where the coefficient of the quadratic
+endpoint zero is $\alpha=15/2$ at $r_0=2$ and $\alpha=45/16$ at $r_0=3$.
+These identities verify the endpoint normalization without an asymptotic
+Taylor cancellation argument.
+
+Moreover, contact gives $U_x(0)=U_x'(0)=0$, and
+\[
+ U_x''(0)=x^2\omega_{\rm rad}(r)^2\asymp1,
+ \qquad
+ B_x(0)=xz_{\rm rad}(r)=\frac12\sqrt{U_x''(0)}.
+\]
+Uniform third-derivative bounds allow $a$ to be chosen so that
+$U_x(\zeta)\ge c\zeta^2$ throughout the tube, uniformly in $x$.
+The hypotheses of \eqref{sa:uniform-fibre} are therefore verified, not
+assumed, for this explicit density.
+
+\subsection{The weighted local lower bound}
+
+For a test amplitude supported in one such tube, the radial Euclidean
+metric in Fermi coordinates is
+$\dd n^2+J(t,n)^2\dd t^2$, with $J=1-k(t)n$ and bounded curvature $k$.
+Drop only the nonnegative tangential kinetic term and conjugate the normal
+measure by $\Phi=\sqrt J\,\psi$. The exact normal identity is
+\[
+ \frac12\int J|\partial_n\psi|^2\dd n
+ =\int\left[\frac12|\partial_n\Phi|^2
+             -\frac{k(t)^2}{8J^2}|\Phi|^2\right]\dd n.
+\]
+There is no loss in the coefficient of the normal kinetic energy.
+The geometric potential on the right is bounded uniformly.
+The fibre cutoffs give zero normal boundary traces. If a physical
+support boundary intersects a fibre, the amplitude is extended by zero;
+the already established radial zero traces make this an $H^1$ extension,
+so no internal boundary term is introduced.
+
+Rescale $n=x^3\zeta$ in each fibre. The operator
+\[
+ -\tfrac12\partial_n^2+\lambda V_0
+      -\sqrt\lambda\,[W-\Omega]
+\]
+becomes $x^{-6}$ times
+\[
+ -\tfrac12\partial_\zeta^2
+ +\Lambda U_x-\sqrt\Lambda B_x,
+ \qquad \Lambda=\lambda x^{10}.
+\]
+Applying \eqref{sa:uniform-fibre} and absorbing the bounded geometric
+potential gives the local quadratic-form estimate
+\begin{equation}
+ \int\left[\frac12|\nabla\psi|^2
+       +(\lambda V_0+\sqrt\lambda\Omega-\sqrt\lambda W)|\psi|^2\right]
+ \ge-C\int x(t)^{-6}|\psi|^2.
+ \label{sa:weighted-local}
+\end{equation}
+On this tube, $x^{-6}\asymp|s-b|^{-2}$; the exchanged endpoint patches
+have the analogous estimate with $r$ and $s$ interchanged.
+If the physical amplitude is multiplied by cutoffs bounded by one and
+the remaining radial marginal distance from $b$ is at least $\delta$,
+exact marginals therefore give
+\[
+ \int x^{-6}|\psi|^2
+ \le C\int_{|s-b|\ge\delta}\frac{g(s)}{|s-b|^2}\dd s
+ \le C\delta^{-1}.
+\]
+On contact patches bounded away from the four critical endpoints, the
+same argument uses a fixed normal scale and gives a bounded error.
+At the outer support endpoints one may extend the smooth contact branch
+slightly: both corresponding endpoint densities have quadratic zeros,
+so their quantile relation has an analytic extension with finite nonzero
+slope. The physical amplitude has zero trace there.
+
+The estimate \eqref{sa:weighted-local} is the weighted bulk ingredient.
+To obtain a global remainder bound, one must still account for the
+one-body critical cutoffs, the adaptive tube IMS errors, the exterior
+potential barrier, and the interface energy without using the same
+kinetic term twice.
+
+\section{Globalization of the support-gap lower bound}
+\label{sa:gap-globalization}
+
+This section combines the exact inequalities of
+Sections~\ref{sa:interface} and \ref{sa:weighted-fibre}.  It uses no
+asymptotic lower bound with an unspecified error.  The density, its radial
+law $g$, the support $S=[1,2]\cup[3,5]$, the quantile involution $f$, and
+the number $b$ are those of Section~\ref{sa:interface}.  All constants
+below depend only on this fixed density and on fixed cutoff functions.
+
+\subsection{The complete contact set and a quantitative exterior gap}
+
+The zero set of $V_0$ in $S^2$ is precisely
+\begin{equation}
+ \Gamma=\{(r,s)\in S^2:G(r)+G(s)=1\}.
+ \label{sa:complete-contact-set}
+\end{equation}
+Here the definition includes both $(2,b)$ and $(3,b)$ and their exchanged
+points.  To verify that there are no additional zeros, suppose first that
+$G(r)+G(s)>1$.  Choose a quantile $q$ strictly between $1-G(s)$ and $G(r)$,
+avoiding the finitely many ambiguous endpoint quantiles.  The contact
+point $(x,f(x))$ with $G(x)=q$ then satisfies $x<r$ and $f(x)<s$.
+Strict positivity of $\partial_{rs}c_0$ gives
+\[
+ c_0(r,s)+c_0(x,f(x))
+ >c_0(r,f(x))+c_0(x,s).
+\]
+Dual feasibility and contact at $(x,f(x))$ make this impossible if
+$V_0(r,s)=0$.  For $G(r)+G(s)<1$, choose $q$ between $G(r)$ and
+$1-G(s)$; both strict inequalities are reversed and the same argument
+applies.  Conversely, all points in the right side of
+\eqref{sa:complete-contact-set} are graph contact points or limits of
+such points, so continuity gives equality there.
+
+A quantitative version will be useful.  Since all radii lie in $[1,5]$,
+there is $c_*>0$ such that $\partial_{rs}c_0\ge c_*$.  If a contact
+point $(x,f(x))$ is ordered with $(r,s)$, meaning that $r-x$ and
+$s-f(x)$ have the same sign, cancellation of the dual potentials yields
+\begin{align}
+ V_0(r,s)
+ &\ge c_0(r,s)+c_0(x,f(x))
+        -c_0(r,f(x))-c_0(x,s)\notag\\
+ &\ge c_*|r-x|\,|s-f(x)|.
+ \label{sa:ordered-contact-gap}
+\end{align}
+
+Consider a critical endpoint $(r_0,b)$, where $r_0=2$ or $3$.
+Write its contact branch as
+\[
+ r=r_0+\sigma d,\qquad s=b-\sigma h(d),\qquad
+ \sigma\in\{-1,1\},\qquad
+ c d^2\le h'(d)\le C d^2,
+\]
+for $0<d<d_*$; thus $h(d)\asymp d^3$.  A point on the correct side
+of $b$ can be written uniquely as
+$(r,s)=(r_0+\sigma d,b-\sigma h(e))$ for $d,e>0$ small.
+Apply \eqref{sa:ordered-contact-gap} using the contact point with
+endpoint parameter $(d+e)/2$.  Integration of the displayed bounds on
+$h'$ gives
+\begin{equation}
+ V_0(r,s)\ge c(d-e)^2(d^2+e^2).
+ \label{sa:critical-exterior-gap}
+\end{equation}
+Indeed the two factors in \eqref{sa:ordered-contact-gap} are
+$|d-e|/2$ and
+$|h((d+e)/2)-h(e)|$, and their product has the stated lower bound.
+Also
+\begin{equation}
+ |s-f(r)|=|h(e)-h(d)|
+ \asymp |e-d|(d^2+e^2).
+ \label{sa:critical-vertical-defect}
+\end{equation}
+
+Choose a fixed sufficiently small $a>0$ and use Fermi tubes of normal
+radius $a d^3$ near these four critical endpoints.  The curves extend
+smoothly to their endpoints and have bounded curvature.  The first
+component of their unit normal is $O(d^2)$, so a point with vertical
+defect at most $c_1d^3$, for a sufficiently small fixed $c_1>0$, lies in
+the inner Fermi tube $|n|<a D^3/3$, where $D$ is its footpoint parameter
+and is comparable to the physical endpoint distance $d$.
+For an explicit uniform verification, the inverse function theorem for
+$\gamma(D)+nN(D)$ first gives
+$|D-d|+|n|\le C|s-f(r)|$; its Jacobian stays bounded and invertible.
+If the vertical defect is $O(d^3)$, this already gives $D\asymp d$.
+The first-coordinate identity then sharpens the estimate to
+$|D-d|\le C D^2|n|=O(d^5)$.  Choosing $c_1$ sufficiently small gives
+$|n|<aD^3/3$, uniformly as $d\downarrow0$.
+
+Consequently, outside that inner tube, either $d/e$ is outside a fixed
+compact subset of $(0,\infty)$, or
+\eqref{sa:critical-vertical-defect} implies $|d-e|\ge c_2d$.
+Equation~\eqref{sa:critical-exterior-gap} therefore gives
+\begin{equation}
+ V_0(r,s)\ge c(d^4+e^4)
+ \quad\hbox{outside the inner tube on the correct side.}
+ \label{sa:quartic-exterior}
+\end{equation}
+On the wrong side, the already proved channel barrier gives
+$V_0(r,s)\ge c|s-b|$.  The same reasoning applies after exchanging
+$r$ and $s$.  Away from fixed small neighborhoods of the four critical
+points, compactness, \eqref{sa:complete-contact-set}, and fixed regular
+tubes give a strictly positive exterior gap.
+
+It follows that, for all sufficiently small $\delta>0$, at points outside
+the inner tubes and satisfying
+\begin{equation}
+ |r-b|,|s-b|\ge\delta,\qquad
+ \operatorname{dist}(r,\{2,3\}),
+ \operatorname{dist}(s,\{2,3\})\ge\delta^{1/3},
+ \label{sa:bulk-coordinate-separation}
+\end{equation}
+one has the uniform estimate
+\begin{equation}
+ V_0(r,s)\ge c\delta^{4/3}.
+ \label{sa:global-exterior-gap}
+\end{equation}
+In the critical correct-side case, both $d$ and $e$ are bounded below by
+a fixed multiple of $\delta^{1/3}$; in the wrong-side case the stronger
+lower bound $c\delta$ applies.  Thus no endpoint transition is omitted
+from \eqref{sa:global-exterior-gap}.
+
+\subsection{Exact-marginal bounds for the singular coefficient}
+
+Use the coefficient conventions $z,w,W$ of
+Section~\ref{sa:weighted-fibre}.  Near $b$,
+$w(r)\le C|r-b|^{-1/3}$ and $g$ is bounded.  Near either of $2,3$,
+$w(r)\le C\operatorname{dist}(r,\{2,3\})^{-1}$ while
+$g(r)\le C\operatorname{dist}(r,\{2,3\})^2$ on the allowed side.
+Elsewhere $w$ is bounded, including at the outer endpoints $1,5$.
+In particular
+\begin{equation}
+ \int_{\{w>M\}}w(r)g(r)\,\dd r\le C M^{-2}
+ \qquad(M\ge M_0).
+ \label{sa:w-tail}
+\end{equation}
+This also proves finiteness of $Z=2\int wg$.
+
+Let $p$ be any probability density on $S^2$ with both marginals $g$.
+For an arbitrary measurable event $E\subset S^2$ with
+$\int_Ep\le C_0\delta$, truncation at $M=\delta^{-1/3}$ gives
+\begin{equation}
+ \int_E[ w(r)+w(s)]p(r,s)\,\dd r\dd s
+ \le 2M\int_Ep+2\int_{\{w>M\}}wg
+ \le C\delta^{2/3}.
+ \label{sa:arbitrary-event-z-loss}
+\end{equation}
+This argument controls mixed-coordinate losses as well as losses in the
+same coordinate.  No conditional-density estimate is being assumed.
+
+\subsection{One-body cutoffs and their exact IMS cost}
+
+Choose $\eta_\delta=\sin\theta_\delta$ with
+$0\le\theta_\delta\le\pi/2$ smooth, equal to zero when
+$|r-b|\le2\delta$ or
+$\operatorname{dist}(r,\{2,3\})\le2\delta^{1/3}$, and equal to one
+as a value of $\eta_\delta$ outside the corresponding neighborhoods of
+widths $3\delta$ and $3\delta^{1/3}$.  The derivative of
+$\theta_\delta$ is at most $C\delta^{-1}$ on the first transition and
+$C\delta^{-1/3}$ on the endpoint transitions.  Set
+\[
+ \chi(r,s)=\eta_\delta(r)\eta_\delta(s),\qquad
+ \xi(r,s)=\sqrt{1-\chi(r,s)^2}.
+\]
+These are admissible Lipschitz IMS multipliers, with
+$\chi^2+\xi^2=1$ and
+\[
+ |\nabla\chi|^2+|\nabla\xi|^2
+ \le |\theta_\delta'(r)|^2+|\theta_\delta'(s)|^2.
+\]
+The Lipschitz property at $\chi=1$ is also immediate from the representation
+\[
+ \xi(r,s)=\left\|
+   \bigl(\cos\theta_\delta(r),
+          \sin\theta_\delta(r)\cos\theta_\delta(s)\bigr)
+   \right\|_{\mathbb R^2}.
+\]
+For example, the $r$-derivative contribution is
+$|\partial_r\chi|^2/(1-\chi^2)$, and
+\[
+ \cos^2\theta_\delta(r)\eta_\delta(s)^2
+ \le1-\eta_\delta(r)^2\eta_\delta(s)^2.
+\]
+The bound extends across the sets where the denominator vanishes.
+The exact marginals and quadratic endpoint zeros therefore imply
+\begin{equation}
+ \int(|\nabla\chi|^2+|\nabla\xi|^2)p
+ \le C(\delta^{-1}+\delta^{1/3})\le C\delta^{-1}.
+ \label{sa:outer-ims-cost}
+\end{equation}
+The event $\{\chi\ne1\}$ has $p$-mass $O(\delta)$, since each
+endpoint neighborhood has radial mass $O((\delta^{1/3})^3)$.
+Equation~\eqref{sa:arbitrary-event-z-loss} gives
+\begin{equation}
+ \int W\chi^2p\ge Z-C\delta^{2/3}.
+ \label{sa:bulk-z-mass}
+\end{equation}
+Moreover, $W\le C\delta^{-1/3}$ wherever $\chi\ne0$.
+
+\subsection{The weighted bulk inequality}
+
+For any radial amplitude $v$ define
+\[
+ \mathcal E_\lambda[v]
+ =\int_{S^2}\left[\frac12|\nabla v|^2
+       +(\lambda V_0+\sqrt\lambda\,\Omega)|v|^2\right].
+\]
+For the present paragraph assume $|v|^2=p$ has the prescribed marginals,
+and put $u=\chi v$.  We claim that
+\begin{equation}
+ \mathcal E_\lambda[u]
+ \ge\sqrt\lambda\int W|u|^2-C\delta^{-1},
+ \qquad
+ \sqrt\lambda\,\delta^{5/3}\ge C_1.
+ \label{sa:bulk-lower-global}
+\end{equation}
+
+Here are all the localization estimates needed for this claim.  Along
+the contact curves choose a smooth normal radius equal to $a d^3$ near
+each critical endpoint and fixed and positive on the remaining portions.
+The three disjoint contact arcs admit such tubular coordinates.  At the
+outer endpoints they are extended slightly as in
+Section~\ref{sa:weighted-fibre}; the physical amplitude is extended by
+zero and has zero trace.  A sine/cosine partition in the ratio of normal
+distance to this radius, followed by a fixed finite partition along the
+base curves, produces multipliers $\zeta_0,\zeta_1,\ldots,\zeta_m$
+with $\sum\zeta_j^2=1$.  Each $j\ge1$ is supported in a normal tube;
+$\zeta_0$ is supported outside the inner tubes used above.  The finite
+base partition has bounded derivatives.  In an endpoint patch,
+\[
+ |\nabla(n/d^3)|\le C d^{-3}
+ \quad\hbox{when } |n|\le a d^3,
+\]
+because $|\nabla n|=1$, $|\nabla d|\le C$, and the second term from
+differentiating $d^{-3}$ is at most $C d^{-1}$.
+Thus the squared partition derivatives are bounded by $C d^{-6}$
+there and by a constant on regular patches.
+
+Within an endpoint tube, write $\widehat d=|r-r_0|$ for the physical
+first-coordinate endpoint distance.  It is comparable to the footpoint
+parameter $d$, so $d^{-6}\le C\widehat d^{-6}$.  On the support of
+$u$, one has $\widehat d\ge2\delta^{1/3}$.
+Since $|u|^2\le p$ and
+$g(r_0+\sigma\widehat d)\le C\widehat d^2$, both the tube IMS costs
+and the weighted errors in \eqref{sa:weighted-local} are bounded by
+\begin{equation}
+ C\int_{c\delta^{1/3}}^{d_*}\widehat d^{-6}\widehat d^2
+       \,\dd\widehat d+C
+ \le C\delta^{-1}.
+ \label{sa:weighted-tube-error}
+\end{equation}
+The exchanged patches use the other marginal.  This is an integrated
+bound with fixed marginals, rather than a supremum bound on the
+singular coefficient.  Cutoffs can be extended smoothly through the
+regions excluded by $\chi$; their values and derivatives there have no
+effect on these estimates.
+
+Apply \eqref{sa:weighted-local} on each contact patch and the regular
+version of the same exact fibre factorization on the remaining patches.
+For the exterior patch, \eqref{sa:global-exterior-gap}, the bound on $W$,
+and $\Omega\ge0$ give
+\[
+ \lambda V_0+\sqrt\lambda\Omega-\sqrt\lambda W
+ \ge c\lambda\delta^{4/3}-C\sqrt\lambda\delta^{-1/3}\ge0
+\]
+under the condition in \eqref{sa:bulk-lower-global}.  Its kinetic energy
+is also nonnegative.  Summing these patch inequalities and subtracting
+their IMS cost proves \eqref{sa:bulk-lower-global}.
+
+
+\section{The interface cell and a sharper lower coefficient}
+\label{sharp:cell}
+
+This section strengthens the lower coefficient for the explicit support-gap
+density. It also identifies an exact one-dimensional interface problem.
+The cell problem and its lower-bound consequence are proved here.
+Sections~\ref{sharp:fillers}--\ref{sharp:physical-upper} supply
+the matching exact-density upper construction.
+
+Write
+\[
+ b=G^{-1}(3/4),\qquad g_b=g(b),\qquad
+ \kappa=(b+2)^{-2}-(b+3)^{-2}>0,
+\]
+and use the physical kinetic convention $-\tfrac12\Delta$.
+
+\subsection{The exact cell problem}
+
+For $R>0$ let
+\[
+ e_R=\inf_{\theta\in H^1(-R,R),\ 0\le\theta\le\pi/2}
+ \int_{-R}^R
+ \left\{
+ \frac12|\theta'|^2+
+ (-t)_+\sin^2\theta+t_+\cos^2\theta
+ \right\}\,dt.
+\]
+There are no prescribed boundary traces in this definition.
+On the whole line define
+\[
+ e_*=\inf_{\theta\in\mathcal A}
+ \int_{\mathbb R}
+ \left\{
+ \frac12|\theta'|^2+
+ (-t)_+\sin^2\theta+t_+\cos^2\theta
+ \right\}\,dt,
+\]
+where $\mathcal A$ consists of locally $H^1$ functions with values in
+$[0,\pi/2]$, finite displayed action, and limits
+\[
+ \lim_{t\to-\infty}\theta(t)=0,\qquad
+ \lim_{t\to+\infty}\theta(t)=\pi/2.
+\]
+
+\begin{lemma}[Cell existence, uniqueness, and exhaustion]
+\label{sharp:cell-properties}
+Let $e_R^{\rm D}$ denote the same finite-interval infimum as $e_R$,
+with the additional endpoint conditions $\theta(-R)=0$ and
+$\theta(R)=\pi/2$. The whole-line infimum is attained by a unique
+function $\theta_*$.
+Moreover
+\[
+ e_R\uparrow e_*\quad\hbox{and}\quad e_R^{\rm D}\downarrow e_*,
+ \qquad
+ \frac{3^{4/3}}8\le e_*
+ \le \frac38\left(\frac{\pi^2}{3}\right)^{1/3}<\infty.
+\]
+The minimizer is smooth and satisfies
+\[
+ 0<\theta_*(t)<\pi/2,\qquad \theta_*'(t)>0,\qquad
+ \theta_*''(t)=-t\sin(2\theta_*(t)),
+\]
+\[
+ \theta_*(-t)=\pi/2-\theta_*(t),\qquad \theta_*(0)=\pi/4.
+\]
+If $K$ and $P$ denote its kinetic and potential contributions, then
+$K=2P$ and $e_*=3P$.
+\end{lemma}
+
+\begin{proof}
+The trial
+$\theta_L(t)=\arctan(e^{t/L})$ has action
+\[
+ \frac1{4L}+\frac{\pi^2L^2}{24}.
+\]
+Indeed $\theta_L'=(2L\cosh(t/L))^{-1}$, and the potential integral
+is $2\int_0^\infty t/(1+e^{2t/L})\,dt$.
+Minimization in $L$ gives $L^3=3/\pi^2$ and the stated upper bound.
+
+For a preliminary positive lower bound put $a=\sin^2\theta$. The kinetic integrand is
+$a'^2/[8a(1-a)]$, with its lower-semicontinuous interpretation at zero
+and one, and it is at least $a'^2/2$. Define
+\[
+ P_1=\int_{-1}^0(-t)a(t)\,dt+
+             \int_0^1t(1-a(t))\,dt.
+\]
+If $P_1\ge1/16$, the action is at least $1/16$.
+Otherwise the averages of $a$ on $[-1,-1/2]$ and of $1-a$ on
+$[1/2,1]$ are below $1/4$. Two points in these intervals therefore
+have values of $a$ differing by at least $1/2$, so
+$\int_{-1}^1|a'|^2\ge1/8$ and the kinetic contribution is at least
+$1/16$. This proof also applies to $e_R$ for $R\ge1$.
+
+Bounded-action sequences are bounded in $H^1$ on each compact interval.
+A diagonal weak $H^1$ and strong local uniform limit, followed by lower
+semicontinuity, gives a locally $H^1$ limit of finite action.
+The boundary limits follow from finite action itself. For example, on
+the positive half-line let $\phi=\pi/2-\theta$. Its gradient has a
+finite global $L^2$ norm and $\int_0^\infty t\sin^2\phi\,dt<\infty$.
+The gradient bound gives a uniform one-half-Hoelder modulus. If
+$\phi(t_j)\ge\epsilon>0$ along $t_j\to\infty$, a fixed-width interval
+around each $t_j$ has $\phi\ge\epsilon/2$, contradicting the weighted
+potential bound. Thus $\phi(t)\to0$. The negative half-line is the
+same. This proves existence.
+
+Restriction of a trial on a larger interval shows that $e_R$ is
+nondecreasing, and whole-line restriction gives $e_R\le e_*$. For
+near-minimizers on intervals with radii tending to infinity the same
+compactness argument produces a whole-line admissible limit of action
+at most $\lim_R e_R$. Hence $\lim_R e_R=e_*$.
+
+For uniqueness it is useful to work with $a=\sin^2\theta$. The action is
+\[
+ \int_{\mathbb R}\left\{
+ \frac18\left(\frac{a'^2}{a}+\frac{a'^2}{1-a}\right)
+ +(-t)_+a+t_+(1-a)
+ \right\}\,dt.
+\]
+The two perspective quadratic terms are jointly convex in $(a,a')$.
+Their closed extensions at $a=0,1$ are understood. The change between
+$a$ and $\theta$ is legitimate for finite action: regularize $a$ to
+$(a+\epsilon)/(1+2\epsilon)$, use the uniform gradient estimate for
+$\arcsin\sqrt a$, and pass to the limit. The inverse change is a
+Lipschitz composition.
+
+For two minimizers $a_1,a_2$, convexity makes their average a minimizer,
+so equality holds almost everywhere in both perspective inequalities.
+If $a_1\ne a_2$, equality forces both derivatives to vanish; if their
+values agree, equality forces their derivatives to agree. The same
+conclusion holds at the endpoint values by the closed perspective
+convention. Hence $a_1'=a_2'$ almost everywhere. Their difference is a
+constant, and the boundary limits set that constant to zero. This
+proves uniqueness, including uniqueness of the corresponding
+$[0,\pi/2]$-valued function $\theta$.
+
+Folding a real angle into $[0,\pi/2]$ preserves the two squared
+trigonometric terms and does not increase its Dirichlet energy.
+Consequently the constrained minimizer is stationary under arbitrary
+compactly supported real-angle variations. Its Euler equation is
+$\theta''=-t\sin(2\theta)$, which implies smoothness. If it touched
+zero or $\pi/2$ at a finite point, it would have zero derivative there;
+uniqueness for the ordinary differential equation would then make it
+constant, contrary to its limits. Thus both inequalities are strict.
+For $t<0$ its second derivative is positive, and for $t>0$ it is
+negative. Its two finite endpoint limits then force $\theta'>0$
+everywhere.
+
+The reflection $\theta(t)\mapsto\pi/2-\theta(-t)$ preserves the action
+and admissible class. Uniqueness gives the stated reflection symmetry.
+Finally the admissible scaling $\theta(t)\mapsto\theta(t/L)$ changes
+the kinetic and potential parts to $K/L$ and $L^2P$. Differentiation
+at $L=1$ gives $K=2P$.
+
+The sharper stated lower bound follows by completing a square. For
+every $k>0$ and $0<a<1$,
+\[
+ \frac{a'^2}{8a(1-a)}\ge k a'-2k^2a(1-a).
+\]
+Apply this to the smooth monotone minimizer, for which
+$\int_{\mathbb R}a_*'=1$. Pointwise minimization in $a\in[0,1]$ gives
+\[
+ \min_{0\le a\le1}\{t_+-ta-2k^2a(1-a)\}
+ =-\frac{(2k^2-|t|)_+^2}{8k^2}.
+\]
+Integration therefore yields
+\[
+ e_*\ge k-\frac23k^4.
+\]
+The choice $k=(3/8)^{1/3}$ gives $e_*\ge3^{4/3}/8$.
+\end{proof}
+
+The half-line formulation is particularly convenient. With
+$\phi(t)=\pi/2-\theta_*(t)$ for $t\ge0$,
+\[
+ \phi''=t\sin(2\phi),\qquad
+ \phi(0)=\pi/4,\qquad \phi(\infty)=0,\qquad \phi'<0.
+\]
+It has a rapidly decaying tail. Since
+$\sin(2\phi)\ge(4/\pi)\phi$ on $[0,\pi/4]$, comparison with
+$C\exp(-c t^{3/2})$ gives
+\[
+ \phi(t)\le C_c e^{-c t^{3/2}}
+ \quad\text{for every }0<c<\frac4{3\sqrt\pi}.
+\]
+For a direct verification, this exponential is a supersolution of
+$-\partial_t^2+(4/\pi)t$ for all sufficiently large $t$, while $\phi$
+is a subsolution. Choose the prefactor at the beginning of that
+half-line and apply the maximum principle; both functions tend to zero.
+The equation then bounds $\phi'$ by a polynomial times the same type
+of exponential. In particular all moments of
+$a_*(t)-\mathbf1_{\{t>0\}}$, with $a_*=\sin^2\theta_*$, exist, and
+reflection gives the exact mass balance
+\[
+ \int_{\mathbb R}
+ \bigl(a_*(t)-\mathbf1_{\{t>0\}}\bigr)\,dt=0.
+\]
+
+For completeness, the Dirichlet exhaustion asserted above follows by
+extending a finite-interval trial by the correct constant values at
+both ends. This shows $e_R^{\rm D}\ge e_*$ and makes
+$e_R^{\rm D}$ nonincreasing in $R$. Conversely, multiply the small
+half-line tail $\phi$ by a cutoff equal to one on $[0,R-1]$ and zero
+at $R$, and reflect the resulting profile across the origin. The
+cutoff derivative is uniformly bounded. The tail estimate and its
+derivative counterpart show that this admissible Dirichlet profile
+has action at most
+\[
+ e_*+C\int_{R-1}^{\infty}
+       \bigl(|\phi'|^2+(1+t)\phi^2\bigr)\,dt=e_*+o(1).
+\]
+Thus both the free-endpoint and Dirichlet finite-interval problems
+converge to the same exact whole-line cell constant.
+
+\subsection{Uniform sharp slopes at the physical interface}
+
+The wrong-channel minimum occurs at $r=2$ for $s<b$ and at $r=3$
+for $s>b$. The endpoint inverse-quantile expansion gives
+\[
+ f(b-x)=3+O(x^{1/3}),\qquad
+ f(b+x)=2+O(x^{1/3})\qquad(x\downarrow0).
+\]
+Differentiating the explicit slack at the fixed endpoint yields
+\[
+ \partial_sV_0(2,b-x)=-\kappa+O(x^{1/3}),\qquad
+ \partial_sV_0(3,b+x)= \kappa+O(x^{1/3}).
+\]
+Thus for all small $\delta>0$ one can set
+$\kappa_\delta=\kappa-C\delta^{1/3}>0$ so that
+\[
+ V_0(r,s)\ge \kappa_\delta(b-s)
+ \quad(r\in A,\ b-\delta\le s<b),
+\]
+\[
+ V_0(r,s)\ge \kappa_\delta(s-b)
+ \quad(r\in B,\ b<s\le b+\delta).
+\]
+Here $A=[1,2]$ and $B=[3,5]$.
+
+These barriers may be added for the two coordinate strips without
+counting the interaction twice. To see this define
+\[
+ \mathcal B_\delta(r,s)=
+ \mathbf1_{\{|s-b|\le\delta\}}
+ \bigl((b-s)_+\mathbf1_A(r)+(s-b)_+\mathbf1_B(r)\bigr).
+\]
+For sufficiently small $\delta$,
+\begin{equation}
+ V_0(r,s)\ge
+ \kappa_\delta\bigl(\mathcal B_\delta(r,s)
+                         +\mathcal B_\delta(s,r)\bigr).
+ \label{sharp:additive-barrier}
+\end{equation}
+Outside the overlap of the strips this is just one of the preceding
+barriers. In the overlap, both radii belong to $B$, and the right
+side is at most $2\kappa\delta$. The point $(b,b)$ does not lie on
+the contact set, since $G(b)+G(b)=3/2$. Continuity supplies a fixed
+positive lower bound for $V_0$ on a fixed small neighborhood of
+$(b,b)$, which dominates $2\kappa\delta$ for all sufficiently small
+$\delta$. This proves the global pointwise assertion.
+
+\subsection{A rigorous physical cell lower coefficient}
+
+\begin{theorem}[Sharper remainder liminf]
+\label{sharp:physical-cell-liminf}
+For the explicit two-shell density, and for the unrestricted physical-spin
+search or the ensemble search,
+\[
+ \boxed{
+ \liminf_{\lambda\to\infty}
+ \frac{F_\lambda[\rho_*]-\lambda C[\rho_*]
+                         -\sqrt\lambda Z[\rho_*]}
+      {\lambda^{1/3}}
+ \ge 2g_b\kappa^{1/3}e_*.
+ }
+\]
+The same lower bound holds in every nonempty prescribed spin sector.
+\end{theorem}
+
+\begin{proof}
+Use the exact angular reduction and let $v=\sqrt p$ be the reduced
+radial amplitude. Its two marginals are $g$. Its energy above the
+classical value is bounded below, up to a fixed constant, by
+\[
+ \mathcal E_\lambda[v]
+ =\int\left\{
+ \frac12|\nabla v|^2+\lambda V_0|v|^2
+                  +\sqrt\lambda\,\Omega|v|^2
+ \right\}.
+\]
+Use the one-body IMS partition from the weighted bulk proof, with
+$\chi^2+\xi^2=1$. It has $\chi=0$ and $\xi=1$ whenever either
+$|r-b|\le2\delta$ or $|s-b|\le2\delta$. The already established
+weighted bulk estimate and exact-marginal coefficient estimate give
+\[
+ \mathcal E_\lambda[\chi v]
+ \ge\sqrt\lambda\bigl(Z-C\delta^{2/3}\bigr)-C\delta^{-1},
+\]
+and the outer IMS cost is at most $C\delta^{-1}$, provided
+$\sqrt\lambda\delta^{5/3}$ is bounded below by a sufficiently large
+fixed constant.
+
+On the strip $|s-b|\le\delta$ define
+\[
+ \int_Ap(r,s)\,dr=g(s)a_2(s),\qquad
+ \int_Bp(r,s)\,dr=g(s)(1-a_2(s)).
+\]
+The exact channel Fisher inequality gives
+\[
+ \frac12\int|\partial_sv|^2\,dr
+ \ge \frac{g(s)}8\frac{|a_2'(s)|^2}{a_2(s)(1-a_2(s))}.
+\]
+There is the analogous profile $a_1(r)$ for the other strip and the
+other kinetic direction. These are different components of the
+kinetic energy even on the overlap. Since $\xi=1$ on both strips,
+and because of \eqref{sharp:additive-barrier}, their contributions
+give an additive lower bound for $\mathcal E_\lambda[\xi v]$.
+The angular term is nonnegative and may be discarded here.
+
+Put $g_\delta=\min_{|s-b|\le\delta}g(s)=g_b+O(\delta)>0$.
+For each of the two profiles, set
+$a_i(b+x)=\sin^2\theta_i(x)$ and rescale
+$t=(\lambda\kappa_\delta)^{1/3}x$.
+No boundary condition on $\theta_i$ is needed, because $e_R$ has free
+endpoint traces. One obtains
+\[
+ \mathcal E_\lambda[\xi v]
+ \ge
+ 2g_\delta(\lambda\kappa_\delta)^{1/3}
+ e_{R_\lambda},\qquad
+ R_\lambda=(\lambda\kappa_\delta)^{1/3}\delta.
+\]
+Combining the two IMS amplitudes yields
+\[
+ F_\lambda[\rho_*]-\lambda C[\rho_*]-\sqrt\lambda Z[\rho_*]
+ \ge
+ 2g_\delta(\lambda\kappa_\delta)^{1/3}e_{R_\lambda}
+ -C\bigl(\sqrt\lambda\delta^{2/3}+\delta^{-1}+1\bigr).
+\]
+Choose $\delta=\lambda^{-\gamma}$ for any fixed
+$1/4<\gamma<3/10$. The exterior condition holds for large $\lambda$,
+the last three errors are $o(\lambda^{1/3})$, and
+$R_\lambda\to\infty$. Also $g_\delta\to g_b$ and
+$\kappa_\delta\to\kappa$. Lemma~\ref{sharp:cell-properties} now gives
+the asserted lower limit.
+
+The proof uses only the exact two marginals and Hilbert-valued
+kinetic contraction. Hence it applies unchanged to physical spinors
+and to the direct-sum amplitude of an ensemble with the prescribed
+total density. It never assigns the target density separately to
+each ensemble component.
+\end{proof}
+
+\subsection{Exact scaling of the reduced model and the mechanism}
+
+For a constant marginal density $g_b$ and a linear wrong-channel
+barrier of slope $\kappa$, the channel functional itself has the
+exact scaling identity
+\[
+ \inf_a g_b\int_{\mathbb R}
+ \left\{
+ \frac{a'^2}{8a(1-a)}
+ +\lambda\kappa\bigl((-x)_+a+x_+(1-a)\bigr)
+ \right\}\,dx
+ =
+ g_b(\lambda\kappa)^{1/3}e_*.
+\]
+This is a change of variables, not a dimensional estimate. The full
+two-coordinate interface accounts for the factor two in the physical
+lower coefficient.
+
+The support gap makes the optimal partner jump between two separated
+radial components. The specified density remains positive at the
+switching radius $b$, so the probability of the two channels cannot
+switch discontinuously in an $H^1$ amplitude. A transition of width
+$w$ carries probability of order $g_bw$. Its kinetic cost has order
+$g_b/w$, whereas the linear wrong-channel slack has cost of order
+$\lambda\kappa g_bw^2$. Their common scale is obtained at
+$w=(\lambda\kappa)^{-1/3}$. This is distinct from a normalized
+single-particle linear well: the mass of the present boundary layer
+shrinks with its width.
+
+The local Hessian frequency alone does not account for this cost.
+The one-body dual derivative jumps by $\kappa$ at $b$; its second
+derivative therefore has a singular part supported at that radius.
+The almost-everywhere Hessian used in $Z$ excludes this null set.
+The cell energy measures the cost of passing through the resulting
+probability-channel interface.
+
+For this quadratic-endpoint density, a layer of width $w$ at $b$
+corresponds to endpoint distance $d\asymp w^{1/3}$. Its harmonic
+coefficient mass is $O(w^{2/3})$. At the interface scale the omitted
+harmonic energy is therefore
+\[
+ \sqrt\lambda\,w^{2/3}=O(\lambda^{5/18}),
+\]
+below $\lambda^{1/3}$. The local endpoint slack beyond the linear
+channel barrier has scale $d^4$; a layer of mass $O(w)$ would
+contribute
+\[
+ \lambda w d^4=O(\lambda^{2/9}).
+\]
+These scale comparisons explain why the cell has no leading radial
+harmonic term. The following two sections construct a joint density realizing the
+channel profile with exact marginals and a quantitatively controlled
+harmonic bulk. The scale comparisons alone would not supply that recovery.
+
+\subsection{Numerical value, explicitly separated from proof}
+
+An unvalidated numerical boundary-value solve of
+$\phi''=t\sin(2\phi)$ on $[0,L]$, with
+$\phi(0)=\pi/4$ and $\phi(L)=0$, gives
+\[
+ e_*\approx0.55450625525636,\qquad
+ \theta_*'(0)\approx0.69081845748863.
+\]
+Computations with $L=6,8,10,12$ agree at the shown leading digits
+and satisfy the virial ratio $K/P\approx2$.
+For the specified density this gives
+\[
+ b\approx4.181739967516031,\qquad
+ g_b\approx0.657444452851514,\qquad
+ \kappa\approx0.00678014134692006,
+\]
+\[
+ 2g_b\kappa^{1/3}e_*\approx0.13799873118290.
+\]
+These decimals have not been enclosed by interval arithmetic and are
+not used in any theorem. The rigorous coefficient in
+Theorem~\ref{sharp:physical-cell-liminf} is the variationally defined
+number $2g_b\kappa^{1/3}e_*$.
+
+\section{Exact-marginal fillers at the critical and outer endpoints}
+\label{sharp:fillers}
+
+This section gives explicit subprobability couplings.  Their sum with any
+exact-marginal bulk coupling has the original marginal exactly; no
+post-processing map or marginal repair is used.  Write
+\[
+ R=G^{-1},\qquad q_a=\frac14,\qquad q_b=\frac34,
+ \qquad b=R(q_b),\qquad g_b=g(b),
+\]
+and use the radial slack and interface slope
+\[
+ V_0(r,s)=\frac1{r+s}-u(r)-u(s),\qquad
+ \kappa=\frac1{(b+2)^2}-\frac1{(b+3)^2}>0.
+\]
+For a nonnegative, possibly unnormalized density $h$, let
+\[
+ I(h)=\int_{\{h>0\}}\frac{|\nabla h|^2}{h}
+      =4\int|\nabla\sqrt h|^2,
+\]
+with the lower-semicontinuous extension if necessary.  This convention
+is used for both one- and two-dimensional densities.
+
+\subsection{Masks and exact mass matching}
+
+For $t\ge0$ set
+\[
+ B(t)=
+ \begin{cases}
+ 1,&0\le t\le\frac12,\\
+ \cos^2\!\bigl(\pi(t-\frac12)\bigr),&\frac12<t<1,\\
+ 0,&t\ge1,
+ \end{cases}
+ \qquad \beta(t)=B(|t|).
+\]
+These functions are continuously differentiable and piecewise smooth;
+their square roots are Lipschitz on each piece and have matching zero
+traces where required.  In particular
+\[
+ \int_0^\infty B(t)\,dt=\frac34.
+\]
+For sufficiently small $\delta>0$ define
+\[
+ b_\delta(s)=g(s)\beta\!\left(\frac{G(s)-q_b}{\delta}\right),
+ \qquad
+ e_\delta(r)=g(r)\beta\!\left(\frac{G(r)-q_a}{\delta}\right).
+\]
+Let $e_A$ and $e_B$ be the restrictions of $e_\delta$ to $[1,2]$
+and $[3,5]$, respectively.  They are extended by zero to the remaining
+line.  Their supports lie near $2$ and $3$ and are disjoint from the
+support of $b_\delta$.  The change of variables $q=G(r)$ gives
+\[
+ \int e_A=\int e_B=m_\delta=\frac34\delta,
+ \qquad \int b_\delta=2m_\delta.
+\]
+Because $g(r)$ vanishes quadratically at $2$ and $3$, these supports
+satisfy
+\[
+ |r-2|\le C\delta^{1/3}\quad(r\in\operatorname{supp}e_A),
+ \qquad
+ |r-3|\le C\delta^{1/3}\quad(r\in\operatorname{supp}e_B),
+\]
+whereas
+\[
+ |s-b|\le C\delta\quad(s\in\operatorname{supp}b_\delta).
+\]
+
+Fix an increasing compact-transition profile $A:\mathbb R\to[0,1]$
+with
+\[
+ A(-t)=1-A(t),\qquad
+ A(t)=0\ (t\le-L),\qquad A(t)=1\ (t\ge L),
+\]
+for a fixed $L>0$, and assume
+\[
+ J(A)=\int_{\mathbb R}\frac{|A'(t)|^2}{A(t)(1-A(t))}\,dt<\infty.
+\]
+It is enough to take $A=\sin^2\Theta$ with $\Theta$ piecewise smooth,
+constant outside $[-L,L]$, and with the stated reflection symmetry.
+At the endpoint values the integrand is interpreted by its closed
+perspective extension.  Let $0<\eta$ satisfy $L\eta\le\delta/2$, and put
+\[
+ a_\eta(s)=A\!\left(\frac{G(s)-q_b}{\eta}\right),\qquad
+ q_A(s)=b_\delta(s)a_\eta(s),\qquad
+ q_B(s)=b_\delta(s)(1-a_\eta(s)).
+\]
+Reflection in the quantile variable, together with evenness of $\beta$,
+gives the exact identities
+\[
+ \int q_A=\int q_B=m_\delta.
+\]
+Thus no translation or mass-balancing correction to the interface
+profile is needed.
+
+Define
+\begin{equation}
+ p_{\rm crit}(r,s)=
+ \sum_{j\in\{A,B\}}
+ \frac{e_j(r)q_j(s)+q_j(r)e_j(s)}{m_\delta}.
+ \label{sharp:critical-coupling}
+\end{equation}
+This is a nonnegative symmetric density, its two marginals are both
+$e_A+e_B+b_\delta$, and its total mass is $4m_\delta=3\delta$.
+The four product rectangles in \eqref{sharp:critical-coupling} have
+disjoint interiors.
+
+\subsection{Fisher and slack bounds}
+
+The one-dimensional Fisher bounds are
+\begin{equation}
+ I(e_A)+I(e_B)\le C\delta^{1/3},\qquad
+ I(b_\delta)\le C\delta^{-1}.
+ \label{sharp:filler-fisher-masks}
+\end{equation}
+To verify the first, write $d=|r-r_0|$ at either endpoint.  There
+$g\asymp d^2$, $|g'|\le Cd$, and $|G(r)-q_a|\asymp d^3$.
+Differentiate
+\[
+ \sqrt{e_j(r)}=\sqrt{g(r)}\,
+ \sqrt{\beta}\!\left(\frac{G(r)-q_a}{\delta}\right)
+\]
+on the relevant component.  The derivative of $\sqrt g$ contributes
+$O(\delta^{1/3})$.  Since $G'=g$, the squared cutoff derivative
+contributes at most
+\[
+ C\delta^{-2}\int_0^{C\delta^{1/3}}d^6\,dd
+ \le C\delta^{1/3}.
+\]
+There is no endpoint jump: $\sqrt g$ vanishes at $r_0$, and the
+outer cutoff vanishes at its other end.  At $b$, the density $g$ is
+smooth and bounded above and below by positive constants, so the
+ordinary cutoff calculation on an interval of length $O(\delta)$
+gives the second bound.
+
+Direct expansion, or approximation by strictly positive densities,
+gives
+\begin{equation}
+ I(q_A)+I(q_B)=I(b_\delta)
+ +\int b_\delta(s)\frac{|a_\eta'(s)|^2}
+                         {a_\eta(s)(1-a_\eta(s))}\,ds.
+ \label{sharp:channel-fisher-identity}
+\end{equation}
+The last integral is bounded by $C\eta^{-1}J(A)$.  Moreover, for
+one-dimensional densities $e,q$ of the same mass $m$,
+\[
+ I(e\otimes q/m)=I(e)+I(q).
+\]
+Consequently, using disjointness of the four rectangles,
+\begin{equation}
+ I(p_{\rm crit})
+ =2\{I(e_A)+I(e_B)+I(q_A)+I(q_B)\}
+ \le C_A(\delta^{-1}+\eta^{-1}).
+ \label{sharp:critical-fisher}
+\end{equation}
+
+We record the local slack estimate including its linear coefficient.
+For $r$ close to $r_0\in\{2,3\}$ within the support of $g$, write
+$d=|r-r_0|$, $t=s-b$, and let
+\[
+ \chi_2(t)=\mathbf1_{\{t<0\}},\qquad
+ \chi_3(t)=\mathbf1_{\{t>0\}}.
+\]
+Then
+\begin{equation}
+ V_0(r,s)=\kappa |t|\chi_{r_0}(t)
+       +O\!\left(d^4+d|t|+|t|^{4/3}\right).
+ \label{sharp:local-slack-for-filler}
+\end{equation}
+All constants are uniform on fixed sufficiently small neighborhoods.
+Here is a direct verification.  Contact and the endpoint cubic
+relation give $V_0(r_0,b)=0$ and $|f(r)-b|\le Cd^3$.  Thus
+\[
+ \partial_r V_0(r,b)
+  =\frac1{(r+f(r))^2}-\frac1{(r+b)^2}=O(d^3),
+ \qquad V_0(r,b)=O(d^4).
+\]
+For $s$ on the correct side of $b$, its contact partner approaches
+$r_0$ and $|f(s)-r_0|\le C|t|^{1/3}$.  Since
+\[
+ \partial_sV_0(r,s)
+  =\frac1{(s+f(s))^2}-\frac1{(r+s)^2},
+\]
+this derivative is $O(d+|t|^{1/3})$.  On the wrong side it has,
+respectively, the constant limits $-\kappa$ and $\kappa$, with the
+same error.  Integrating from $b$ proves
+\eqref{sharp:local-slack-for-filler}.
+
+On all filler rectangles,
+\[
+ d^4+d|t|+|t|^{4/3}\le C\delta^{4/3}.
+\]
+The wrong-channel factor is supported where $|G(s)-q_b|\le L\eta$,
+so its linear slack contributes at most $C_A\eta^2$ after integration.
+Since $p_{\rm crit}$ has mass $O(\delta)$, we obtain
+\begin{equation}
+ \int V_0p_{\rm crit}\le
+ C_A\bigl(\delta^{7/3}+\eta^2\bigr).
+ \label{sharp:critical-slack}
+\end{equation}
+
+The angular frequency
+\[
+ \Omega(r,s)=\frac{\sqrt{r/s+s/r}}{(r+s)^{3/2}}
+\]
+is bounded on $[1,5]^2$, and hence
+\[
+ \int\Omega p_{\rm crit}\le C\delta.
+\]
+In the explicit angular singlet lift, radial kinetic energy is
+$I(p)/8$, while the angular kinetic and Coulomb terms are bounded by
+$\lambda/(r+s)+\sqrt\lambda\,\Omega(r,s)+C$ per unit radial mass.
+The critical filler therefore has excess at most
+\begin{equation}
+ C_A\left(
+ \delta^{-1}+\eta^{-1}
+ +\lambda\delta^{7/3}+\lambda\eta^2
+ +\sqrt\lambda\,\delta\right).
+ \label{sharp:critical-excess-bound}
+\end{equation}
+For example, $\delta=\lambda^{-2/7}$ and
+$\eta\asymp\lambda^{-1/3}$ make this $O(\lambda^{1/3})$.
+
+\subsection{The exact critical leading coefficient}
+
+Define
+\[
+ P(A)=\int_{-\infty}^0(-t)A(t)\,dt
+       +\int_0^\infty t(1-A(t))\,dt,
+ \qquad e[A]=\frac18J(A)+P(A).
+\]
+The preceding construction also determines the leading coefficient
+without approximation of the marginal.  In the transition region
+$\beta=1$, and the substitution $q=q_b+\eta t$ in
+\eqref{sharp:channel-fisher-identity} yields
+\[
+ \int b_\delta\frac{|a_\eta'|^2}{a_\eta(1-a_\eta)}
+ =\frac1\eta\int_{-L}^L
+ g(R(q_b+\eta t))^2\frac{|A'(t)|^2}{A(t)(1-A(t))}\,dt
+ =\frac{g_b^2}{\eta}J(A)+O_A(1).
+\]
+Consequently
+\begin{equation}
+ \frac18I(p_{\rm crit})
+ =\frac{g_b^2}{4\eta}J(A)+O_A(\delta^{-1}+1).
+ \label{sharp:critical-leading-fisher}
+\end{equation}
+For the potential, integrating the endpoint factor $e_j/m_\delta$
+in each rectangle gives one exactly.  There are two exchanged
+orientations.  Since
+\[
+ R(q_b+\eta t)-b=\frac{\eta t}{g_b}+O_A(\eta^2)
+ \quad(|t|\le L),
+\]
+the linear term of \eqref{sharp:local-slack-for-filler} gives
+\begin{equation}
+ \int V_0p_{\rm crit}
+ =\frac{2\kappa\eta^2}{g_b}P(A)
+  +O_A(\delta^{7/3}+\eta^3).
+ \label{sharp:critical-leading-potential}
+\end{equation}
+Choose
+\[
+ \eta=g_b(\lambda\kappa)^{-1/3},\qquad
+ \delta=\lambda^{-\gamma},\qquad
+ \frac27<\gamma<\frac13.
+\]
+Then $\eta/\delta\to0$, and every error in
+\eqref{sharp:critical-leading-fisher}--
+\eqref{sharp:critical-leading-potential}, together with the angular
+cost, is $o(\lambda^{1/3})$.  Therefore
+\begin{equation}
+ \frac18I(p_{\rm crit})+\lambda\int V_0p_{\rm crit}
+ +\sqrt\lambda\int\Omega p_{\rm crit}
+ =2g_b(\lambda\kappa)^{1/3}e[A]+o_A(\lambda^{1/3}).
+ \label{sharp:critical-cell-upper}
+\end{equation}
+The last equality concerns the displayed radial-plus-leading-angular
+upper functional.  Applying the angular lift changes it by only
+$O(\delta)$.
+
+Compact-transition reflection-symmetric profiles approximate the
+whole-line cell minimum $e_*$.  Indeed truncate the smooth symmetric
+cell minimizer on $[-L,L]$, join its two small tails to the endpoint
+values on intervals of length one, and reflect the construction.
+The rapid tail decay proved in the cell lemma makes both the added
+Dirichlet energy and the weighted potential tend to zero.  Thus
+\eqref{sharp:critical-cell-upper}, first at fixed $A$ and then with
+$e[A]\downarrow e_*$, gives the cell coefficient needed for a sharp
+global limsup.  A global coefficient identity additionally requires
+the bulk error to be $o(\lambda^{1/3})$.
+
+\subsection{Outer-endpoint filler}
+
+For $0<\xi\ll1$ set
+\[
+ e_0(r)=g(r)B(G(r)/\xi),\qquad
+ e_1(r)=g(r)B((1-G(r))/\xi),\qquad
+ m_0=\frac34\xi.
+\]
+Both subdensities have mass $m_0$.  Define
+\[
+ p_{\rm out}(r,s)
+ =\frac{e_0(r)e_1(s)+e_1(r)e_0(s)}{m_0}.
+\]
+Its two marginals are $e_0+e_1$ and its total mass is $2m_0$.
+The support widths near $1$ and $5$ are $O(\xi^{1/3})$.
+The same endpoint derivative calculation as in
+\eqref{sharp:filler-fisher-masks} yields
+\[
+ I(p_{\rm out})\le C\xi^{1/3}.
+\]
+Near the contact endpoint $(1,5)$ the map $f$ has finite nonzero
+one-sided derivative: the two quadratic density zeros give
+$5-f(1+d)\asymp d$.  The polynomial endpoint expansions show that
+$f$ is one-sided $C^1$ there.  Consequently $u$ is one-sided $C^2$,
+the gradient of $V_0$ vanishes at $(1,5)$, and Taylor's formula gives
+\[
+ 0\le V_0(r,s)\le C\bigl((r-1)^2+(s-5)^2\bigr)
+\]
+on the first rectangle, and the exchanged bound on the other.
+It follows that
+\[
+ \int V_0p_{\rm out}\le C\xi^{5/3},\qquad
+ \int\Omega p_{\rm out}\le C\xi.
+\]
+Taking $\xi=\lambda^{-1/2}$ makes the entire outer-filler excess
+\[
+ O\!\left(\xi^{1/3}+\lambda\xi^{5/3}
+                      +\sqrt\lambda\,\xi\right)
+ =O(\lambda^{1/6}+1)=o(\lambda^{1/3}).
+\]
+
+\subsection{Remaining marginal and exact assembly}
+
+For disjoint small mask supports define
+\[
+ n(q)=1-\beta\!\left(\frac{q-q_a}{\delta}\right)
+         -\beta\!\left(\frac{q-q_b}{\delta}\right)
+         -B(q/\xi)-B((1-q)/\xi),\qquad
+ g_{\rm bulk}(r)=g(r)n(G(r)).
+\]
+Then $n\ge0$, $n(q)=n(1-q)$, and
+\[
+ g=g_{\rm bulk}+e_A+e_B+b_\delta+e_0+e_1.
+\]
+Each connected component of $\{n>0\}$ consists of a sine-squared
+entrance ramp, a plateau, and a cosine-squared exit ramp.
+Thus $\sqrt n$ is log-concave on each component.  Also
+$n(G(f(r)))=n(G(r))$, so the original contact map transports the bulk
+marginal to itself.  The bulk mass is
+\[
+ \int g_{\rm bulk}=1-3\delta-\frac32\xi.
+\]
+If $p_{\rm bulk}$ is any symmetric subprobability density with both
+marginals $g_{\rm bulk}$, then
+\[
+ p=p_{\rm bulk}+p_{\rm crit}+p_{\rm out}
+\]
+is symmetric, normalized, and has both marginals exactly $g$.
+Homogeneous convexity of Fisher information gives
+\[
+ I(p)\le I(p_{\rm bulk})+I(p_{\rm crit})+I(p_{\rm out}).
+\]
+The slack and leading angular terms are linear in $p$.
+Therefore the separate bounds combine with no additional gluing
+error.  The resulting scalar symmetric spatial wave function,
+multiplied by the normalized antisymmetric spin singlet, is an
+admissible two-electron state with density $\rho_*$ exactly.
+
+\section{An exact-marginal bulk recovery with a subcritical error}
+\label{sharp:bulk}
+
+This section supplies a quantitative recovery on the complement of the
+critical and outer fillers.  The diffusion estimate below is derived
+here; no assertion of historical priority is intended.  All constants
+in the final bound depend only on the fixed polynomial density and on
+the fixed cutoff profiles, and not on the coupling parameter.
+
+Put $h=\lambda^{-1/2}$ and choose
+\[
+ \delta=\lambda^{-\gamma},\qquad \frac27<\gamma<\frac3{10},
+ \qquad \xi=h.
+\]
+The mask left by the exact fillers is
+\begin{equation}
+ n(q)=1-\beta((q-1/4)/\delta)-\beta((q-3/4)/\delta)
+          -B(q/\xi)-B((1-q)/\xi).
+ \label{sharp:bulk-mask}
+\end{equation}
+Here $B$ and $\beta$ are the cosine-square cutoffs defined in the filler
+section.  For small $h$ the four removed sets are disjoint.  Thus
+$0\le n\le1$, $n(q)=n(1-q)$, and $\sqrt n$ is log-concave on each
+connected component of $\{n>0\}$.  Its shape there is a sine ramp,
+a constant plateau, and a cosine ramp, with possibly different ramp
+lengths at its two ends.  Moreover $\operatorname{TV}(n)\le C$.
+
+Write $R=G^{-1}$.  On a smooth branch introduce coordinates
+\[
+ q=G(r),\qquad v=1-G(s),\qquad
+ a(q)=g(R(q)),\qquad b_1(q)=g(R(1-q)).
+\]
+The classical contact set is $q=v$.  Define
+\begin{align}
+ K(q,v)&=\frac{2}{a(q)b_1(v)[R(q)+R(1-v)]^3},
+ &A(q)&=\frac12K(q,q),\nonumber\\
+ B_1(q)&=a(q)^2+b_1(q)^2,
+ &D_*(q)&=\sqrt{\frac{B_1(q)}{32A(q)}},\nonumber\\
+ z_{\mathrm r}(q)&=\sqrt{\frac{A(q)B_1(q)}2},
+ &\widehat z(q)&=z_{\mathrm r}(q)+\Omega(R(q),R(1-q)),
+ \label{sharp:bulk-coefficients}
+\end{align}
+where $\Omega(r,s)=\sqrt{r/s+s/r}/(r+s)^{3/2}$.
+Thus $\widehat z(q)=z(R(q))$ in the physical-radius notation. The Hessian coefficient is $Z=\int_0^1\widehat z(q)\,dq$.
+
+\begin{proposition}[Quantitative bulk recovery]
+\label{sharp:bulk-proposition}
+There is a symmetric nonnegative radial subprobability density
+$p_{\mathrm{bulk}}(r,s)$ whose two marginals are exactly
+$g(r)n(G(r))$, with zero extension in $H^1$ after taking its square
+root, such that
+\begin{align}
+ &\frac18 I(p_{\mathrm{bulk}})
+ +\lambda\iint V_0(r,s)p_{\mathrm{bulk}}(r,s)\,dr\,ds
+ +\sqrt\lambda\iint\Omega(r,s)p_{\mathrm{bulk}}(r,s)\,dr\,ds
+ \nonumber\\
+ &\hspace{15mm}\le
+ \sqrt\lambda\int_0^1\widehat z(q)n(q)\,dq
+ +C\left(\delta^{-1}+h^{-1/2}\delta^{-1/6}\right).
+ \label{sharp:bulk-bound}
+\end{align}
+The exact-uniform angular lift adds only a bounded energy error.
+In particular, when $\gamma=7/24$, the error on the right is
+$O(\lambda^{43/144})=o(\lambda^{1/3})$.
+\end{proposition}
+
+\subsection{A sharp Fisher and increment lemma}
+
+The semigroup gradient argument and the stationary time-reversal
+identity are standard diffusion tools; compare \cite{Wang,LZ}.
+Their exact versions and all endpoint passages used here are proved
+below, so no endpoint hypothesis is imported from those references.
+
+
+\begin{lemma}[Log-concave stationary couplings]
+\label{sharp:diffusion-lemma}
+Let $J$ be a bounded interval and $m=\phi^2$, where $\phi$ is positive
+and log-concave in $J$, belongs to $H_0^1(J)$, and is piecewise smooth.
+Assume that at either endpoint it vanishes as a positive integer power,
+with the corresponding differentiated asymptotic.  Put $M=\int_Jm$.
+For each $\tau>0$ there is a symmetric density $Q_\tau$ on $J^2$,
+with both marginals $m$, such that, for every bounded continuous
+nonnegative weight $W$,
+\begin{equation}
+ \iint W(q)\frac{|\partial_qQ_\tau(q,v)|^2}{Q_\tau(q,v)}\,dq\,dv
+ \le \int W\frac{|m'|^2}{m}
+       +\frac1{2\tau}\int Wm.
+ \label{sharp:weighted-fisher}
+\end{equation}
+For every Lipschitz function $F$ on $J$,
+\begin{equation}
+ \iint(F(q)-F(v))^2Q_\tau(q,v)\,dq\,dv
+ \le2\tau\int_J|F'|^2m.
+ \label{sharp:dirichlet-increment}
+\end{equation}
+Furthermore, for $k=2,3,4$,
+\begin{equation}
+ \iint|q-v|^kQ_\tau(q,v)\,dq\,dv
+ \le C_k M\tau^{k/2},\qquad C_2=2.
+ \label{sharp:stationary-moments}
+\end{equation}
+The constants do not depend on the interval length or the shape of
+$\phi$.  The zero extension of $\sqrt{Q_\tau}$ belongs to
+$H^1(\mathbb R^2)$.
+\end{lemma}
+
+\begin{proof}
+First take a smooth positive integrable log-concave density $m$ on
+$\mathbb R$ whose logarithmic derivative is globally Lipschitz.
+The diffusion
+\[
+ dX_t=\sqrt2\,dW_t+b_m(X_t)\,dt,
+ \qquad b_m=(\log m)',
+\]
+has generator $Lf=m^{-1}(mf')'$.  The associated integration by parts
+shows that it is stationary and reversible for $m/M$.  Denote its
+transition density by $P_t(x,y)$ and its semigroup by $P_t$.
+The two uses of the letter $P_t$ are distinguished by their arguments.
+Since $b_m'\le0$, the derivative flow satisfies
+\[
+ 0<J_t=\exp\!\left(\int_0^t b_m'(X_s)\,ds\right)\le1.
+\]
+Differentiation of $P_tf(x)=\mathbb E_x f(X_t)$ and Cauchy--Schwarz
+therefore yield the pointwise gradient contraction
+\[
+ |(P_tf)'|^2\le P_t|f'|^2.
+\]
+The exact variance identity and the semigroup property give
+\begin{align*}
+ P_tf^2-(P_tf)^2
+ &=2\int_0^t P_s\bigl|(P_{t-s}f)'\bigr|^2\,ds\\
+ &\ge2t\bigl|(P_tf)'\bigr|^2.
+\end{align*}
+Indeed the gradient contraction applied to $P_s(P_{t-s}f)$ bounds
+each integrand from below by $|(P_tf)'|^2$.
+For fixed $x$, this is an $L^2(P_t(x,\cdot))$ bound on the
+mean-zero functional $f\mapsto(P_tf)'(x)$.  By its Riesz
+representation, the starting-point logarithmic score satisfies
+\begin{equation}
+ \int P_t(x,y)|\partial_x\log P_t(x,y)|^2\,dy
+ \le\frac1{2t}.
+ \label{sharp:start-score}
+\end{equation}
+This argument proves square integrability of the score rather than
+assuming it.  One may first use smooth compactly supported $f$ and
+then take its closure in $L^2(P_t(x,\cdot))$.
+
+Set $Q_t(x,y)=m(x)P_t(x,y)$.  Its two marginals are $m$ and it is
+symmetric by reversibility.  In the identity
+\[
+ \partial_x\log Q_t=\frac{m'}m+\partial_x\log P_t,
+\]
+the score cross term is zero for each $x$, because
+$\int\partial_xP_t(x,y)\,dy=0$.  Multiplying
+\eqref{sharp:start-score} by $W(x)m(x)$ and integrating proves
+\eqref{sharp:weighted-fisher} with its exact leading constant.
+
+Self-adjointness and the nonnegative spectrum of $-L$ give
+\begin{align*}
+ \iint(F(x)-F(y))^2Q_t(x,y)\,dx\,dy
+ &=2\langle F,(I-P_t)F\rangle_{L^2(m)}\\
+ &\le2t\langle F,-LF\rangle_{L^2(m)}
+ =2t\int|F'|^2m.
+\end{align*}
+Only the scalar inequality $1-e^{-tu}\le tu$ is used in this step.
+
+There is also an estimate for higher moments which does not involve
+derivatives of $b_m$.  Start the process in its stationary law and put
+\[
+ M_t=X_t-X_0-\int_0^t b_m(X_s)\,ds,
+ \qquad
+ \widehat M_t=X_0-X_t-\int_0^t b_m(X_s)\,ds.
+\]
+The first variable is its forward martingale increment.  Reversibility
+makes the reversed process have the same generator, so the second is
+its backward martingale increment.  Both have the marginal law
+$N(0,2t)$; no independence is asserted or needed.  Their exact identity
+\[
+ X_t-X_0=\frac{M_t-\widehat M_t}{2}
+\]
+and convexity of $|\cdot|^k$ yield
+$\mathbb E|X_t-X_0|^k\le\mathbb E|N(0,2t)|^k$.
+Multiplication by $M$ proves \eqref{sharp:stationary-moments}.
+The reversibility assertion here also follows directly by reversing
+finite-dimensional stationary transition probabilities, using
+$m(x)P_t(x,y)=m(y)P_t(y,x)$.
+
+It remains to justify the compactly supported masks without imposing
+an unproved endpoint condition on a singular stochastic equation.
+Let $\ell=\log\phi$ in $J$.  Restrict it to an $\varepsilon$-interior
+interval, extend it to the line by the two endpoint tangent lines,
+and smooth the concave function by a convolution on a scale
+$o(\varepsilon)$.  The resulting $\ell_\varepsilon$ is smooth and
+concave, with bounded first and second derivatives.  Put
+$m_\varepsilon=e^{2\ell_\varepsilon}$.
+The left tangent slope is positive and the right one negative for
+small $\varepsilon$, so $m_\varepsilon$ is integrable.  If
+$\phi\asymp d^k$ at an endpoint, its tangent tail has mass
+$O(\varepsilon^{2k+1})$ and squared derivative integral
+$O(\varepsilon^{2k-1})$.  The interior and tangent-tail estimates,
+followed by a sufficiently small smoothing scale, prove
+\[
+ m_\varepsilon\longrightarrow m\quad\hbox{in }L^1(\mathbb R),
+ \qquad
+ \sqrt{m_\varepsilon}\longrightarrow\phi
+     \quad\hbox{in }H^1(\mathbb R),
+\]
+where the functions on $J$ are extended by zero.
+
+For a fixed $\tau$, apply the already proved assertions to
+$m_\varepsilon$.  Exact marginals give tightness of $Q_{\tau,\varepsilon}$;
+\eqref{sharp:weighted-fisher} with $W=1$ in the two coordinates
+gives a uniform global $H^1$ bound for its square root.  Weak $H^1$
+compactness and local strong $L^2$ compactness give a limiting
+density $Q_\tau$ supported in $\overline J^2$.  Tightness and the
+converging marginals show that no mass is lost, and give the exact
+marginals and symmetry.  Weak lower semicontinuity passes the weighted
+Fisher bounds.  The moment bounds pass by truncation and monotone
+convergence.  Extend $F$ constantly beyond the two ends of $J$;
+the Dirichlet bound passes by weak convergence and by
+$m_\varepsilon\to m$ in $L^1$.  This proves every assertion,
+including the global $H^1$ zero extension.
+\end{proof}
+
+\subsection{Adaptive log-concave masks}
+
+Let $\mathcal C=\{1/4,3/4\}$.  On a fixed one-sided neighborhood of
+a point of $\mathcal C$, set $y=\operatorname{dist}(q,\mathcal C)$.
+The quadratic zeros of the physical density imply
+\begin{equation}
+ A\asymp y^{-2/3},\quad B_1\asymp1,\quad D_*\asymp y^{1/3},
+ \quad z_{\mathrm r}\asymp y^{-1/3},\quad
+ |(\log D_*)'|\le C/y.
+ \label{sharp:critical-coefficients}
+\end{equation}
+On a one-sided outer neighborhood, put $y=q$ or $y=1-q$; then
+\begin{equation}
+ A\asymp y^{-4/3},\quad B_1\asymp y^{4/3},
+ \quad D_*\asymp y^{4/3},\quad z_{\mathrm r}\asymp1,
+ \quad |(\log D_*)'|\le C/y.
+ \label{sharp:outer-coefficients}
+\end{equation}
+For a cell whose width is at most a fixed small multiple of $y$,
+\begin{equation}
+ \sup_{J^2}|\nabla K|\le
+ \begin{cases}Cy^{-5/3},&\text{near }\mathcal C,\\
+ Cy^{-7/3},&\text{near }0\text{ or }1.
+ \end{cases}
+ \label{sharp:kernel-derivatives}
+\end{equation}
+All these estimates follow by differentiating the displayed polynomial
+$g$ and the identity $R'=1/g(R)$.  For example a physical quadratic
+zero gives $G-G_0\asymp(r-r_0)^3$ and
+$g(R(q))\asymp|q-q_0|^{2/3}$.  At a critical quantile one of
+$a,b_1$ has this behavior and the other is bounded away from zero;
+at an outer endpoint both have it.  This also proves the derivative
+bounds above, rather than merely the two-sided size estimates.
+
+Choose a positive mesh-size function, with smooth interpolation on
+fixed regular regions, satisfying
+\begin{equation}
+ \ell_h(q)\asymp
+ \begin{cases}
+ h^{1/4}y^{7/12},&\text{near }\mathcal C,\\
+ h^{1/4}y^{5/6},&\text{near }0\text{ or }1,\\
+ h^{1/4},&\text{elsewhere}.
+ \end{cases}
+ \label{sharp:mesh-size}
+\end{equation}
+On the support of $n$, the critical ratio $\ell_h/y$ is at most
+$Ch^{1/4-5\gamma/6}=o(1)$ and the outer ratio is at most
+$Ch^{1/12}=o(1)$.  A grid obtained by equal subdivisions in
+$\int dq/\ell_h(q)$ therefore has adjacent spacings comparable to
+$\ell_h$, uniformly in $h$.  The first and last spacings on each
+component can be chosen comparable too, by choosing the number of
+subdivisions to be the nearest larger integer.  Each resulting hat
+support lies in a single smooth branch and has diameter $o(y)$ in
+the two singular regions.
+
+On a grid interval $[q_j,q_{j+1}]$ define the two nonzero hats by
+\[
+ \theta_j(q)=\cos\!\left(\frac{\pi(q-q_j)}{2(q_{j+1}-q_j)}\right),
+ \qquad
+ \theta_{j+1}(q)=\sin\!\left(\frac{\pi(q-q_j)}{2(q_{j+1}-q_j)}\right).
+\]
+Use one-sided hats at the component ends.  Every individual hat is
+log-concave on its support, even when its two adjacent spacings differ:
+its logarithmic derivative decreases from a positive value to zero
+and then from zero to negative values.  Define
+\[
+ \phi_j=\sqrt n\,\theta_j,\qquad m_j=\phi_j^2,
+ \qquad M_j=\int m_j.
+\]
+The functions $\phi_j$ meet the diffusion lemma's hypotheses, since
+products preserve log-concavity and all endpoint zeros have integer
+orders.  Direct differentiation gives
+\[
+ \sum_jm_j=n,\qquad
+ \sum_j|\phi_j'|^2=|(\sqrt n)'|^2
+                          +n\sum_j|\theta_j'|^2,
+ \qquad
+ \sum_j|\theta_j'|^2\le C\ell_h^{-2}.
+\]
+There is no mixed term: $\sum_j\theta_j\theta_j'=0$.
+The mask and mesh estimates imply
+\begin{align}
+ \sum_j\int B_1\frac{|m_j'|^2}{m_j}
+ &\le C\int B_1|(\sqrt n)'|^2+C\int B_1n\ell_h^{-2}
+ \nonumber\\
+ &\le C\left(\delta^{-1}+h^{-1/2}\delta^{-1/6}\right).
+ \label{sharp:mask-fisher}
+\end{align}
+Indeed the cutoff term is $O(\delta^{-1}+\xi^{1/3})$.
+The mesh integrand is bounded by $Ch^{-1/2}y^{-7/6}$ near
+$\mathcal C$ and by $Ch^{-1/2}y^{-1/3}$ at the outer ends.
+The first is integrated from $c\delta$ and the second is integrable
+uniformly down to zero.
+
+\subsection{Potential moments with the exact quadratic coefficient}
+
+Put $\mathcal V(q,v)=V_0(R(q),R(1-v))$.  On a single smooth branch,
+contact and differentiation give
+\begin{equation}
+ \partial_{qv}\mathcal V=-K,
+ \qquad
+ \mathcal V(q,v)=\int_v^q\int_v^tK(t,u)\,du\,dt.
+ \label{sharp:slack-triangle}
+\end{equation}
+For the second identity, both first partial derivatives vanish on the
+diagonal, because the nonnegative slack is zero there.  Integrating
+the first identity first in $v$ and then in $q$ proves it, with the
+same oriented-integral formula also when $q<v$.
+If $J_j$ is the support interval of $m_j$ and
+$L_j=\sup_{J_j^2}|\nabla K|$, then
+\begin{equation}
+ |\mathcal V(q,v)-A(q)(q-v)^2|\le CL_j|q-v|^3,
+ \qquad q,v\in J_j.
+ \label{sharp:slack-taylor}
+\end{equation}
+
+Take a primitive $F_j'=\sqrt A$ on $J_j$.  For $q,v\in J_j$,
+\begin{equation}
+ A(q)(q-v)^2
+ \le(F_j(q)-F_j(v))^2+C L_j|q-v|^3.
+ \label{sharp:weighted-primitive}
+\end{equation}
+To see the bound without a small-denominator estimate, write the square
+of the integral of $\sqrt A$ as a double integral.  The number
+$\sqrt{A(u)A(w)}$ lies between $\min(A(u),A(w))$ and
+$\max(A(u),A(w))$.  It therefore differs from $A(q)$ by at most
+$\operatorname{Lip}(A)|q-v|$.  Integrating over the square of side
+$|q-v|$ proves \eqref{sharp:weighted-primitive}; moreover
+$\operatorname{Lip}(A)\le C L_j$.
+
+Apply the diffusion lemma with a fixed point $q_j^*\in J_j$ and
+\[
+ D_j=D_*(q_j^*),\qquad \tau_j=hD_j,
+ \qquad Q_j=Q_{\tau_j,m_j}.
+\]
+Its increment and third-moment bounds, together with
+\eqref{sharp:slack-taylor}--\eqref{sharp:weighted-primitive}, give
+\begin{equation}
+ \iint\mathcal V Q_j
+ \le2\tau_j\int A m_j+C L_jM_j\tau_j^{3/2}.
+ \label{sharp:potential-exact-leading}
+\end{equation}
+In particular the coefficient of the first term is exact and has no
+dependence on the cell width or the derivatives of its mask.
+
+\subsection{Leading-energy minimization and all bulk errors}
+
+Let $Q=\sum_jQ_j$.  It is symmetric in $q,v$ and both its marginals
+are $n$.  Fisher convexity, the weighted diffusion estimate with
+$W=B_1$, and \eqref{sharp:potential-exact-leading} imply
+\begin{align}
+ &\frac18\iint B_1(q)\frac{|\partial_qQ(q,v)|^2}{Q(q,v)}\,dq\,dv
+       +h^{-2}\iint\mathcal VQ
+ \nonumber\\
+ &\quad\le
+ h^{-1}\sum_j\int m_j
+                  \left(\frac{B_1}{16D_j}+2AD_j\right)
+ +\frac18\sum_j\int B_1\frac{|m_j'|^2}{m_j}
+ +Ch^{-1/2}\sum_jL_jM_jD_j^{3/2}.
+ \label{sharp:bulk-preoptimization}
+\end{align}
+The pointwise minimizer is $D_*$.  The exact algebraic identity
+\begin{equation}
+ \frac{B_1(q)}{16D_j}+2A(q)D_j-z_{\mathrm r}(q)
+ =\frac{z_{\mathrm r}(q)}2
+       \frac{(D_j-D_*(q))^2}{D_jD_*(q)}
+ \label{sharp:quadratic-freezing}
+\end{equation}
+shows why freezing the diffusion coefficient has a quadratic error.
+There is no replacement of $B_1$ by a cell supremum in
+\eqref{sharp:bulk-preoptimization}.
+The bound on $(\log D_*)'$ and the adaptive cell width give
+\begin{align}
+ &h^{-1}\sum_j\int m_j
+ \left(\frac{B_1}{16D_j}+2AD_j-z_{\mathrm r}\right)
+ \le Ch^{-1/2}\delta^{-1/6},\label{sharp:freeze-error}\\
+ &h^{-1/2}\sum_j L_jM_jD_j^{3/2}
+ \le Ch^{-1/2}\delta^{-1/6}.
+ \label{sharp:cubic-error}
+\end{align}
+Here and below a harmless $Ch^{-1/2}$ is absorbed in the displayed
+bound.  For clarity, the integrands controlling
+\eqref{sharp:freeze-error} are
+\[
+ h^{-1}z_{\mathrm r}(\ell_h/y)^2
+ \le
+ \begin{cases}
+ Ch^{-1/2}y^{-7/6},&\text{near }\mathcal C,\\
+ Ch^{-1/2}y^{-1/3},&\text{near }0\text{ or }1.
+ \end{cases}
+\]
+The integrands for \eqref{sharp:cubic-error} have exactly these same
+bounds, since $L_jD_j^{3/2}$ is bounded by $Cy^{-7/6}$ or
+$Cy^{-1/3}$ respectively.  Coefficients within each cell are comparable,
+so multiplication by $M_j$ and summation are bounded by these integrals
+against $n(q)dq$.  This proves the estimates uniformly, including cells
+adjacent to artificial cutoffs.
+
+\subsection{The physical Jacobian, exchange symmetry, and angles}
+
+Define first
+\[
+ p(r,s)=g(r)g(s)Q(G(r),1-G(s)).
+\]
+Both radial marginals are exactly $g(r)n(G(r))$, since $n$ is invariant
+under $q\mapsto1-q$.  No marginal correction is required.
+On each branch the radial logarithmic scores are
+\[
+ \partial_r\log p=\frac{g'(r)}{g(r)}+g(r)\partial_q\log Q,
+ \qquad
+ \partial_s\log p=\frac{g'(s)}{g(s)}-g(s)\partial_v\log Q.
+\]
+The two baseline squares contribute at most $2I(g)<\infty$.
+Their cross terms sum exactly to
+\begin{equation}
+ 2\int_0^1\bigl[g'(R(q))-g'(R(1-q))\bigr]n'(q)\,dq,
+ \label{sharp:jacobian-cross}
+\end{equation}
+which has absolute value at most
+$4\|g'\|_\infty\operatorname{TV}(n)\le C$.
+Symmetry $Q(q,v)=Q(v,q)$ makes the remaining two score squares
+equal to the single weighted integral with weight $B_1$ in
+\eqref{sharp:bulk-preoptimization}.  Consequently
+\begin{equation}
+ \frac18 I(p)+\lambda\iint V_0p
+ \le h^{-1}\int z_{\mathrm r}n
+       +C(\delta^{-1}+h^{-1/2}\delta^{-1/6}).
+ \label{sharp:physical-radial-bound}
+\end{equation}
+For each fixed $h$, all active quantile intervals are a positive
+distance from the physical density zeros.  The change of variables
+is a smooth diffeomorphism with bounded derivatives on each such
+interval.  The global $H^1$ zero extension from the diffusion lemma
+therefore gives the asserted physical zero trace and finite Fisher
+information.  Its constants need not be uniform for this membership
+argument; the uniform energy bounds were proved explicitly above.
+
+The angular coefficient can be evaluated on the contact set with an
+error smaller than the principal bulk error.  It is smooth on the
+fixed compact physical square $[1,5]^2$.  In quantile coordinates,
+\[
+ |\Omega(R(q),R(1-v))-\Omega(R(q),R(1-q))|
+ \le C y^{-2/3}|q-v|
+\]
+on either kind of singular cell, and with a uniform constant on the
+regular cells.  The first-moment consequence of
+\eqref{sharp:stationary-moments} gives
+\begin{equation}
+ h^{-1}\left|\iint\Omega(r,s)p(r,s)\,dr\,ds
+              -\int\Omega(R(q),R(1-q))n(q)\,dq\right|
+ \le Ch^{-1/2}.
+ \label{sharp:angular-contact-error}
+\end{equation}
+Indeed its critical integrand is
+$Ch^{-1/2}y^{-2/3}D_*^{1/2}\le Ch^{-1/2}y^{-1/2}$,
+which is integrable; its outer integrand is bounded by $Ch^{-1/2}$.
+
+If necessary replace $p$ by
+$p_{\mathrm{bulk}}(r,s)=[p(r,s)+p(s,r)]/2$.
+This retains the exact identical marginals, and convexity of Fisher
+information and symmetry of both $V_0$ and $\Omega$ do not increase
+any preceding bound.  Equivalently the replacement in quantile
+coordinates is $Q\mapsto[Q(q,v)+Q(1-v,1-q)]/2$.
+This proves \eqref{sharp:bulk-bound}.
+
+The full angular lift, including its normalization, Coulomb tail and
+radial parameter derivatives, is proved in Section~\ref{sharp:physical-upper}.
+
+\subsection{Numerical exponents and the amount of omitted harmonic mass}
+
+For $\gamma=7/24$ the two explicit bulk errors have powers
+\[
+ \delta^{-1}=\lambda^{7/24},\qquad
+ h^{-1/2}\delta^{-1/6}=\lambda^{43/144},\qquad
+ \frac{43}{144}<\frac13.
+\]
+The harmonic coefficient removed by the critical masks has size
+$O(\delta^{2/3})$ and the one removed by the outer masks has size
+$O(\xi)$, by the coefficient estimates above.  Hence
+\[
+ \sqrt\lambda\int_0^1\widehat z(q)(1-n(q))\,dq
+ \le C\sqrt\lambda(\delta^{2/3}+\xi)
+ =O(\lambda^{11/36})+O(1)=o(\lambda^{1/3}).
+\]
+This last estimate is not needed to make the upper bound smaller,
+but records explicitly that the cutoff does not remove a term at
+the interface scale.
+
+\section{The physical lift and matching upper coefficient}
+\label{sharp:physical-upper}
+
+\subsection{An angular coupling with exact marginals}
+
+For $r,s\in[1,5]$, $n,m\in\mathbb S^2$, define
+\[
+ Q_k(n,m)=\frac{k}{16\pi^2\sinh k}\,e^{-k n\cdot m},
+ \qquad
+ k=k_\lambda(r,s)
+ =\frac{2\sqrt\lambda\,(rs)^{3/2}}
+        {(r+s)^{3/2}\sqrt{r^2+s^2}}.
+\]
+Surface measures on both spheres are unnormalized.  Direct integration
+shows that $Q_k$ has both angular marginals $1/(4\pi)$.
+The parameter is symmetric in $r,s$, is comparable to $\sqrt\lambda$,
+and satisfies $|\partial_r\log k|+|\partial_s\log k|\le C$ uniformly.
+
+Let $z=n\cdot m$.  The elementary identities
+\[
+ \mathbb Ez=k^{-1}-\coth k,\qquad
+ \operatorname{Var}(z)=k^{-2}-\operatorname{csch}^2 k\le k^{-2},
+ \qquad
+ \mathbb E(1-z^2)=2\coth k/k-2/k^2
+\]
+give the angular kinetic energy of $\sqrt{Q_k}$:
+\[
+ T_{\rm ang}(r,s)=
+ \frac{r^{-2}+s^{-2}}4(k\coth k-1).
+\]
+The variable $v=1+z$ has density
+$k e^{-kv}/(1-e^{-2k})$ on $[0,2]$.  Taylor expansion on
+$0\le v\le1/2$ yields, uniformly over $[1,5]^2$,
+\[
+ ((r+s)^2-2rsv)^{-1/2}
+ =\frac1{r+s}+\frac{rs}{(r+s)^3}v+O(v^2).
+\]
+The tail is uniformly controlled even when $r=s$, since
+\[
+ \int_{1/2}^2
+ \frac{dv}{\sqrt{(r-s)^2+2rs(2-v)}}\le C
+\]
+and its angular density is bounded by $Ck e^{-k/2}$.
+Consequently
+\[
+ \mathbb E|rn-sm|^{-1}
+ =\frac1{r+s}+\frac{rs}{(r+s)^3k}+O(k^{-2}).
+\]
+The chosen value of $k$ minimizes the sum of the leading angular
+kinetic and potential terms.  Hence, with the frequency already used
+in the lower bound,
+\begin{equation}
+ T_{\rm ang}(r,s)+\lambda\mathbb E|rn-sm|^{-1}
+ =\frac\lambda{r+s}+\sqrt\lambda\,\Omega(r,s)+O(1).
+ \label{sharp:angular-lift-estimate}
+\end{equation}
+
+\begin{lemma}[Exact-density singlet lift]
+\label{sharp:singlet-lift}
+Let $p$ be a symmetric probability density on
+$([1,2]\cup[3,5])^2$ with both marginals $g$, and assume that
+$\sqrt p$, extended by zero, belongs to $H^1(\mathbb R^2)$.
+Then
+\begin{equation}
+ F_{\lambda,S=0}[\rho_*]
+ \le\lambda C[\rho_*]
+ +\frac18 I(p)+\lambda\int V_0p
+ +\sqrt\lambda\int\Omega p+C,
+ \label{sharp:lift}
+\end{equation}
+where $C$ is independent of $p$ and $\lambda\ge1$.
+\end{lemma}
+
+\begin{proof}
+With the normalized antisymmetric spin singlet $\chi_{\rm sing}$ set
+\[
+ \Psi(rn,sm,\sigma_1,\sigma_2)
+ =\frac{\sqrt{p(r,s)Q_{k_\lambda(r,s)}(n,m)}}{rs}
+    \chi_{\rm sing}(\sigma_1,\sigma_2).
+\]
+The spatial factor is symmetric and both spatial marginals are
+$g(r)/(4\pi r^2)$, so this is an admissible pure singlet with density
+$\rho_*$ exactly.  If $U=rs\Psi$, zero radial traces give
+\[
+ \int|\partial_rU-U/r|^2=\int|\partial_rU|^2,
+\]
+and likewise for $s$.  Normalization of $Q_k$ makes the cross term
+between the radial score of $p$ and the parameter score of $Q_k$
+vanish.  Its extra radial kinetic contribution is
+\[
+ \frac18\int p\,
+ \bigl(|\partial_r k|^2+|\partial_s k|^2\bigr)
+ \operatorname{Var}(n\cdot m)\,dr\,ds\le C.
+\]
+Thus the radial part is $I(p)/8+O(1)$; these estimates also prove
+$\Psi\in H^1$ after extension by zero.  Integrating
+\eqref{sharp:angular-lift-estimate} gives the remaining terms.
+Finally exact marginals and contact duality imply
+\[
+ \int\frac{p(r,s)}{r+s}\,dr\,ds
+ =2\int u(r)g(r)\,dr+\int V_0p
+ =C[\rho_*]+\int V_0p,
+\]
+which proves \eqref{sharp:lift}.
+\end{proof}
+
+\subsection{The two limits coincide}
+
+Fix an admissible, symmetric, compact-transition cell profile $A$ as
+in Section~\ref{sharp:fillers}, and take
+\[
+ h=\lambda^{-1/2},\qquad
+ \delta=\lambda^{-7/24},\qquad
+ \xi=h,\qquad
+ \eta=g_b(\lambda\kappa)^{-1/3}.
+\]
+For large $\lambda$ these cutoffs have disjoint supports and
+$L\eta\le\delta/2$.  The bulk construction and the two explicit
+fillers give
+\[
+ p=p_{\rm bulk}+p_{\rm crit}+p_{\rm out}.
+\]
+This density is symmetric, normalized, and has both marginals exactly
+$g$.  All component square roots have finite Fisher energy and zero
+traces at the boundaries of their supports.  In particular their zero
+extensions belong to $H^1$; the Sobolev norm contraction applied to
+their square-root vector proves the same assertion for $\sqrt p$.
+Fisher convexity gives
+\[
+ \frac18 I(p)+\lambda\int V_0p+\sqrt\lambda\int\Omega p
+ \le\sum_{\nu\in\{{\rm bulk},{\rm crit},{\rm out}\}}
+ \left\{\frac18 I(p_\nu)+\lambda\int V_0p_\nu
+                         +\sqrt\lambda\int\Omega p_\nu\right\}.
+\]
+
+The bulk bound proved in the preceding section is
+\[
+ \mathcal Q_\lambda[p_{\rm bulk}]
+ \le\sqrt\lambda\int_0^1 n(q)z(R(q))\,dq
+   +C\bigl(\delta^{-1}+h^{-1/2}\delta^{-1/6}+1\bigr).
+\]
+The angular comparison error $O(h^{-1/2})$ is included in this
+display.  Because $z\ge0$ and $0\le n\le1$, its leading integral is
+at most $Z$.  The stronger omission estimate, useful for checking
+scales, is
+\[
+ \int_0^1(1-n(q))z(R(q))\,dq
+ \le C(\delta^{2/3}+\xi).
+\]
+This follows from $z(R(q))=O(|q-q_a|^{-1/3}
+|q-q_b|^{-1/3}+1)$ and boundedness at the outer quantiles.
+
+The critical filler estimate \eqref{sharp:critical-cell-upper} and the
+outer filler estimate give
+\[
+ \mathcal Q_\lambda[p_{\rm crit}]
+ =2g_b(\lambda\kappa)^{1/3}e[A]+o_A(\lambda^{1/3}),
+ \qquad
+ \mathcal Q_\lambda[p_{\rm out}]=o(\lambda^{1/3}).
+\]
+Here $\mathcal Q_\lambda[p]$ denotes the radial-plus-leading-angular
+functional $I(p)/8+\lambda\int V_0p+\sqrt\lambda\int\Omega p$.
+For the fixed cutoff choice all needed exponents are explicit:
+\[
+ \begin{array}{c|c}
+ \text{error} & \text{power of }\lambda\\ \hline
+ \delta^{-1} & 7/24\\
+ h^{-1/2}\delta^{-1/6} & 43/144\\
+ \lambda\delta^{7/3} & 23/72\\
+ \sqrt\lambda\,\delta & 5/24\\
+ \sqrt\lambda\,\delta^{2/3} & 11/36\\
+ \lambda\xi^{5/3} & 1/6
+ \end{array}
+\]
+Every exponent in the right column is strictly smaller than $1/3$.
+There is no unspecified $o(\sqrt\lambda)$ error in this comparison.
+
+Lemma~\ref{sharp:singlet-lift} now proves, for each fixed $A$,
+\[
+ \limsup_{\lambda\to\infty}
+ \frac{F_{\lambda,S=0}[\rho_*]-\lambda C[\rho_*]
+                         -\sqrt\lambda Z[\rho_*]}{\lambda^{1/3}}
+ \le 2g_b\kappa^{1/3}e[A].
+\]
+Take the infimum over compact-transition symmetric profiles.  The cell
+approximation proved earlier gives $\inf_A e[A]=e_*$.  This order of
+limits requires no estimate uniform in the profile $A$.
+Since the unrestricted pure and ensemble searches contain the pure
+singlet trials, the same upper bound holds for them.
+The sharp lower bound of Theorem~\ref{sharp:physical-cell-liminf}
+applies to all these searches.  Their lower and upper limits
+therefore coincide, proving Theorem~\ref{sharp:exact-asymptotic}.
+
+For the scalar search the same trial spatial amplitude is admissible,
+and the same lower proof uses only its marginals and Sobolev kinetic
+contraction.  This proves the scalar assertion as well.  No upper
+bound in a further spin sector has been inserted into this argument.
+
+\section{Why the fractional power occurs}
+\label{sharp:mechanism-final}
+
+The classical optimal partner crosses from the outer radial component
+to the inner one as a radius crosses $b$.  The density $g_b$ at that
+switch remains positive.  In a finite-kinetic-energy state the
+conditional probability of the two partner components must interpolate
+through a layer.  The interpolation does not move probability through
+the empty radial gap; the two components are separate channels, and
+their conditional weights change with the other radius.
+
+Write those weights as $a$ and $1-a$, and their real nonnegative
+amplitudes as $(\sqrt a,\sqrt{1-a})=(\sin\theta,\cos\theta)$.
+The exact channel Fisher identity supplies the kinetic integrand
+$g|\theta'|^2/2$.  The dual derivative has the jump
+\[
+ u'(b+)-u'(b-)=-\kappa.
+\]
+In radial distributional notation,
+\[
+ D^2u=(u'')_{\rm ac}\,dr-\kappa\delta_b.
+\]
+Thus the slack has a linear wrong-channel penalty at the switch.
+The almost-everywhere Hessian in $Z$ describes the regular harmonic
+modes; it does not integrate this singular measure.  A square root of
+a distribution is neither assumed nor used.  The interface cell
+directly determines the additional kinetic-potential cost.
+
+For a layer of width $w$, its prescribed mass is of order $g_bw$.
+Therefore
+\[
+ E_{\rm kin}\asymp g_bw^{-1},\qquad
+ E_{\rm pot}\asymp\lambda\kappa g_bw^2.
+\]
+The balance gives $w\asymp(\lambda\kappa)^{-1/3}$ and total layer
+energy of order $\lambda^{1/3}$.  The cell change of variables makes
+this balance exact at the level of the limiting variational problem,
+and the matching physical bounds show that the rest of the
+configuration space does not alter its leading coefficient.
+
+For comparison, a unit-mass linear confining well has kinetic scale
+$w^{-2}$ and potential scale $\lambda w$, giving an energy scale
+$\lambda^{2/3}$.  The present interface carries mass $O(w)$, which is
+why its total energy has exponent $1/3$.  A unit-mass quartic well
+also has a one-third energy exponent, from a different balance
+$w^{-2}+\lambda w^4$; that balance is not the source of the
+coefficient derived here.
+
+The previously available $O(\lambda^{3/10})$ lower-bound localization
+error is an error estimate.  It is not, by itself, a proved next term
+of the asymptotic series.  The present theorem determines the
+one-third term and its positive coefficient; it makes no assertion
+of a complete expansion at still smaller powers.
+
+
+\section*{Exact specification and reproducible diagnostics}
+\addcontentsline{toc}{section}{Exact specification and reproducible diagnostics}
+
+For an entirely algebraic specification of the density-dependent
+prefactor, let $u_0$ be the unique root in $(0,1)$ of
+\[
+ 18u_0^5-45u_0^4+30u_0^3-2=0.
+\]
+The derivative of the left side is $90u_0^2(1-u_0)^2>0$
+in this interval, and its endpoint signs are opposite.
+Then
+\[
+ b=3+2u_0,\qquad
+ g_b=\frac{45}{4}u_0^2(1-u_0)^2,\qquad
+ \mathfrak c_*=2g_b\bigl((b+2)^{-2}-(b+3)^{-2}\bigr)^{1/3}e_*.
+\]
+Together with the unique variational cell minimum this defines the
+coefficient exactly. It does not rely on a rounded decimal value.
+
+The accompanying file \texttt{zpe\_interface\_cell\_numerics.py}
+solves the half-line boundary-value problem at truncation lengths
+$6,8,10,12$, checks the dilation identity numerically and generates
+an illustrative profile plot. Its JSON output explicitly identifies
+these computations as unvalidated numerical diagnostics.
+They consistently give $e_*\simeq0.554506255256$ and
+$\mathfrak c_*\simeq0.137998731183$.
+Neither floating-point convergence nor a small numerical residual
+is used to prove existence, uniqueness, positivity, the analytic
+coefficient bounds or the physical asymptotic theorem.
+
+\begin{thebibliography}{9}
+\bibitem{Wang}
+F.-Y.~Wang, \emph{Harnack Inequalities on Manifolds with Boundary and
+Applications}, arXiv:0908.2888.
+\url{https://arxiv.org/abs/0908.2888}.
+
+\bibitem{LZ}
+T.~J.~Lyons and W.~A.~Zheng,
+\emph{A crossing estimate for the canonical process on a Dirichlet
+space and a tightness result}, Ast\'erisque 157--158 (1988), 249--271.
+\url{https://www.numdam.org/item/AST_1988__157-158__249_0/}.
+\end{thebibliography}
+\end{document}

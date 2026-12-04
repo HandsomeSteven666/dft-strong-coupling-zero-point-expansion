@@ -18,6 +18,24 @@ Here C is the classical optimal Coulomb cost, and Z is the infimum, over optimal
 
 This is a proposed proof. ChatGPT 6.2 Astra (max) was extensively involved in the mathematical derivations. The manuscript has not been peer reviewed or independently certified.
 
+## Companion preprint: a sharp one-third remainder for a two-shell density
+
+[PDF](supplements/two-shell-one-third-remainder/zpe_sharp_remainder.pdf) ·
+[LaTeX](supplements/two-shell-one-third-remainder/zpe_sharp_remainder.tex) ·
+[Scope and numerical diagnostics](supplements/two-shell-one-third-remainder/README.md)
+
+For one explicit two-electron density supported on two radial shells, this
+companion proof candidate obtains matching bounds for a positive term of order
+`λ^(1/3)` after subtracting `λ C + √λ Z`. It is consistent with the
+square-root-order expansion but gives a counterexample to a universal
+order-one remainder on the finite-kinetic-energy density class. It does not
+claim a classification for other densities or a matching upper bound in
+every prescribed spin sector.
+
+配套手稿针对一个明确的双电子、双球壳密度，给出正的三分之一次幂余项和匹配的上下界。
+它不推翻平方根阶零点能展开，但反驳在这类密度上一概要求余项有界的说法。
+手稿尚未经过同行评议。
+
 ## Build the PDF
 
 From this directory, with a standard TeX Live installation:

@@ -1,0 +1,49 @@
+{
+  "status": "Unvalidated numerical diagnostics; not a proof certificate.",
+  "b": 4.181739967516031,
+  "g_b": 0.6574444528515139,
+  "kappa": 0.006780141346920055,
+  "cell_lower_bound_evaluated_in_floating_point": 0.5408435888652781,
+  "cell_upper_bound_evaluated_in_floating_point": 0.557730118612678,
+  "coefficient_lower_bound_evaluated_in_floating_point": 0.13459853396479388,
+  "coefficient_upper_bound_evaluated_in_floating_point": 0.13880104684383454,
+  "coefficient_approx": 0.13799873118289618,
+  "bvp_runs": [
+    {
+      "length": 6.0,
+      "e_star_approx": 0.554506255257361,
+      "kinetic": 0.36967083685148633,
+      "potential": 0.18483541840587459,
+      "virial_ratio": 2.0000000002149867,
+      "theta_prime_at_zero": 0.6908184574899336,
+      "max_bvp_rms_residual": 1.999378776301786e-10
+    },
+    {
+      "length": 8.0,
+      "e_star_approx": 0.5545062552563989,
+      "kinetic": 0.3696708368375821,
+      "potential": 0.18483541841881676,
+      "virial_ratio": 1.999999999999722,
+      "theta_prime_at_zero": 0.6908184574886749,
+      "max_bvp_rms_residual": 1.9997612148876853e-10
+    },
+    {
+      "length": 10.0,
+      "e_star_approx": 0.5545062552563693,
+      "kinetic": 0.3696708368375368,
+      "potential": 0.18483541841883255,
+      "virial_ratio": 1.9999999999993059,
+      "theta_prime_at_zero": 0.6908184574886244,
+      "max_bvp_rms_residual": 1.9960553917006093e-10
+    },
+    {
+      "length": 12.0,
+      "e_star_approx": 0.5545062552563488,
+      "kinetic": 0.369670836837507,
+      "potential": 0.18483541841884174,
+      "virial_ratio": 1.9999999999990452,
+      "theta_prime_at_zero": 0.6908184574886377,
+      "max_bvp_rms_residual": 1.9993786966093645e-10
+    }
+  ]
+}
