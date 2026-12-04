@@ -36,6 +36,21 @@ every prescribed spin sector.
 它不推翻平方根阶零点能展开，但反驳在这类密度上一概要求余项有界的说法。
 手稿尚未经过同行评议。
 
+## Companion preprint: additive corrections for finitely many radial gaps
+
+[PDF](supplements/finite-radial-gap-interfaces/finite-radial-gap-interfaces.pdf) ·
+[LaTeX](supplements/finite-radial-gap-interfaces/finite-radial-gap-interfaces.tex) ·
+[Scope and technical audit](supplements/finite-radial-gap-interfaces/README.md)
+
+This companion extends the one-third-order analysis to two-electron radial
+densities on a fixed finite collection of shells with a common endpoint
+vanishing order greater than one. The coefficient is additive over active
+gaps; a gap is active when its complementary cumulative mass lies inside a
+positive-density shell. The preprint has not undergone peer review.
+
+这份配套手稿将三分之一次幂余项推广到满足共同端点消失阶条件的有限多球壳双电子密度。
+只有在正密度处触发经典配对跳变的间隙才贡献这一阶，各项可加。手稿尚未经过同行评议。
+
 ## Build the PDF
 
 From this directory, with a standard TeX Live installation:
