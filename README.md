@@ -1,10 +1,12 @@
 # A Proposed Strong-Coupling Zero-Point Expansion for the Coulomb Levy–Lieb Functional
 
-**Xiuzhi Yang · Preprint v1.2 · 4 December 2026**
+**Xiuzhi Yang · Preprint v1.3 · 4 December 2026**
 
 - English: [PDF](zero-point-expansion-en.pdf) · [LaTeX](zero-point-expansion-en.tex)
 - 中文：[PDF](zero-point-expansion-zh.pdf) · [LaTeX](zero-point-expansion-zh.tex)
 - [Original English v1.0 PDF](strong-coupling-zero-point-expansion.pdf) · [Verification notes](VERIFICATION.md)
+
+Version 1.3 places the AI disclosure in its own section in both editions; the mathematical text is unchanged.
 
 Version 1.2 credits the Gaussian marginal-restoration kernel and the reverse-channel relative Fisher inequality, makes the finite-Fisher premise explicit in the restoration lemma, and fixes a typo in the variational domain. The main claim and scope are unchanged. [Archived bilingual v1.1](https://github.com/HandsomeSteven666/dft-strong-coupling-zero-point-expansion/tree/7c6e650edc3af1ed554d5e235122744a98ea74eb).
 
